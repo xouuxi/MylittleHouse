@@ -1,13 +1,13 @@
 // Modération : POST /api/admin avec l'en-tête "x-admin-key: <ADMIN_KEY>"
-//  {op:"galerie"}            -> liste des apparts publiés (sans les plans)
-//  {op:"retirer", id}        -> retire l'appart d'un joueur de la galerie
+//  {op:"galerie"}            -> plans publics + joueurs bloqués
+//  {op:"retirer", planId}    -> rend un plan privé (il quitte la galerie)
 //  {op:"bannir", id, oui}    -> bloque (oui:true) ou débloque un joueur
 //  {op:"stats"}              -> chiffres rapides
 const store = require("../lib/store");
 const { egal, ipDe, tropDe } = require("../lib/securite");
-const { effacerGalerie } = require("./db");
 
 const okId = (id) => /^j_[\w-]{6,30}$/.test(String(id || ""));
+const okPlan = (id) => /^p_[\w-]{6,30}$/.test(String(id || ""));
 
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
@@ -21,24 +21,33 @@ module.exports = async (req, res) => {
   body = body || {};
   try {
     if (body.op === "galerie") {
-      const [g, p, bannis] = await Promise.all([store.list("galerie"), store.list("profils"), store.bannis()]);
-      return res.json({ galerie: g.map((x) => ({ id: x.id, ...x.data })), profils: p.map((x) => ({ id: x.id, pseudo: x.data.pseudo })), bannis });
+      const [plans, bannis] = await Promise.all([store.list("plans"), store.bannis()]);
+      const pub = plans.map((x) => x.data).filter((p) => p.public).map((p) => ({
+        id: p.id, owner: p.owner, pseudo: p.pseudo, titre: p.titre, at: p.publieLe || p.maj, likes: p.likes || 0,
+        photo: p.photoV ? `/api/photo?plan=${p.id}&v=${p.photoV}` : "",
+      }));
+      return res.json({ plans: pub, bannis });
     }
-    if (body.op === "retirer" && okId(body.id)) {
-      await effacerGalerie(body.id);
+    if (body.op === "retirer" && okPlan(body.planId)) {
+      const p = await store.get("plans", body.planId);
+      if (p) await store.set("plans", p.id, { ...p, public: false });
       return res.json({ ok: true });
     }
     if (body.op === "bannir" && okId(body.id)) {
       await store.ban(body.id, !!body.oui);
       if (body.oui) {
-        await effacerGalerie(body.id);
-        await store.del("profils", body.id);
+        for (const { data: p } of await store.list("plans")) {
+          if (p.owner === body.id && p.public) await store.set("plans", p.id, { ...p, public: false });
+        }
       }
       return res.json({ ok: true });
     }
     if (body.op === "stats") {
-      const [g, p] = await Promise.all([store.list("galerie"), store.list("profils")]);
-      return res.json({ base: store.kind, cles: await store.taille(), joueurs: p.length, galerie: g.length });
+      const [plans, profils] = await Promise.all([store.list("plans"), store.list("profils")]);
+      return res.json({
+        base: store.kind, cles: await store.taille(), joueurs: profils.length,
+        plans: plans.length, publics: plans.filter((x) => x.data.public).length,
+      });
     }
     return res.status(400).json({ erreur: "opération inconnue" });
   } catch (e) {

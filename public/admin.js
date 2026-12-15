@@ -27,20 +27,19 @@
       const [s, g] = await Promise.all([appel({ op: "stats" }), appel({ op: "galerie" })]);
       sessionStorage.setItem("admin.cle", cle);
       $("connexion").hidden = true;
-      $("stats").textContent = `Base : ${s.base} · ${s.joueurs} joueurs avec pseudo · ${s.galerie} apparts publiés · ${s.cles} clés stockées`;
-      const pseudos = Object.fromEntries(g.profils.map((p) => [p.id, p.pseudo]));
-      $("liste").replaceChildren(
-        ...g.galerie
+      $("stats").textContent = `Base : ${s.base} · ${s.joueurs} joueurs · ${s.plans} plans dont ${s.publics} publics · ${s.cles} clés stockées`;
+            $("liste").replaceChildren(
+        ...g.plans
           .sort((a, b) => (b.at || 0) - (a.at || 0))
           .map((a) =>
             el("div", { className: "carte" }, [
               a.photo ? el("img", { src: a.photo, alt: "", loading: "lazy" }) : el("div"),
               el("b", { textContent: a.titre || "(sans titre)" }),
-              el("div", { textContent: "par " + (a.pseudo || pseudos[a.id] || "?") + (a.concours ? " · concours " + a.concours : "") }),
-              el("small", { textContent: a.id + " · " + new Date(a.at || 0).toLocaleString("fr-CH") }),
+              el("div", { textContent: "par " + (a.pseudo || "?") + " · ❤ " + a.likes }),
+              el("small", { textContent: a.owner + " · " + new Date(a.at || 0).toLocaleString("fr-CH") }),
               el("div", { className: "actions" }, [
-                el("button", { className: "gris", textContent: "Retirer", onclick: () => agir("retirer", a.id, "Retirer cet appart de la galerie ?") }),
-                el("button", { className: "rouge", textContent: "Bloquer le joueur", onclick: () => agir("bannir", a.id, "Bloquer ce joueur ? Son appart et son pseudo seront retirés et il ne pourra plus rien publier.") }),
+                el("button", { className: "gris", textContent: "Retirer", onclick: () => agir("retirer", a.id, "Retirer ce plan de la galerie ? (il redevient privé)") }),
+                el("button", { className: "rouge", textContent: "Bloquer le joueur", onclick: () => agir("bannir", a.owner, "Bloquer ce joueur ? Tous ses plans quittent la galerie et il ne pourra plus se connecter ni publier.") }),
               ]),
             ])
           )
@@ -61,7 +60,7 @@
   async function agir(op, id, question) {
     if (!confirm(question)) return;
     try {
-      if (op === "retirer") await appel({ op: "retirer", id });
+      if (op === "retirer") await appel({ op: "retirer", planId: id });
       if (op === "bannir") await appel({ op: "bannir", id, oui: true });
       if (op === "debloquer") await appel({ op: "bannir", id, oui: false });
       await charger();

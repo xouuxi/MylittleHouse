@@ -1,0 +1,104 @@
+/* Thème du jeu, aux couleurs du site (pixel art façon jeu de construction).
+   Chargé après les styles d'origine du jeu pour les remplacer. */
+:root, :root[data-theme] {
+  color-scheme: light !important;
+  --bg: #f6e7c4 !important; --stage: #e9dcc0 !important; --panel: #fff6e0 !important; --panel-2: #f6e7c4 !important;
+  --line: #d9c49a !important; --line-2: #2b1d12 !important;
+  --fg: #2b1d12 !important; --fg-2: #6b5442 !important; --fg-3: #957c66 !important;
+  --accent: #3a8a2a !important; --accent-fg: #ffffff !important; --accent-soft: #d8f0c8 !important; --accent-ink: #2e6e21 !important;
+  --select: #ee8a1e !important; --danger: #e04848 !important; --warn-soft: #fde9c8 !important; --warn-ink: #8a4b0f !important;
+  --paper: #fffaf0 !important; --plan-ink: #3a2a1c !important; --plan-wall: #2b1d12 !important;
+  --shadow: 4px 4px 0 rgba(43, 29, 18, .3) !important;
+  --display: "Pixelify Sans", "Bricolage Grotesque", system-ui, sans-serif !important;
+  --r: 0px !important;
+}
+
+/* Barre du haut façon bloc d'herbe */
+.top {
+  background: #8a5a33 !important;
+  border-bottom: 4px solid #2b1d12 !important;
+  box-shadow: inset 0 4px 0 #5dbb3f, inset 0 7px 0 #3a8a2a !important;
+  padding-top: 13px !important;
+}
+.top .btn:not(.primary):not(.accent), .top .plan-name, .top input {
+  color: #fff6e0;
+}
+.top .btn:not(.primary):not(.accent):hover { background: rgba(255, 255, 255, .15); }
+.top input[type="text"] {
+  background: #fff6e0 !important; color: #2b1d12 !important;
+  border: 3px solid #2b1d12 !important; border-radius: 0 !important; font-family: "Pixelify Sans", system-ui, sans-serif;
+}
+
+/* Boutons du site dans la barre du haut */
+.btn.btn-site, .btn.jeu-btn {
+  font: 700 14px "Pixelify Sans", system-ui, sans-serif !important;
+  color: #fff !important; text-decoration: none; text-shadow: 1px 1px 0 rgba(0, 0, 0, .4);
+  background: #c8955b !important;
+  border: 2px solid #2b1d12 !important; border-radius: 0 !important;
+  box-shadow: inset -2px -3px 0 #9a6b3a, inset 2px 2px 0 #e8c48f;
+  padding: 4px 10px 6px !important;
+}
+.btn.btn-site:hover, .btn.jeu-btn:hover { filter: brightness(1.08); }
+.btn.btn-visi { background: #9a9a9a !important; box-shadow: inset -2px -3px 0 #6d6d6d, inset 2px 2px 0 #c9c9c9; }
+.btn.btn-visi.public { background: #5dbb3f !important; box-shadow: inset -2px -3px 0 #3a8a2a, inset 2px 2px 0 #8fd46f; }
+.btn.jeu-btn { background: #ffcc33 !important; color: #2b1d12 !important; text-shadow: none; box-shadow: inset -2px -3px 0 #d19e10, inset 2px 2px 0 #fff0a8; }
+
+/* Panneaux, fenêtres et menus avec bordure épaisse */
+.side, .status { border-color: #2b1d12 !important; }
+.side { border-right-width: 4px !important; }
+.status { border-top-width: 4px !important; background: #f6e7c4 !important; }
+.modal, .menu-pop, .light-pop {
+  border: 4px solid #2b1d12 !important; border-radius: 0 !important;
+  box-shadow: inset -4px -4px 0 #f6e7c4, 6px 6px 0 rgba(43, 29, 18, .35) !important;
+}
+.modal-h h2, .modal-h h3, .modal h2 { font-family: "Pixelify Sans", system-ui, sans-serif; }
+.btn.primary {
+  border: 2px solid #2b1d12 !important; border-radius: 0 !important;
+  box-shadow: inset -2px -3px 0 #2e6e21, inset 2px 2px 0 #8fd46f;
+  font-family: "Pixelify Sans", system-ui, sans-serif;
+}
+.banner {
+  border-radius: 0 !important; border: 3px solid #ffcc33 !important; background: #2b1d12 !important; color: #fff6e0 !important;
+  font-family: "Pixelify Sans", system-ui, sans-serif;
+}
+.tpl { border: 3px solid #2b1d12 !important; border-radius: 0 !important; }
+.tpl.main { background: #5dbb3f !important; }
+.boot { background: #7cc6f2 url("img/fond.svg") center bottom / cover no-repeat; color: #fff6e0 !important; text-shadow: 2px 2px 0 #2b1d12; }
+.boot b { color: #fff6e0 !important; font-family: "Pixelify Sans", system-ui, sans-serif !important; }
+.boot a { color: #ffcc33; font-weight: 700; }
+
+/* Petit message (toast) du site dans le jeu */
+.toast-site {
+  position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%); z-index: 10001;
+  background: #2b1d12; color: #fff6e0; font: 600 15px "Pixelify Sans", system-ui, sans-serif;
+  border: 3px solid #ffcc33; padding: 10px 18px;
+}
+
+/* Fenêtre « Public ou privé » */
+.compte-fond { position: fixed; inset: 0; z-index: 10000; background: rgba(43, 29, 18, .55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.compte {
+  background: #fff6e0; color: #2b1d12; width: min(480px, 100%); padding: 20px 22px;
+  border: 4px solid #2b1d12; box-shadow: inset -4px -4px 0 #f6e7c4, 6px 6px 0 rgba(43, 29, 18, .35);
+  font: 14px/1.45 "Figtree", system-ui, sans-serif;
+}
+.compte h2 { font: 700 20px "Pixelify Sans", system-ui, sans-serif; margin: 0 0 14px; }
+.compte .choix-ligne { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.compte .choix-visi {
+  display: grid; gap: 4px; text-align: left; cursor: pointer; padding: 12px;
+  background: #fff; border: 3px solid #2b1d12; color: #2b1d12; font: inherit;
+}
+.compte .choix-visi b { font: 700 17px "Pixelify Sans", system-ui, sans-serif; }
+.compte .choix-visi span { font-size: 13px; color: #6b5442; }
+.compte .choix-visi.on { background: #d8f0c8; box-shadow: inset 0 0 0 3px #5dbb3f; }
+.compte .choix-visi:hover { filter: brightness(.97); }
+.compte .msg { min-height: 1.3em; font-size: 13px; margin-top: 8px; color: #e04848; font-weight: 600; }
+.compte .fin { display: flex; justify-content: flex-end; margin-top: 12px; }
+.compte button.doux {
+  font: 700 14px "Pixelify Sans", system-ui, sans-serif; padding: 6px 14px; cursor: pointer;
+  background: #9a9a9a; color: #fff; border: 2px solid #2b1d12; box-shadow: inset -2px -3px 0 #6d6d6d, inset 2px 2px 0 #c9c9c9;
+}
+@media (max-width: 520px) { .compte .choix-ligne { grid-template-columns: 1fr; } }
+
+/* Bannière de visite : sur une ligne quand il y a la place */
+.banner { width: max-content !important; max-width: calc(100% - 24px); flex-wrap: wrap; justify-content: center; border-radius: 0 !important; }
+.banner > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }

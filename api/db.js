@@ -1,12 +1,12 @@
 // API du jeu : un seul point d'entrée, /api/db
-//  POST {op:"join"}                       -> crée un joueur {id, token}
-//  POST {op:"moi"}                        -> vérifie un code de joueur {id}
+// Les comptes (inscription / connexion) sont gérés par /api/compte, les plans par /api/plans.
+//  POST {op:"moi"}                        -> vérifie la session {id}
 //  POST {op:"get",  path:"col/id"}        -> lit un document
 //  POST {op:"list", path:"col"}           -> lit tous les documents d'une collection
 //  POST {op:"set",  path:"col/id", data}  -> écrit SON document (jeton requis)
 //  POST {op:"delete", path:"col/id"}      -> efface SON document (jeton requis)
 const store = require("../lib/store");
-const { secretOk, nouveauJoueur, joueurDe, ipDe, tropDe, motInterdit } = require("../lib/securite");
+const { secretOk, joueurDe, ipDe, tropDe, motInterdit } = require("../lib/securite");
 
 const PUBLIC = ["profils", "galerie", "coeurs", "visites", "votes"];
 const KO = 1024;
@@ -22,14 +22,15 @@ function droits(s, moi) {
   if (PUBLIC.includes(s[0]) && s.length <= 2) {
     return { lire: true, ecrire: !!moi && s.length === 2 && s[1] === moi, col: s[0] };
   }
-  // Sauvegarde privée du plan : data/users/<moi>/workspace/plan/c0..c4 (lecture c0..c9)
-  if (s[0] === "data" && s[1] === "users" && s[3] === "workspace" && s[4] === "plan") {
+  // Contenu d'un plan : data/users/<moi>/plans/<planId>/c0..c4 (lecture c0..c9)
+  if (s[0] === "data" && s[1] === "users" && s[3] === "plans" && /^p_[\w-]{6,30}$/.test(s[4] || "")) {
     const proprio = !!moi && s[2] === moi;
     const n = s.length === 6 ? /^c(\d)$/.exec(s[5]) : null;
     return {
       lire: proprio && (s.length === 5 || !!n),
       ecrire: proprio && !!n && +n[1] <= 4,
       col: "plan",
+      planId: s[4],
     };
   }
   return { lire: false, ecrire: false };
@@ -106,17 +107,16 @@ module.exports = async (req, res) => {
   body = body || {};
   const ip = ipDe(req);
   try {
-    if (body.op === "join") {
-      if (await tropDe("join:" + ip, 120, 3600)) return res.status(429).json({ erreur: "trop de nouveaux joueurs, réessaie plus tard" });
-      return res.json(nouveauJoueur());
-    }
     const moi = joueurDe(req);
-    if (body.op === "moi") {
-      if (await tropDe("moi:" + ip, 20, 600)) return res.status(429).json({ erreur: "trop d'essais" });
-      return moi ? res.json({ id: moi }) : res.status(403).json({ erreur: "code invalide" });
-    }
+    if (!moi) return res.status(401).json({ erreur: "connecte-toi" });
+    if (body.op === "moi") return res.json({ id: moi });
     const s = segs(body.path);
     const d = droits(s, moi);
+    // Un plan ne peut être lu ou écrit que s'il existe et appartient au joueur
+    if (d.planId && (d.lire || d.ecrire)) {
+      const meta = await store.get("plans", d.planId);
+      if (!meta || meta.owner !== moi) { d.lire = false; d.ecrire = false; }
+    }
 
     if (body.op === "list" || body.op === "get") {
       if (await tropDe("lire:" + ip, 600, 600)) return res.status(429).json({ erreur: "trop de requêtes" });
@@ -151,6 +151,12 @@ module.exports = async (req, res) => {
     if (JSON.stringify(data).length > MAX[d.col]) return res.status(413).json({ erreur: "trop gros" });
     const pb = valider(d.col, data);
     if (pb) return res.status(400).json({ erreur: pb });
+    if (col === "profils") {
+      // Le pseudo est celui du compte : on ne peut pas le changer en douce
+      const ancien = await store.get("profils", id);
+      if (ancien && ancien.pseudo !== data.pseudo) return res.status(400).json({ erreur: "pseudo refusé" });
+      if (ancien) data.inscrit = ancien.inscrit;
+    }
     if (col === "galerie" && (await tropDe("galerie:" + ip, 30, 3600))) {
       return res.status(429).json({ erreur: "trop de publications, réessaie plus tard" });
     }

@@ -6,38 +6,45 @@ Hébergement : **Vercel** (gratuit) + base de données **Upstash Redis** (gratui
 
 ---
 
+## Comment ça marche pour les joueurs
+
+1. On arrive sur le site → page **connexion / inscription** (pseudo + mot de passe).
+2. **Première fois** : un premier plan est créé et le jeu propose de choisir un modèle.
+3. Chaque plan est **sauvegardé automatiquement** sur le compte. Il est **privé** par défaut ; le bouton 🔒 Privé / 🌍 Public dans la barre du jeu le montre (ou non) dans la galerie.
+4. **Mes plans** (`/profil.html`) : tous ses plans, son niveau, son XP, ses cœurs et ses favoris.
+5. **Galerie** (`/galerie.html`) : tous les plans publics. On peut les visiter en 3D, les aimer ❤, les sauver ⭐ et les copier chez soi 📋 pour les modifier.
+6. `/profil.html?u=<pseudo>` : la page publique d'un joueur.
+
 ## Ce qu'il y a dedans
 
 ```
-mon-appart-cosy/
-├── public/                 ← le site (ce que les joueurs voient)
-│   ├── index.html
-│   ├── app.js              ← tout le jeu (moteur 3D, catalogue, défis…)
-│   ├── jeu-serveur.js      ← branche le jeu sur notre API + fenêtre « Mon compte »
-│   ├── compte.css
-│   ├── admin.html/.js/.css ← page de modération
-│   └── mon-appart.json     ← ton appart « 3 pièces à meubler »
-├── api/
-│   ├── db.js               ← l'API du jeu (sauvegardes, galerie, cœurs, votes)
-│   ├── photo.js            ← sert les photos de la galerie (mises en cache)
-│   └── admin.js            ← modération (clé secrète)
-├── lib/
-│   ├── store.js            ← où sont rangées les données (Redis en ligne, un fichier en local)
-│   └── securite.js         ← jetons, limites anti-abus, filtre de mots
-├── dev-server.js           ← serveur pour tester sur ton ordi
-├── package.json
-└── vercel.json             ← config Vercel + en-têtes de sécurité
+public/
+├── connexion.html/.js/.css  ← se connecter / s'inscrire
+├── profil.html/.js          ← mes plans, niveau, favoris (ou profil public d'un joueur)
+├── galerie.html/.js         ← plans publics : visiter, aimer, sauver, copier
+├── cartes.js                ← cartes de plans (profil + galerie)
+├── site.js / site.css       ← session, en-tête, style commun (pixel art)
+├── img/fond.svg             ← décor de fond
+├── index.html + app.js      ← le jeu (éditeur 3D)
+├── jeu-serveur.js           ← relie le jeu au serveur (plan ouvert, sauvegardes, visites)
+├── theme-jeu.css            ← le jeu aux couleurs du site
+└── admin.html/.js/.css      ← modération
+api/
+├── compte.js   ← inscription, connexion, changement de mot de passe
+├── plans.js    ← plans, galerie, likes, favoris, copies
+├── db.js       ← sauvegardes du jeu
+├── photo.js    ← photos des plans (mises en cache)
+└── admin.js    ← modération
+lib/store.js, lib/securite.js
 ```
 
 ## Sécurité
 
-- **Comptes sans mot de passe** : chaque navigateur reçoit un identifiant et un jeton signé par le serveur (`APP_SECRET`). Seul ce jeton permet de modifier *ton* appart, *ta* fiche dans la galerie, *tes* cœurs et *ton* vote.
-- **Code de sauvegarde** : menu **Plan → Mon compte**. Il permet de retrouver son compte sur un autre appareil. Toute personne qui a ce code peut modifier l'appart : il ne faut pas le partager.
-- **Limites anti-abus** par connexion : 120 nouveaux joueurs par heure, 400 sauvegardes par 10 min, 30 publications en galerie par heure, 600 lectures par 10 min.
-- **Contrôle des données** : taille maximale par document, plans et photos vérifiés (seulement du JPEG), chemins autorisés listés un par un.
-- **Filtre de gros mots** sur les pseudos et les noms d'apparts (`lib/securite.js`, listes `PARTOUT` et `SEULS`).
-- **Modération** : la page `/admin.html` permet de retirer un appart ou de bloquer un joueur.
-- **En-têtes de sécurité** (CSP, anti-iframe, etc.) dans `vercel.json`.
+- **Mots de passe** hachés avec scrypt (jamais stockés en clair). Sessions signées par le serveur (`APP_SECRET`), valables 60 jours.
+- Un plan privé n'est lisible que par son propriétaire ; personne ne peut modifier, publier ou supprimer le plan d'un autre.
+- **Limites anti-abus** : essais de connexion (10 par compte / 15 min), inscriptions, sauvegardes, publications, likes, copies ; 30 plans maximum par joueur.
+- **Filtre de gros mots** sur les pseudos et les noms des plans publics. **Modération** sur `/admin.html`.
+- Pas d'e-mail : un mot de passe oublié ne peut pas être récupéré (pense à le noter).
 
 ---
 
@@ -52,7 +59,7 @@ npm run dev
 
 Ouvre **http://localhost:3000** (ou le port affiché).
 
-En local, les données sont rangées dans `.data/` (supprime ce dossier pour tout remettre à zéro). La page de modération s'ouvre sur `/admin.html` avec la clé `admin-local`.
+En local, les données sont rangées dans `.data/` (supprime ce dossier pour tout remettre à zéro). La page de modération s'ouvre sur `/admin.html` avec la clé `admin-local`. Tu arrives d'abord sur la page de connexion : crée-toi un compte.
 
 ---
 
