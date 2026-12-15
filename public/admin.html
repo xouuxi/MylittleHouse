@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Modération · Mon appart cosy</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<main>
+  <h1>🛡️ Modération</h1>
+  <form id="connexion">
+    <label>Clé admin <input id="cle" type="password" autocomplete="current-password" required></label>
+    <button>Ouvrir</button>
+  </form>
+  <p id="stats"></p>
+  <p id="msg" role="status"></p>
+  <section id="liste"></section>
+  <h2>Joueurs bloqués</h2>
+  <ul id="bannis"></ul>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>

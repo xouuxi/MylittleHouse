@@ -2,7 +2,7 @@
 
 Crée ton appartement en 3D, ajoute des pièces, décore-le avec plus de 1000 objets (dont tout un rayon Noël), joue avec la lumière orange… et partage-le avec les autres joueurs : **défis & niveaux**, **galerie**, **concours de déco** chaque semaine.
 
-Ce dossier est la version « hors claude.ai » du jeu, prête pour **Vercel**.
+Hébergement : **Vercel** (gratuit) + base de données **Upstash Redis** (gratuite).
 
 ---
 
@@ -13,18 +13,31 @@ mon-appart-cosy/
 ├── public/                 ← le site (ce que les joueurs voient)
 │   ├── index.html
 │   ├── app.js              ← tout le jeu (moteur 3D, catalogue, défis…)
-│   ├── jeu-serveur.js      ← branche le jeu sur notre API à la place de claude.ai
-│   └── mon-appart.json     ← ton appart « 3 pièces à meubler », sauvegardé tel quel
-├── api/db.js               ← l'API du jeu (sauvegardes, galerie, cœurs, votes)
-├── lib/store.js            ← où sont rangées les données (Redis en ligne, un fichier en local)
+│   ├── jeu-serveur.js      ← branche le jeu sur notre API + fenêtre « Mon compte »
+│   ├── compte.css
+│   ├── admin.html/.js/.css ← page de modération
+│   └── mon-appart.json     ← ton appart « 3 pièces à meubler »
+├── api/
+│   ├── db.js               ← l'API du jeu (sauvegardes, galerie, cœurs, votes)
+│   ├── photo.js            ← sert les photos de la galerie (mises en cache)
+│   └── admin.js            ← modération (clé secrète)
+├── lib/
+│   ├── store.js            ← où sont rangées les données (Redis en ligne, un fichier en local)
+│   └── securite.js         ← jetons, limites anti-abus, filtre de mots
 ├── dev-server.js           ← serveur pour tester sur ton ordi
 ├── package.json
-└── vercel.json
+└── vercel.json             ← config Vercel + en-têtes de sécurité
 ```
 
-**Comment marchent les comptes :** pas besoin de mot de passe. Au premier passage, le serveur donne à chaque navigateur un identifiant de joueur et un jeton secret (gardés dans le navigateur). Seul ce jeton permet de modifier *ton* appart, *ta* fiche dans la galerie, *tes* cœurs et *ton* vote. Les autres peuvent lire la galerie, mais personne ne peut toucher aux affaires d'un autre joueur.
+## Sécurité
 
-> ⚠️ Si tu vides les données du navigateur ou changes d'ordi, tu deviens un nouveau joueur. Pense à télécharger ton plan (menu **Plan → Download plan file**) de temps en temps.
+- **Comptes sans mot de passe** : chaque navigateur reçoit un identifiant et un jeton signé par le serveur (`APP_SECRET`). Seul ce jeton permet de modifier *ton* appart, *ta* fiche dans la galerie, *tes* cœurs et *ton* vote.
+- **Code de sauvegarde** : menu **Plan → Mon compte**. Il permet de retrouver son compte sur un autre appareil. Toute personne qui a ce code peut modifier l'appart : il ne faut pas le partager.
+- **Limites anti-abus** par connexion : 120 nouveaux joueurs par heure, 400 sauvegardes par 10 min, 30 publications en galerie par heure, 600 lectures par 10 min.
+- **Contrôle des données** : taille maximale par document, plans et photos vérifiés (seulement du JPEG), chemins autorisés listés un par un.
+- **Filtre de gros mots** sur les pseudos et les noms d'apparts (`lib/securite.js`, listes `PARTOUT` et `SEULS`).
+- **Modération** : la page `/admin.html` permet de retirer un appart ou de bloquer un joueur.
+- **En-têtes de sécurité** (CSP, anti-iframe, etc.) dans `vercel.json`.
 
 ---
 
@@ -33,65 +46,39 @@ mon-appart-cosy/
 Il te faut [Node.js](https://nodejs.org) (version 18 ou plus).
 
 ```bash
-cd mon-appart-cosy
 npm install
 npm run dev
 ```
 
-Ouvre **http://localhost:3000**. Au démarrage, choisis **« 🏠 L'appart d'Axelle »** pour retrouver ton appart.
+Ouvre **http://localhost:3000** (ou le port affiché).
 
-En local, les données sont rangées dans `.data/db.json` (tu peux supprimer ce fichier pour tout remettre à zéro).
+En local, les données sont rangées dans `.data/` (supprime ce dossier pour tout remettre à zéro). La page de modération s'ouvre sur `/admin.html` avec la clé `admin-local`.
 
 ---
 
 ## 2. Mettre en ligne sur Vercel
 
-### a) Envoyer le projet
+1. **Envoyer le projet** : `vercel login`, puis `vercel` dans ce dossier.
+2. **Brancher la base** : sur vercel.com → ton projet → onglet **Storage** → **Create Database** → **Upstash for Redis** (plan gratuit) → connecte-la au projet. Vercel ajoute tout seul `KV_REST_API_URL` et `KV_REST_API_TOKEN`.
+3. **Ajouter les secrets** (Settings → Environment Variables, ou `vercel env add`) :
+   - `APP_SECRET` : 64 caractères au hasard. **Ne le change plus jamais**, sinon tous les joueurs perdent leur compte.
+   - `ADMIN_KEY` : ta clé pour la page de modération (au moins 12 caractères).
+4. **Mettre en production** : `vercel --prod`.
 
-**Option simple, avec GitHub (conseillé) :**
-1. Crée un dépôt sur GitHub et pousse ce dossier dedans :
-   ```bash
-   git init
-   git add .
-   git commit -m "Mon appart cosy"
-   git branch -M main
-   git remote add origin https://github.com/TON-PSEUDO/mon-appart-cosy.git
-   git push -u origin main
-   ```
-2. Sur [vercel.com](https://vercel.com) → **Add New… → Project** → importe le dépôt.
-3. *Framework Preset* : **Other**. Ne change rien d'autre (le dossier `public` est déjà indiqué dans `vercel.json`). Clique **Deploy**.
+## Modérer
 
-**Option en ligne de commande :**
-```bash
-npm i -g vercel
-vercel login
-vercel          # premier envoi (aperçu)
-```
-
-### b) Brancher la base de données (obligatoire pour jouer à plusieurs)
-
-Sans base de données, Vercel ne garde rien entre deux visites. On utilise **Upstash Redis** (gratuit pour un petit jeu) :
-
-1. Dans ton projet sur Vercel → onglet **Storage** → **Create Database** → **Upstash** → **Redis** (plan gratuit) → connecte-le à ton projet.
-2. Vercel ajoute tout seul les variables `KV_REST_API_URL` et `KV_REST_API_TOKEN`. (Le code accepte aussi `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` si tu crées la base directement sur upstash.com.)
-3. **Redeploy** le projet (onglet Deployments → ⋯ → Redeploy), ou en ligne de commande : `vercel --prod`.
-
-C'est tout : ton jeu est sur `https://ton-projet.vercel.app` 🎉
-
-### c) Récupérer ton appart en ligne
-
-Ouvre ton site → **🏠 L'appart d'Axelle** → il est enregistré sur ton nouveau compte joueur. Ensuite **🎮 → Galerie** : choisis ton pseudo et publie-le !
-
----
+Ouvre `https://ton-site.vercel.app/admin.html` et entre ta `ADMIN_KEY`. Tu peux :
+- **Retirer** un appart de la galerie ;
+- **Bloquer** un joueur : son appart et son pseudo sont retirés, et il ne peut plus rien publier.
 
 ## Changer des choses
 
-- **Ton appart de départ** : remplace `public/mon-appart.json` par un plan téléchargé depuis le jeu (menu Plan → Download plan file), en gardant le même nom de fichier.
-- **Thèmes du concours** : dans `public/app.js`, cherche `THEMES=` (8 thèmes qui tournent chaque semaine).
+- **Ton appart de départ** : remplace `public/mon-appart.json` par un plan téléchargé depuis le jeu (menu **Plan → Télécharger le plan**), en gardant le même nom de fichier.
+- **Thèmes du concours** : dans `public/app.js`, cherche `THEMES=`.
 - **Défis** : cherche `DEFIS=` dans `public/app.js`.
+- **Mots interdits** : listes `PARTOUT` et `SEULS` dans `lib/securite.js`.
 
-## Bon à savoir
+## Limites du plan gratuit
 
-- Le jeu n'utilise que des fichiers statiques + une fonction `/api/db` : ça tient très largement dans le plan gratuit de Vercel.
-- Les photos de la galerie sont des petites images JPEG (≈ 30 Ko) prises depuis ta vue au moment où tu publies.
-- Pas de modération automatique : comme c'est public, garde un œil sur les pseudos et les noms d'apparts. Pour retirer une fiche, supprime la clé correspondante dans la base Upstash (hash `col:galerie`).
+- **Upstash** : 256 Mo de données et 500 000 commandes par mois. Une ouverture du jeu coûte environ 10 commandes, ce qui fait environ 40 000 visites par mois.
+- **Vercel Hobby** : réservé à un usage non commercial, largement suffisant pour ce jeu.

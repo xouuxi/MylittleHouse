@@ -1,0 +1,15 @@
+body { font-family: system-ui, sans-serif; background: #faf6f0; color: #2b2420; margin: 0; }
+main { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+h1 { margin-top: 0; }
+form { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; }
+input { font: inherit; padding: 8px 10px; border: 1px solid #d8cbbb; border-radius: 8px; }
+button { font: inherit; padding: 8px 14px; border: 0; border-radius: 8px; background: #ee8a1e; color: #fff; cursor: pointer; }
+button.gris { background: #8a7d72; }
+button.rouge { background: #c9372c; }
+#msg { min-height: 1.4em; color: #8a4b0f; }
+#liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.carte { background: #fff; border-radius: 12px; padding: 10px; box-shadow: 0 1px 4px #0001; }
+.carte img { width: 100%; border-radius: 8px; background: #eee; aspect-ratio: 560/380; object-fit: cover; }
+.carte b { display: block; margin: 6px 0 2px; }
+.carte small { color: #8a7d72; word-break: break-all; }
+.carte .actions { display: flex; gap: 6px; margin-top: 8px; }
