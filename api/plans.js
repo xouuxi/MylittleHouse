@@ -89,6 +89,8 @@ module.exports = async (req, res) => {
         const [profil, tous, aime, favoris] = await Promise.all([
           store.get("profils", moi), store.list("plans"), ensembleDe("aime", moi), ensembleDe("favoris", moi),
         ]);
+        // Compte supprimé (ou base remise à zéro) : la session ne vaut plus rien
+        if (!profil) return res.status(401).json({ erreur: "Ce compte n'existe plus." });
         const plans = tous.map((d) => d.data);
         const mes = plans.filter((p) => p.owner === moi).sort((a, b) => (b.maj || 0) - (a.maj || 0));
         const parId = Object.fromEntries(plans.map((p) => [p.id, p]));
