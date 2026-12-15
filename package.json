@@ -1,0 +1,13 @@
+{
+  "name": "mon-appart-cosy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mon appart cosy : crée et décore ton appart en 3D, défis, galerie et concours de déco.",
+  "scripts": {
+    "dev": "node dev-server.js"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.34.0"
+  },
+  "engines": { "node": ">=18" }
+}
