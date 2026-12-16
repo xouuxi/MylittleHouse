@@ -102,7 +102,7 @@ export function Connexion() {
           ))}
         </ul>
 
-        <Fin><p className="petit" style={{ gridColumn: "5/9" }}>My little house</p></Fin>
+        <Fin><p className="petit" style={{ gridColumn: "5/9" }}>Esquisse</p></Fin>
       </main>
     </Trame>
   );

@@ -1,8 +1,8 @@
 {
-  "name": "mon-appart-cosy",
+  "name": "studio-esquisse",
   "version": "1.0.0",
   "private": true,
-  "description": "My little house : crée et décore ton appart en 3D, défis, galerie et concours de déco.",
+  "description": "Esquisse : crée et décore ton appart en 3D, défis, galerie et concours de déco.",
   "scripts": {
     "dev": "npm run build && node dev-server.js",
     "dev:ui": "vite",

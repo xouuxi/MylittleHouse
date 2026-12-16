@@ -1,10 +1,10 @@
-# My little house
+# Esquisse
 
 Jeu de décoration d'appartement en 3D dans le navigateur : plus de 800 objets, défis, niveaux, galerie et concours de déco hebdomadaire.
 
-**Jouer en ligne : https://mon-appart-cosy.vercel.app**
+**Jouer en ligne : https://studio-esquisse.vercel.app**
 
-Curieux ? Commencer par [Découvrir My little house](DECOUVRIR.md).
+Curieux ? Commencer par [Découvrir Esquisse](DECOUVRIR.md).
 
 Hébergement : Vercel et Upstash Redis (plans gratuits).
 

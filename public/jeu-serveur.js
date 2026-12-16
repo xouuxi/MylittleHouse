@@ -66,7 +66,7 @@
     const q = new URLSearchParams({ plan: planId });
     if (voir) q.set("voir", voir);
     history.replaceState(null, "", "/index.html?" + q);
-    document.title = (meta.titre || "Mon plan") + " · My little house";
+    document.title = (meta.titre || "Mon plan") + " · Esquisse";
   }
 
   // ---------- Base de données vue par le jeu ----------
@@ -111,7 +111,7 @@
           const st = j.stats();
           await plans({ op: "maj", planId, ...st });
           meta.titre = st.titre;
-          document.title = (st.titre || "Mon plan") + " · My little house";
+          document.title = (st.titre || "Mon plan") + " · Esquisse";
           if (tout || Date.now() - dernierePhoto > 30000) {
             dernierePhoto = Date.now();
             const photo = j.photo();

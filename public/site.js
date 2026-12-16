@@ -91,7 +91,7 @@
         ]
       : [];
     const h = el("header", { class: "entete" }, [
-      el("a", { class: "logo", href: s ? "/profil.html" : "/connexion.html" }, [plumbob(), "My little house"]),
+      el("a", { class: "logo", href: s ? "/profil.html" : "/connexion.html" }, [plumbob(), "Esquisse"]),
       el("nav", { class: "nav", "aria-label": "Navigation" }, nav),
     ]);
     document.body.prepend(h);

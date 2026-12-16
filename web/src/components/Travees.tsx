@@ -1,5 +1,5 @@
 // Ce que partagent les pages (accueil, galerie, connexion) : la navigation sur la trame, les chapitres,
-// les plans dessinés et le pied « CHEZTOI ». Les styles sont dans public/accueil/accueil.css.
+// les plans dessinés et le pied « ESQUISSE ». Les styles sont dans public/accueil/accueil.css.
 import { StrictMode, useEffect, useRef, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -34,7 +34,7 @@ export function Trame({ liens = [], sortir, children }: { liens?: [col: number, 
     <>
       <div className="grille" aria-hidden />
       <header className="nav">
-        <a className="logo" href="/profil.html" aria-label="My little house, accueil">{LOGO}</a>
+        <a className="logo" href="/profil.html" aria-label="Esquisse, accueil">{LOGO}</a>
         {liens.map(([col, href, nom, ici]) => <a key={nom} href={href} data-col={col} aria-current={ici ? "page" : undefined}>{nom}</a>)}
         {sortir && <button type="button" onClick={sortir}>Sortir</button>}
         <i className="avance" />
@@ -176,7 +176,7 @@ export function Fin({ children }: { children: ReactNode }) {
   return (
     <footer ref={ref} className="fin">
       <div className="travees">{children}</div>
-      <div className="mot" aria-hidden><Monte texte="CHEZTOI" lettres /></div>
+      <div className="mot" aria-hidden><Monte texte="ESQUISSE" lettres /></div>
     </footer>
   );
 }

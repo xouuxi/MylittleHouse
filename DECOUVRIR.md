@@ -1,8 +1,8 @@
-# Découvrir My little house
+# Découvrir Esquisse
 
 Un atelier d'architecture intérieure dans le navigateur : on trace un plan à l'échelle, on le meuble, on le visite en 3D.
 
-**Essayer : https://mon-appart-cosy.vercel.app**
+**Essayer : https://studio-esquisse.vercel.app**
 
 Rien à installer. La page d'accueil se visite sans compte ; pour jouer, un pseudo et un mot de passe suffisent (aucun e-mail demandé).
 

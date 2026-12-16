@@ -123,12 +123,12 @@ export function Entete({ actif, flottant = false }: { actif: Onglet; flottant?: 
   return (
     <header className={cn("sticky top-3 z-50 flex items-center gap-3 px-6 py-3.5 max-sm:px-3 max-sm:py-2.5",
       flottant ? "cadre rounded-full max-sm:rounded-[22px]" : "top-0 rounded-t-[28px] border-b border-white/30 bg-white/[0.07] backdrop-blur-[28px] max-sm:rounded-t-[22px]")}>
-      <a href={session ? "/profil.html" : "/connexion.html"} aria-label="My little house, accueil"
+      <a href={session ? "/profil.html" : "/connexion.html"} aria-label="Esquisse, accueil"
         className={cn("group flex shrink-0 items-center gap-3 rounded-full pr-2", anneauFocus)}>
         <span className="verre grid size-[38px] place-items-center rounded-full transition-colors group-hover:bg-white/25">
           <Fleur />
         </span>
-        <span className={cn("font-titre text-[23px] leading-none font-normal", session && "max-lg:hidden")}>My little <em className="font-light">house</em></span>
+        <span className={cn("font-titre text-[23px] leading-none font-normal", session && "max-lg:hidden")}>Esquisse</span>
       </a>
 
       {session && (

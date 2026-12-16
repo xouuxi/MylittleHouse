@@ -66,9 +66,9 @@ export function Barre({ pseudo, chezMoi }: { pseudo: string; chezMoi: boolean })
   return (
     <Dialog.Root open={ouvert} onOpenChange={setOuvert} modal={false}>
       <header className="t-barre">
-        <a href="/profil.html" className="t-marque" aria-label="My little house, accueil">
+        <a href="/profil.html" className="t-marque" aria-label="Esquisse, accueil">
           <svg viewBox="0 0 48 26" aria-hidden><path d="M1 26V1h23v25M24 7h11v19M35 16h12v10" /></svg>
-          <span>MY LITTLE<br />HOUSE</span>
+          <span>ESQUISSE</span>
         </a>
         {moi && <p className="t-etiquette t-chiffres">NIV. {nv.n} · {nv.xp} XP · {moi.likesRecus} CŒUR{moi.likesRecus > 1 ? "S" : ""}</p>}
         <div role="group" aria-label="Version des polices" className="t-polices">

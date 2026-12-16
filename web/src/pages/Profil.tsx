@@ -214,7 +214,7 @@ function ProfilAutre({ pseudo }: { pseudo: string }) {
   if (error) return <Attente message={error.message} />;
   if (!profil.data || !galerie.data) return <Attente />;
   const d = profil.data, g = galerie.data;
-  document.title = d.pseudo + " · My little house";
+  document.title = d.pseudo + " · Esquisse";
   const etat: EtatJoueur = { moi: g.moi, aime: new Set(g.aime), favoris: new Set(g.favoris) };
   // Les cœurs à jour viennent du cache de la galerie quand le plan y est.
   const parId = new Map(g.plans.map((p) => [p.id, p]));

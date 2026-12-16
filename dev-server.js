@@ -47,4 +47,4 @@ http.createServer((req, res) => {
     res.writeHead(200, { "Content-Type": TYPES[path.extname(p)] || "application/octet-stream" });
     res.end(b);
   });
-}).listen(process.env.PORT || 3000, () => console.log("My little house → http://localhost:" + (process.env.PORT || 3000)));
+}).listen(process.env.PORT || 3000, () => console.log("Esquisse → http://localhost:" + (process.env.PORT || 3000)));
