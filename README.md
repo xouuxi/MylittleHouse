@@ -2,6 +2,10 @@
 
 Jeu de décoration d'appartement en 3D dans le navigateur : plus de 800 objets, défis, niveaux, galerie et concours de déco hebdomadaire.
 
+**Jouer en ligne : https://mon-appart-cosy.vercel.app**
+
+Curieux ? Commencer par [Découvrir My little house](DECOUVRIR.md).
+
 Hébergement : Vercel et Upstash Redis (plans gratuits).
 
 ## Fonctionnement
@@ -23,14 +27,23 @@ Hébergement : Vercel et Upstash Redis (plans gratuits).
 | Serveur | Fonctions Vercel (Node.js) |
 | Données | Upstash Redis en ligne, fichiers dans `.data/` en local |
 
-### La modélisation 3D
+### Un plan, deux vues
 
-Le jeu n'importe aucun modèle 3D : pas de Blender, pas de fichier `.glb`. Chaque meuble est **construit par du code** au moment de l'afficher, en assemblant des formes simples aux dimensions réelles, en mètres.
+Un plan est un simple fichier JSON, en mètres. Une pièce est une liste de points, une porte ou une fenêtre est placée sur un de ses côtés, et un meuble tient en un type, une position et un angle.
 
-Une fiche du catalogue décrit l'objet (nom, rayon, largeur, profondeur, hauteur, places assises) et contient une fonction `build` qui le fabrique. Voici un extrait simplifié du canapé :
+```json
+{ "name": "Cuisine", "pts": [[0, 0], [4.2, 0], [4.2, 6.3], [0, 6.3]],
+  "openings": [{ "edge": 3, "t": 3.95, "type": "window", "w": 4.6 }] }
+```
+
+Aucune forme 3D n'est enregistrée. La 2D et la 3D sont deux dessins de ces mêmes données : ce qui change dans l'une change dans l'autre.
+
+### La 3D
+
+Le jeu n'importe aucun modèle : ni Blender, ni fichier `.glb`. Chaque meuble est **construit par du code**, en assemblant des formes simples à leurs dimensions réelles. Voici un extrait simplifié du canapé :
 
 ```js
-// l'assise et le dossier : des boîtes aux bords arrondis
+// l'assise : une boîte aux bords arrondis
 t.box(largeur, 0.18, profondeur, { mat: "accent:fabric", r: 0.04 });
 
 // les accoudoirs : un seul côté décrit, l'autre est son miroir
@@ -40,19 +53,45 @@ t.mirrorX(cote => cote.cushion(0.21, 0.41, profondeur, { puff: 4 }));
 for (let i = 0; i < places; i++) t.cushion(0.6, 0.17, 0.64, { puff: 5 });
 ```
 
-La boîte à outils comprend des boîtes, des cylindres, des tores (le repose-pieds d'un tabouret), des formes tournées comme sur un tour de potier (`lathe`) et des coussins gonflés (`puff`). Les matières sont désignées par un nom (`wood:walnut`, `metal:brass`, `rubber:black`), ce qui permet de changer les couleurs sans toucher à la forme.
+La boîte à outils comprend des boîtes, des cylindres, des tores, des formes tournées (`lathe`, comme sur un tour de potier) et des coussins gonflés (`puff`). Une matière est désignée par un nom (`wood:walnut`, `metal:brass`).
 
-Avantage : des centaines d'objets sans aucun modèle à télécharger.
+À l'écran, Three.js ajoute les ombres en temps réel, l'occlusion ambiante (GTAO, qui assombrit les coins et le dessous des meubles) et un halo autour des lumières. Les murs situés devant la caméra s'abaissent pour laisser voir l'intérieur.
 
-### Le rendu
+### La 2D
 
-- Lumières et ombres portées en temps réel.
-- Occlusion ambiante (GTAO), qui assombrit les coins et le dessous des meubles.
-- Halo lumineux (bloom) autour des sources de lumière.
+La vue 2D n'est pas la 3D vue de dessus : elle est dessinée à part, au trait, avec l'API Canvas 2D. Le symbole de chaque meuble est tiré de son modèle 3D, il n'y a donc rien à dessiner deux fois. `public/plan-architecte.js` ajoute les cotes, le nord, l'échelle graphique et le cartouche.
 
-### Le plan 2D
+### Pourquoi du code plutôt que Blender
 
-La vue 2D est dessinée comme un plan d'architecte : murs noirs, mobilier au trait, cotes, nord, échelle et cartouche (`public/plan-architecte.js`).
+| Avec du code | Avec des modèles Blender |
+| --- | --- |
+| Rien à télécharger en plus | Un fichier par objet à charger |
+| Couleurs et matières modifiables à la volée | Variantes à préparer ou matières à remplacer |
+| Dimensions exactes, en mètres | Échelles à vérifier à chaque import |
+| Style homogène, une variante en quelques lignes | Liberté totale sur les formes |
+| Formes organiques difficiles | Formes organiques faciles |
+
+Pour un plan d'appartement, les meubles sont surtout des volumes géométriques : le code suffit et le jeu reste léger. Blender deviendrait intéressant pour des objets très détaillés (sculptures, animaux, plantes réalistes), au prix d'un chargement plus lourd et d'optimisations supplémentaires.
+
+### Rester fluide
+
+Ce que fait le moteur :
+
+- **Dessin à la demande** : la scène n'est recalculée que si la caméra ou le plan bouge.
+- **Instanciation** : les meubles identiques partagent leur géométrie (`InstancedMesh`). Dix chaises coûtent à peu près autant à envoyer au processeur graphique qu'une seule.
+- **Matières partagées** : une poignée de matières pour tout le catalogue, la couleur étant portée par la géométrie.
+- **Résolution plafonnée** sur les écrans très denses.
+- **Mode Rapide** : sans les effets, à résolution simple.
+- **Caches** : les symboles 2D sont réutilisés, et les vignettes du catalogue sont fabriquées par petites tranches pour ne pas figer la page.
+
+Pour ajouter un objet sans ralentir le jeu :
+
+- réutiliser les matières existantes ;
+- éviter les détails invisibles à l'échelle d'une pièce et les courbes trop finement découpées ;
+- limiter les lumières, qui coûtent bien plus cher que les formes ;
+- tester avec beaucoup d'exemplaires, sur un téléphone.
+
+Si le jeu rame : passer les **Détails** sur **Rapide** dans le menu, fermer les autres onglets et vérifier que l'accélération matérielle du navigateur est activée.
 
 ### Une particularité
 
