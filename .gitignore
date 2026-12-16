@@ -5,3 +5,10 @@ node_modules
 
 .vercel
 .env*
+
+# Pages du site générées par « npm run build » depuis web/
+public/ui/
+public/connexion.html
+public/profil.html
+public/galerie.html
+public/admin.html

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Labo DA · Mon appart cosy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Pinyon+Script&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=DM+Sans:opsz,wght@9..40,400..600&family=Caveat:wght@500;600&family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600&family=Parisienne&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Gochi+Hand&family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&family=Josefin+Sans:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="labo.css">
+</head>
+<body>
+
+<!-- Barre de comparaison (neutre, hors thème) -->
+<header class="lab-bar">
+  <div class="lab-title">Labo de direction artistique <span>· Mon appart cosy</span></div>
+  <nav class="lab-switch" role="tablist" aria-label="Directions artistiques">
+    <button role="tab" data-go="porcelaine"><i class="dots d1"></i><b>I.</b> Porcelaine d'Aube</button>
+    <button role="tab" data-go="herbier"><i class="dots d2"></i><b>II.</b> Herbier Secret</button>
+    <button role="tab" data-go="nacre"><i class="dots d3"></i><b>III.</b> Nuage Nacré</button>
+    <button role="tab" data-go="givre"><i class="dots d4"></i><b>IV.</b> Givre Doux</button>
+    <button role="tab" data-go="brume"><i class="dots d5"></i><b>V.</b> Brume</button>
+  </nav>
+  <div class="lab-shape" role="group" aria-label="Forme"><button data-shape="rond" class="on">Arrondi</button><button data-shape="carre">Carré</button></div>
+  <div class="lab-v" role="group" aria-label="Réglages direction V">
+    <select id="sceneSel" aria-label="Décor"><option value="sakura">Décor : Fenêtre en fleurs</option><option value="ville">Décor : Ville dans la brume</option><option value="pluie">Décor : Pluie sur la vitre</option><option value="photo">Décor : ma propre image…</option></select>
+    <select id="fontSel" aria-label="Typographie"><option value="edito">Police : Éditorial</option><option value="moderne">Police : Moderne</option><option value="doux">Police : Doux</option></select>
+    <input type="file" id="photoIn" accept="image/*" hidden>
+  </div>
+  <div class="lab-hint">Touches 1 à 5</div>
+</header>
+
+<div id="stage" data-da="porcelaine">
+  <canvas id="scene" aria-hidden="true"></canvas><div class="scene-veil" aria-hidden="true"></div>
+  <div class="bg-layer" aria-hidden="true"><i class="glow g1"></i><i class="glow g2"></i><i class="glow g3"></i><i class="rays"></i><i class="grain"></i><div class="sparkles"></div><svg class="leaves" viewBox="0 0 200 200"><path d="M20 190 C40 120 90 80 170 40 C120 100 80 140 20 190Z"/><path d="M20 190 C70 150 110 110 170 40" fill="none"/></svg></div>
+
+  <!-- ============ 1. MAQUETTE DE L'APPLICATION ============ -->
+  <section class="app">
+    <nav class="topnav">
+      <a class="logo"><span class="logo-mark"></span><span class="logo-txt">Mon appart <em data-k="logoEm">cosy</em></span></a>
+      <ul class="menu">
+        <li class="on"><a>Mon appart</a></li><li><a>Catalogue</a></li><li><a>Défis</a></li><li><a>Galerie</a></li>
+      </ul>
+      <div class="hud">
+        <div class="hud-chip" title="Pièces"><svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"/></svg><b id="coins">1 240</b></div>
+        <div class="hud-chip" title="Étoiles déco"><svg viewBox="0 0 24 24" class="ico"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><b>38</b></div>
+        <div class="level"><svg viewBox="0 0 40 40"><circle class="ring-bg" cx="20" cy="20" r="16"/><circle class="ring" id="lvlRing" cx="20" cy="20" r="16"/></svg><span>7</span></div>
+        <div class="avatar">A</div>
+      </div>
+    </nav>
+
+    <div class="play">
+      <div class="room-wrap">
+        <div class="room-head">
+          <div>
+            <p class="eyebrow">Pièce 2 sur 4</p>
+            <h1 class="room-title" data-k="roomTitle">Le salon</h1>
+          </div>
+          <div class="seg" role="group" aria-label="Ambiance">
+            <button class="on" data-amb="jour">Jour</button><button data-amb="soir">Soir</button>
+          </div>
+        </div>
+        <div class="room-frame" id="roomFrame">
+          <svg id="room" viewBox="0 0 600 500" aria-label="Aperçu isométrique de la pièce"></svg>
+          <div class="room-note" data-k="roomNote">un coin lecture, peut-être ?</div>
+        </div>
+        <div class="toolbar">
+          <button class="tool" title="Déplacer"><svg viewBox="0 0 24 24" class="ico"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button>
+          <button class="tool" title="Pivoter"><svg viewBox="0 0 24 24" class="ico"><path d="M20 12a8 8 0 11-2.3-5.6M20 4v4h-4"/></svg></button>
+          <button class="tool" title="Couleur"><svg viewBox="0 0 24 24" class="ico"><path d="M12 3c-5 0-9 3.6-9 8 0 3 2.4 4.5 4.5 4.5 1.5 0 2 1 2 2 0 1.8 1.2 3.5 3.5 3.5 4.7 0 8-4 8-9S17 3 12 3z"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7" r="1"/><circle cx="16" cy="10" r="1"/></svg></button>
+          <span class="tool-sep"></span>
+          <button class="btn btn-ghost" id="undo">Annuler</button>
+          <button class="btn btn-primary" data-open="modal">Enregistrer la pièce</button>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <div class="tabs" role="tablist">
+          <button class="on" data-tab="catalogue">Catalogue</button><button data-tab="inventaire">Inventaire</button><button data-tab="boutique">Boutique</button>
+        </div>
+        <label class="search"><svg viewBox="0 0 24 24" class="ico"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input placeholder="Chercher un objet…"></label>
+        <div class="chips"><span class="chip on">Tout</span><span class="chip">Assises</span><span class="chip">Lumières</span><span class="chip">Végétal</span></div>
+        <div class="items" id="items"></div>
+        <div class="panel-foot">
+          <div class="xp"><span>Niveau 7 · Décoratrice</span><span id="xpTxt">320 / 500 xp</span></div>
+          <div class="bar"><i id="xpBar" style="width:64%"></i></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ 2. CONCEPT ============ -->
+  <section class="sheet concept">
+    <div class="num">01</div>
+    <div class="concept-head">
+      <p class="eyebrow">Direction <span data-k="roman">I</span></p>
+      <h2 class="display" data-k="name">Porcelaine d'Aube</h2>
+      <p class="script-line" data-k="tagline">la lumière du matin, chez soi</p>
+    </div>
+    <div class="concept-body">
+      <p class="lead" data-k="concept"></p>
+      <div class="cols2">
+        <div><h3 class="h3">L'univers</h3><p data-k="univers"></p></div>
+        <div><h3 class="h3">Le langage graphique</h3><ul class="list" data-k="langage"></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. PALETTE ============ -->
+  <section class="sheet">
+    <div class="num">02</div>
+    <h2 class="h2">Palette</h2>
+    <p class="muted">Le blanc domine (≈ 70 %), les neutres chauds structurent (≈ 20 %), les pastels n'interviennent qu'en accent (≈ 10 %). Cliquer une pastille copie son code.</p>
+    <div class="palette" id="palette"></div>
+    <div class="ratio" id="ratio"></div>
+  </section>
+
+  <!-- ============ 4. TYPOGRAPHIE ============ -->
+  <section class="sheet">
+    <div class="num">03</div>
+    <h2 class="h2">Typographie</h2>
+    <div class="type-grid">
+      <div class="type-card"><p class="tlabel">Titres · <span data-k="fTitle"></span></p><p class="t-title">Un intérieur qui vous ressemble</p><p class="t-aa">Aa Bb Ff Gg &amp; 1 2 3</p></div>
+      <div class="type-card"><p class="tlabel">Interface · <span data-k="fUi"></span></p><p class="t-ui">Placez le fauteuil près de la fenêtre pour profiter de la lumière de l'après-midi. Lisible dès 13 px, chiffres tabulaires pour les compteurs.</p><p class="t-ui small">BOUTON · Étiquette · 1 240 pièces</p></div>
+      <div class="type-card"><p class="tlabel">Détails · <span data-k="fScript"></span></p><p class="t-script">bienvenue chez toi</p><p class="muted small">Jamais pour une information utile. Une à deux occurrences par écran, maximum.</p></div>
+    </div>
+    <div class="scale" id="scale"></div>
+    <h3 class="h3">Combinaisons alternatives (Google Fonts)</h3>
+    <ul class="list" data-k="altFonts"></ul>
+  </section>
+
+  <!-- ============ 5. COMPOSANTS ============ -->
+  <section class="sheet">
+    <div class="num">04</div>
+    <h2 class="h2">Composants</h2>
+    <div class="comp-grid">
+      <div class="comp">
+        <p class="tlabel">Boutons — survolez, cliquez</p>
+        <div class="row"><button class="btn btn-primary">Décorer</button><button class="btn btn-secondary">Aperçu</button><button class="btn btn-ghost">Plus tard</button></div>
+        <div class="row"><button class="btn btn-primary btn-sm">Acheter · 120</button><button class="btn btn-secondary" disabled>Verrouillé</button><button class="btn btn-icon" aria-label="Favori"><svg viewBox="0 0 24 24" class="ico"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></button></div>
+      </div>
+      <div class="comp">
+        <p class="tlabel">Sélection & réglages</p>
+        <div class="field"><span>Style de la pièce</span><div class="select" tabindex="0" id="sel"><b>Bohème douce</b><svg viewBox="0 0 24 24" class="ico"><path d="M6 9l6 6 6-6"/></svg><ul><li>Bohème douce</li><li>Scandinave</li><li>Romantique</li><li>Japandi</li></ul></div></div>
+        <div class="field inline"><span>Musique d'ambiance</span><button class="toggle on" aria-pressed="true"><i></i></button></div>
+        <div class="field"><span>Luminosité</span><input type="range" class="range" value="65"></div>
+      </div>
+      <div class="comp">
+        <p class="tlabel">Progression</p>
+        <div class="steps"><i class="done">1</i><b></b><i class="done">2</i><b></b><i class="cur">3</i><b class="todo"></b><i>4</i></div>
+        <div class="xp"><span>Défi « Coin lecture »</span><span>3 / 5</span></div><div class="bar"><i style="width:60%"></i></div>
+        <div class="badges"><span class="badge">Nouveau</span><span class="badge rare">Rare</span><span class="badge ok">Terminé</span><span class="badge lock">Niv. 9</span></div>
+      </div>
+      <div class="comp">
+        <p class="tlabel">Notifications & fenêtres</p>
+        <div class="row"><button class="btn btn-secondary" data-toast="unlock">Débloquer un objet</button><button class="btn btn-secondary" data-toast="info">Info</button></div>
+        <div class="row"><button class="btn btn-primary" data-open="modal">Ouvrir la modale</button></div>
+        <div class="notice"><svg viewBox="0 0 24 24" class="ico"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><div><b>Défi du jour</b><p>Ajoutez trois plantes dans la chambre.</p></div></div>
+      </div>
+    </div>
+    <h3 class="h3">Cartes</h3>
+    <div class="cards">
+      <article class="card shop"><div class="thumb" data-ico="fauteuil"></div><div class="card-b"><p class="eyebrow">Assise · Rare</p><h4>Fauteuil Nuage</h4><div class="price"><span>240</span><button class="btn btn-primary btn-sm">Acheter</button></div></div></article>
+      <article class="card challenge"><p class="eyebrow">Défi de la semaine</p><h4>Une chambre de printemps</h4><p class="muted small">Végétal, lin, lumière douce. 128 participantes.</p><div class="bar"><i style="width:40%"></i></div><button class="btn btn-ghost btn-sm">Participer →</button></article>
+      <article class="card room"><div class="room-mini"></div><div class="card-b"><h4>Cuisine de Léa</h4><p class="muted small">★ 4,9 · 312 visites</p></div></article>
+    </div>
+  </section>
+
+  <!-- ============ 6. ARRIÈRE-PLANS ============ -->
+  <section class="sheet">
+    <div class="num">05</div>
+    <h2 class="h2">Arrière-plans & atmosphère</h2>
+    <p data-k="bgText"></p>
+    <div class="bgs"><div class="bgtile b1"><span>Accueil</span></div><div class="bgtile b2"><span>Décoration</span></div><div class="bgtile b3"><span>Récompense</span></div></div>
+  </section>
+
+  <!-- ============ 7. RÈGLES ============ -->
+  <section class="sheet">
+    <div class="num">06</div>
+    <h2 class="h2">Règles du système</h2>
+    <div class="rules">
+      <div><h3 class="h3">Arrondis</h3><div class="radii"><i class="r1"></i><i class="r2"></i><i class="r3"></i><i class="r4"></i></div><p class="small muted" data-k="rRadius"></p></div>
+      <div><h3 class="h3">Ombres</h3><div class="shadows"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div><p class="small muted" data-k="rShadow"></p></div>
+      <div><h3 class="h3">Espacements</h3><div class="spaces"><i style="width:4px"></i><i style="width:8px"></i><i style="width:12px"></i><i style="width:16px"></i><i style="width:24px"></i><i style="width:32px"></i><i style="width:48px"></i></div><p class="small muted">Base 4 px · 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64. Marges d'écran ≥ 32 px : la respiration fait partie de l'identité.</p></div>
+      <div><h3 class="h3">Icônes</h3><div class="icons" id="icons"></div><p class="small muted" data-k="rIcons"></p></div>
+    </div>
+    <h3 class="h3">Animations</h3><p data-k="rMotion"></p>
+  </section>
+
+  <!-- ============ 8. BILAN ============ -->
+  <section class="sheet">
+    <div class="num">07</div>
+    <h2 class="h2">Références & bilan</h2>
+    <div class="cols3">
+      <div><h3 class="h3">Références visuelles</h3><ul class="list" data-k="refs"></ul></div>
+      <div><h3 class="h3">Avantages</h3><ul class="list plus" data-k="pros"></ul></div>
+      <div><h3 class="h3">Limites</h3><ul class="list minus" data-k="cons"></ul></div>
+    </div>
+  </section>
+
+  <footer class="foot"><span class="script-line small-script" data-k="signature">à bientôt</span></footer>
+
+  <!-- Modale -->
+  <div class="scrim" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+      <button class="close" data-close aria-label="Fermer">×</button>
+      <div class="modal-orn"></div>
+      <p class="eyebrow">Pièce terminée</p>
+      <h3 id="mt" class="display-sm">Votre salon est prêt</h3>
+      <p class="script-line" data-k="modalScript">quelle douceur !</p>
+      <div class="rewards"><div><b>+ 80</b><span>pièces</span></div><div><b>+ 120</b><span>xp</span></div><div><b>1</b><span>objet rare</span></div></div>
+      <div class="row center"><button class="btn btn-ghost" data-close>Continuer à décorer</button><button class="btn btn-primary" data-close>Partager en galerie</button></div>
+    </div>
+  </div>
+  <div class="toasts" id="toasts"></div>
+</div>
+
+<script src="labo.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

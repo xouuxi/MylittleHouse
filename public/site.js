@@ -91,13 +91,13 @@
         ]
       : [];
     const h = el("header", { class: "entete" }, [
-      el("a", { class: "logo", href: s ? "/profil.html" : "/connexion.html" }, [plumbob(), "Mon appart cosy"]),
+      el("a", { class: "logo", href: s ? "/profil.html" : "/connexion.html" }, [plumbob(), "My little house"]),
       el("nav", { class: "nav", "aria-label": "Navigation" }, nav),
     ]);
     document.body.prepend(h);
   }
 
-  const NIVEAUX = [[0, "Nouvel·le locataire"], [100, "Déco-curieux·se"], [250, "Chineur·se"], [450, "Home stylist"], [700, "Pro du cosy"], [1000, "Architecte d'intérieur"], [1400, "Star de la déco"], [1900, "Légende du cocooning"], [2500, "Maître·sse du matcha 🍵"], [3200, "Icône cosy"]];
+  const NIVEAUX = [[0, "Stagiaire d'agence"], [100, "Dessinateur·rice"], [250, "Projeteur·se"], [450, "Architecte d'intérieur"], [700, "Chef·fe de projet"], [1000, "Architecte DPLG"], [1400, "Maître·sse d'œuvre"], [1900, "Urbaniste"], [2500, "Grand Prix matcha 🍵"], [3200, "Bâtisseur·se de légende"]];
   function niveau(xp) {
     xp = xp || 0;
     let i = 0;

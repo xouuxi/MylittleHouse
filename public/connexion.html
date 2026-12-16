@@ -3,53 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Connexion · Mon appart cosy</title>
+<title>Connexion · My little house</title>
 <meta name="description" content="Crée et décore ton appart en 3D, partage tes plans dans la galerie et récolte des cœurs.">
-<meta name="theme-color" content="#8a5a33">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8F%A0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Figtree:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="site.css">
-<link rel="stylesheet" href="connexion.css">
+<meta name="theme-color" content="#f0f0f0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;900&display=swap">
+<link rel="stylesheet" href="/accueil/accueil.css">
+  <script type="module" crossorigin src="/ui/connexion-KdsQmZDR.js"></script>
+  <link rel="modulepreload" crossorigin href="/ui/utils-C7hhAQpq.js">
+  <link rel="modulepreload" crossorigin href="/ui/Travees-BI7yI6XL.js">
 </head>
-<body class="site">
-<main class="page accueil">
-  <section class="intro">
-    <h1 class="titre-pixel blanc gros">Construis l'appart<br>de tes rêves</h1>
-    <ul class="atouts">
-      <li>🧱 Trace tes pièces et meuble-les avec plus de 1000 objets</li>
-      <li>🎄 Un rayon Noël, des lumières cosy, la vue en 3D</li>
-      <li>🖼️ Partage tes plans dans la galerie et récolte des cœurs</li>
-      <li>🏆 Relève des défis et monte de niveau</li>
-    </ul>
-  </section>
-
-  <section class="panneau carte-connexion">
-    <div class="onglets" role="tablist">
-      <button type="button" id="tab-connexion" class="on" role="tab" aria-selected="true">Se connecter</button>
-      <button type="button" id="tab-inscription" role="tab" aria-selected="false">S'inscrire</button>
-    </div>
-    <form id="formulaire" class="panneau interieur" novalidate>
-      <h2 class="titre-pixel" id="titre-form">Content de te revoir !</h2>
-      <label class="champ">
-        <span>Pseudo</span>
-        <input id="pseudo" name="username" autocomplete="username" required minlength="3" maxlength="20" spellcheck="false">
-        <div class="aide" id="aide-pseudo" hidden>3 à 20 caractères : lettres, chiffres, _ ou -. Il sera visible dans la galerie.</div>
-      </label>
-      <label class="champ">
-        <span>Mot de passe</span>
-        <input id="mdp" type="password" name="password" autocomplete="current-password" required minlength="6" maxlength="100">
-        <div class="aide" id="aide-mdp" hidden>Au moins 6 caractères. Note-le bien : on ne peut pas le récupérer sans lui.</div>
-      </label>
-      <label class="champ" id="bloc-mdp2" hidden>
-        <span>Répète le mot de passe</span>
-        <input id="mdp2" type="password" autocomplete="new-password" maxlength="100">
-      </label>
-      <p class="erreur" id="erreur" role="alert"></p>
-      <button class="bouton gros-bouton" id="valider" type="submit">▶ Jouer</button>
-    </form>
-  </section>
-</main>
-<script src="site.js"></script>
-<script src="connexion.js"></script>
+<body>
+<div id="racine"></div>
 </body>
 </html>

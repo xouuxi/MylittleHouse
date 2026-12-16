@@ -1,0 +1,459 @@
+/* =====================================================================
+   THÈME « BRUME CLAIR » DU JEU (index.html) — chargé après brume.css.
+   Dans l'éditeur, le décor peint ne se voit plus : un fond blanc chaud, uni,
+   avec une lueur rose et pêche à peine visible. La 3D garde toute l'attention.
+   Surfaces : verre blanc (presque opaque), texte encre #2C2630, accents doux.
+   Ne change que l'apparence ; seuls « Mes plans », « Galerie » et « Privé / Public »
+   quittent la barre du haut (le logo ramène à l'accueil, la visibilité reste
+   dans le menu Plan).
+   ===================================================================== */
+
+html.brume {
+  --ic-maison: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8%27/%3E%3Cpath d=%27M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z%27/%3E%3C/svg%3E");
+  --ic-trophee: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M6 9H4.5a2.5 2.5 0 0 1 0-5H6%27/%3E%3Cpath d=%27M18 9h1.5a2.5 2.5 0 0 0 0-5H18%27/%3E%3Cpath d=%27M4 22h16%27/%3E%3Cpath d=%27M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22%27/%3E%3Cpath d=%27M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22%27/%3E%3Cpath d=%27M18 2H6v7a6 6 0 0 0 12 0V2Z%27/%3E%3C/svg%3E");
+  --ic-soleil: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%274%27/%3E%3Cpath d=%27M12 2v2%27/%3E%3Cpath d=%27M12 20v2%27/%3E%3Cpath d=%27m4.93 4.93 1.41 1.41%27/%3E%3Cpath d=%27m17.66 17.66 1.41 1.41%27/%3E%3Cpath d=%27M2 12h2%27/%3E%3Cpath d=%27M20 12h2%27/%3E%3Cpath d=%27m6.34 17.66-1.41 1.41%27/%3E%3Cpath d=%27m19.07 4.93-1.41 1.41%27/%3E%3C/svg%3E");
+  --ic-couchant: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 10V2%27/%3E%3Cpath d=%27m4.93 10.93 1.41 1.41%27/%3E%3Cpath d=%27M2 18h2%27/%3E%3Cpath d=%27M20 18h2%27/%3E%3Cpath d=%27m19.07 10.93-1.41 1.41%27/%3E%3Cpath d=%27M22 22H2%27/%3E%3Cpath d=%27m16 6-4 4-4-4%27/%3E%3Cpath d=%27M16 18a4 4 0 0 0-8 0%27/%3E%3C/svg%3E");
+  --ic-flamme: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z%27/%3E%3C/svg%3E");
+  --ic-sapin: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z%27/%3E%3Cpath d=%27M12 22v-3%27/%3E%3C/svg%3E");
+  --ic-lune: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z%27/%3E%3C/svg%3E");
+  --ic-ampoule: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5%27/%3E%3Cpath d=%27M9 18h6%27/%3E%3Cpath d=%27M10 22h4%27/%3E%3C/svg%3E");
+  --j-encre: #2C2630;
+  --j-encre-2: rgba(44, 38, 48, .66);
+  --j-encre-3: rgba(44, 38, 48, .46);
+  --j-trait: rgba(44, 38, 48, .10);
+  --j-trait-2: rgba(44, 38, 48, .18);
+  --j-voile: rgba(44, 38, 48, .05);
+  --j-surface: rgba(255, 255, 255, .78);
+  --j-surface-pleine: rgba(255, 255, 255, .92);
+  --j-flou: blur(24px) saturate(1.1);
+  --j-ombre: 0 18px 44px -28px rgba(60, 36, 50, .38);
+  --j-ombre-fenetre: 0 40px 90px -40px rgba(60, 36, 50, .45);
+  --j-focus: 0 0 0 3px rgba(255, 179, 188, .55);
+
+  /* Variables lues par le jeu. Le dessin 2D/3D les relit et leur ajoute de la transparence :
+     elles doivent rester en hexadécimal à 6 chiffres (pas de rgba ni de var()). */
+  --bg: #f7f3f1 !important; /* --stage (fond de la scène 3D) garde la valeur d'origine du jeu */
+  --panel: #fffdfc !important; --panel-2: #f3eeec !important;
+  --line: #e7e0dd !important; --line-2: #d4cbc8 !important;
+  --fg: #2c2630 !important; --fg-2: #6f6670 !important; --fg-3: #978e95 !important;
+  --accent: #2c2630 !important; --accent-fg: #ffffff !important; --accent-soft: #efe9e8 !important; --accent-ink: #2c2630 !important;
+  --select: #e48a9a !important; --danger: #d2697a !important;
+  --warn-soft: #fff1e0 !important; --warn-ink: #9a6232 !important;
+  --paper: #fbf9f7 !important; --plan-ink: #3a3238 !important; --plan-wall: #3a3238 !important; --plan-glass: #a9c6d3 !important;
+  --plan-grid: rgba(44, 38, 48, .05) !important; --plan-grid2: rgba(44, 38, 48, .11) !important;
+  --shadow: var(--j-ombre) !important; --is-dark: 0 !important;
+  --display: "Cormorant", Georgia, serif !important; --body: "Manrope", system-ui, sans-serif !important;
+  --r: 16px !important;
+  background: #f7f3f1;
+}
+
+/* ---------- Fond : blanc chaud, plus de décor ---------- */
+html.brume body {
+  background:
+    radial-gradient(55% 45% at 88% 0%, rgba(255, 208, 214, .38), transparent 70%),
+    radial-gradient(45% 40% at 0% 100%, rgba(255, 227, 194, .32), transparent 70%),
+    #f7f3f1 !important;
+  color: var(--j-encre); font: 13px/1.45 var(--brume-texte); text-shadow: none;
+}
+html.brume body::before, html.brume body::after { display: none; }
+html.brume .brume-decor { display: none; }
+html.brume ::selection { background: rgba(255, 179, 188, .45); }
+html.brume * { scrollbar-width: thin; scrollbar-color: rgba(44, 38, 48, .22) transparent; }
+html.brume input[type="range"] { accent-color: var(--j-encre); }
+html.brume .warm-range { accent-color: #e48a9a; }
+
+/* Focus : anneau rose doux, jamais de contour bleu */
+html.brume .btn:focus-visible, html.brume summary:focus-visible, html.brume button:focus-visible, html.brume a:focus-visible,
+html.brume .in:focus-visible, html.brume .brand:focus-visible { outline: none !important; box-shadow: var(--j-focus) !important; }
+
+/* ---------- Barre du haut, panneau latéral, barre d'état ---------- */
+html.brume .top, html.brume .side, html.brume .status {
+  background: rgba(255, 255, 255, .7) !important; border-color: var(--j-trait) !important; box-shadow: none !important;
+  -webkit-backdrop-filter: var(--j-flou); backdrop-filter: var(--j-flou); color: var(--j-encre);
+}
+html.brume .top { position: relative; z-index: 20; border-bottom: 1px solid var(--j-trait) !important; padding-top: 9px !important; padding-bottom: 9px !important; }
+html.brume .side { border-right-width: 1px !important; }
+html.brume .status { border-top-width: 1px !important; color: var(--j-encre-2); }
+html.brume .status b { color: var(--j-encre); }
+html.brume .side-grip { background: rgba(255, 255, 255, .85) !important; border-color: var(--j-trait) !important; color: var(--j-encre-2); }
+
+/* Logo : maison au trait dans un rond, ramène à l'accueil (lien ajouté par jeu-serveur.js) */
+html.brume .brand {
+  font-size: 0 !important; gap: 0 !important; width: 38px; height: 38px; flex: none; justify-content: center; align-items: center; cursor: pointer;
+  border-radius: 50%; border: 1px solid var(--j-trait-2); background: rgba(255, 255, 255, .9); color: var(--j-encre);
+  box-shadow: 0 6px 16px -10px rgba(60, 36, 50, .4); transition: background-color .2s, transform .2s;
+}
+html.brume .brand > * { display: none !important; }
+html.brume .brand::before { content: ""; width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--ic-maison) center / contain no-repeat; mask: var(--ic-maison) center / contain no-repeat; }
+html.brume .brand:hover { background: #fff; transform: translateY(-1px); }
+
+/* Seuls le logo et le niveau restent : « Mes plans », « Galerie » et « Privé » quittent la barre */
+html.brume .top .btn-site { display: none !important; }
+
+/* Nom du plan */
+html.brume .top .plan-name, html.brume .top input { color: var(--j-encre) !important; }
+html.brume .top input[type="text"] {
+  background: var(--j-voile) !important; border: 1px solid transparent !important; border-radius: 999px !important;
+  font: italic 400 20px var(--brume-titre) !important; padding: 4px 16px !important; min-height: 36px; transition: background-color .2s, border-color .2s;
+}
+html.brume .top input[type="text"]:hover { background: rgba(44, 38, 48, .07) !important; }
+html.brume .top input[type="text"]:focus { background: #fff !important; border-color: var(--j-trait-2) !important; box-shadow: var(--j-focus); }
+html.brume .saved { color: var(--j-encre-3); }
+
+/* Niveau : pilule transparente avec un trophée au trait */
+html.brume .btn.jeu-btn {
+  display: inline-flex !important; align-items: center; gap: 6px; height: 34px; padding: 0 14px !important;
+  font: 500 12.5px var(--brume-texte) !important; letter-spacing: .04em; color: var(--j-encre) !important; text-shadow: none !important;
+  background: transparent !important; border: 1px solid var(--j-trait-2) !important; border-radius: 999px !important;
+  box-shadow: none !important; transition: transform .2s, background-color .2s;
+}
+html.brume .btn.jeu-btn:hover { background: var(--j-voile) !important; transform: translateY(-1px); filter: none; }
+html.brume .btn.jeu-btn > span:first-child { display: none; }
+html.brume .btn.jeu-btn::before { content: ""; width: 15px; height: 15px; flex: none; background: currentColor; -webkit-mask: var(--ic-trophee) center / contain no-repeat; mask: var(--ic-trophee) center / contain no-repeat; }
+html.brume .btn.jeu-btn b { font-weight: 600; }
+html.brume .btn.jeu-btn .hide-sm { color: var(--j-encre-2); }
+
+/* ---------- Boutons ---------- */
+html.brume .btn { border-radius: 999px !important; font-family: var(--brume-texte) !important; font-weight: 500; letter-spacing: .02em; color: var(--j-encre); transition: background-color .2s, transform .2s, box-shadow .2s; }
+html.brume .btn.ghost:hover, html.brume .menu > summary.ghost:hover { background: var(--j-voile) !important; }
+html.brume .btn.soft { background: rgba(255, 255, 255, .85) !important; border-color: var(--j-trait-2) !important; }
+html.brume .btn.soft:hover { background: #fff !important; transform: translateY(-1px); }
+html.brume .btn.primary, html.brume .btn.accent {
+  background: var(--j-encre) !important; color: #fff !important; border: 1px solid var(--j-encre) !important;
+  box-shadow: 0 8px 20px -12px rgba(44, 38, 48, .6) !important; font-family: var(--brume-texte) !important;
+}
+html.brume .btn.primary:hover, html.brume .btn.accent:hover { filter: none; background: #3d3541 !important; transform: translateY(-1px); }
+html.brume .btn.on { background: rgba(44, 38, 48, .08) !important; color: var(--j-encre) !important; }
+html.brume .btn:active { transform: scale(.98); }
+
+/* Champs, listes déroulantes */
+html.brume .in, html.brume select.in { color: var(--j-encre); border-radius: 999px; }
+html.brume .in::placeholder { color: var(--j-encre-3); }
+html.brume select.in option { color: var(--j-encre); }
+
+/* Puces, segments, onglets */
+html.brume .chip { border-radius: 999px !important; background: rgba(255, 255, 255, .7) !important; border-color: var(--j-trait) !important; color: var(--j-encre-2) !important; font-weight: 500; }
+html.brume .chip:hover { border-color: var(--j-trait-2) !important; color: var(--j-encre) !important; }
+html.brume .chip.on { background: var(--j-encre) !important; border-color: #fff !important; color: #fff !important; }
+html.brume .seg { border-radius: 999px !important; background: var(--j-voile) !important; border: 1px solid var(--j-trait) !important; padding: 3px !important; }
+html.brume .seg button { border-radius: 999px !important; color: var(--j-encre-2); font-weight: 500; }
+html.brume .seg button.on, html.brume .modes button.on { background: #fff !important; color: var(--j-encre) !important; box-shadow: 0 4px 12px -6px rgba(60, 36, 50, .45) !important; }
+html.brume .modes button { border-radius: 999px !important; }
+html.brume .tabs { border-bottom: 0 !important; gap: 2px; padding: 3px; width: fit-content; max-width: 100%; border-radius: 999px; background: var(--j-voile); border: 1px solid var(--j-trait) !important; }
+html.brume .tabs > button { border: 0 !important; margin: 0 !important; border-radius: 999px; padding: 7px 16px; color: var(--j-encre-2); font: 500 12.5px var(--brume-texte); letter-spacing: .02em; }
+html.brume .tabs > button:hover { color: var(--j-encre); }
+html.brume .tabs > button.on { background: #fff; color: var(--j-encre); box-shadow: 0 4px 12px -6px rgba(60, 36, 50, .45); }
+html.brume .tabs .grow { display: none; }
+
+/* Catalogue : cartes blanches, vignettes sur fond très clair */
+html.brume .card { background: rgba(255, 255, 255, .8) !important; border: 1px solid var(--j-trait) !important; border-radius: 16px !important; transition: transform .2s, box-shadow .2s, border-color .2s; }
+html.brume .card:hover { border-color: var(--j-trait-2) !important; box-shadow: var(--j-ombre) !important; transform: translateY(-2px); }
+html.brume .card.on { border-color: #e48a9a !important; box-shadow: 0 0 0 2px rgba(228, 138, 154, .45) !important; }
+html.brume .card-n { font-weight: 600; }
+html.brume .thumb { border-radius: 12px; background: #f4efed !important; }
+html.brume .cards-scroll h4, html.brume .modal h4, html.brume .report h3 { font: 600 10.5px var(--brume-texte) !important; letter-spacing: .16em !important; text-transform: uppercase; color: var(--j-encre-3) !important; }
+
+/* ---------- Outils posés sur la 3D : verre transparent (comme avant), texte blanc ---------- */
+html.brume .tools, html.brume .hud-nav, html.brume .hud .seg.big, html.brume .hud-view > .menu > .hudbtn, html.brume .inspector, html.brume .guide {
+  background: rgba(44, 34, 46, .32) !important; border: 1px solid rgba(255, 255, 255, .36) !important; color: #fff !important;
+  box-shadow: 0 14px 34px -22px rgba(20, 10, 30, .55) !important; text-shadow: 0 1px 10px rgba(20, 10, 30, .35);
+  -webkit-backdrop-filter: blur(20px) saturate(1.15); backdrop-filter: blur(20px) saturate(1.15);
+}
+html.brume .tools { border-radius: 18px !important; padding: 4px !important; gap: 2px; }
+html.brume .tools > button { border-radius: 14px; color: rgba(255, 255, 255, .85) !important; }
+html.brume .tools > button:hover { background: rgba(255, 255, 255, .16) !important; color: #fff !important; }
+html.brume .tools > button.on { background: rgba(255, 255, 255, .92) !important; color: var(--j-encre) !important; text-shadow: none; }
+html.brume .hud-nav { border-radius: 999px !important; padding: 3px !important; }
+html.brume .hud-nav .hudbtn, html.brume .hud-view > .menu > .hudbtn { color: #fff !important; }
+html.brume .hud-nav .hudbtn { background: transparent !important; }
+html.brume .hud-nav .hudbtn:hover, html.brume .hud-view > .menu > .hudbtn:hover { background: rgba(255, 255, 255, .18) !important; }
+html.brume .hud .seg.big { border-radius: 999px !important; }
+html.brume .hud .seg.big button { color: rgba(255, 255, 255, .85) !important; }
+html.brume .hud .seg.big button.on { background: rgba(255, 255, 255, .92) !important; color: var(--j-encre) !important; text-shadow: none; }
+html.brume .hud-view > .menu > .hudbtn { border-radius: 999px !important; min-height: 40px; }
+html.brume .hud:has(details[open]), html.brume .tools:has(details[open]) { z-index: 30; }
+html.brume .stage-wrap, html.brume .stage { background: transparent !important; }
+html.brume .inspector { border-radius: 18px !important; }
+/* Dans l'inspecteur, les champs et boutons restent lisibles sur le verre foncé */
+html.brume .inspector .btn:not(.primary) { color: #fff !important; }
+html.brume .inspector .btn.soft { background: rgba(255, 255, 255, .14) !important; border-color: rgba(255, 255, 255, .36) !important; }
+html.brume .inspector .in, html.brume .inspector select.in { color: #fff !important; background-color: rgba(255, 255, 255, .14) !important; border: 1px solid rgba(255, 255, 255, .4) !important; border-radius: 999px !important; }
+html.brume .inspector .in:focus { background-color: rgba(255, 255, 255, .22) !important; box-shadow: 0 0 0 3px rgba(255, 255, 255, .35) !important; outline: none; }
+html.brume .inspector label, html.brume .inspector .lbl, html.brume .inspector .meta { color: rgba(255, 255, 255, .8) !important; }
+html.brume .inspector .field-l { color: rgba(255, 255, 255, .85) !important; font: 600 10.5px var(--brume-texte); letter-spacing: .16em; text-transform: uppercase; }
+html.brume .inspector .seg button:not(.on) { color: rgba(255, 255, 255, .85) !important; }
+html.brume .inspector select.in option { color: var(--j-encre); }
+html.brume .inspector .hint, html.brume .inspector small { color: rgba(255, 255, 255, .75) !important; }
+
+/* Bouton « Lumière » : ampoule au trait au lieu du cœur orange */
+html.brume summary.hudbtn[title="Ambiance lumineuse"] { display: inline-flex; align-items: center; gap: 6px; }
+html.brume summary.hudbtn[title="Ambiance lumineuse"] > span:first-child { display: none; }
+html.brume summary.hudbtn[title="Ambiance lumineuse"]::before { content: ""; width: 16px; height: 16px; flex: none; background: currentColor; -webkit-mask: var(--ic-ampoule) center / contain no-repeat; mask: var(--ic-ampoule) center / contain no-repeat; }
+
+/* ---------- Menus, fenêtres, bannières ---------- */
+html.brume .menu-pop, html.brume .light-pop, html.brume .modal {
+  background: rgba(255, 255, 255, .9) !important; color: var(--j-encre); border: 1px solid var(--j-trait) !important;
+  box-shadow: var(--j-ombre-fenetre) !important; -webkit-backdrop-filter: blur(30px) saturate(1.15); backdrop-filter: blur(30px) saturate(1.15);
+}
+html.brume .menu-pop, html.brume .light-pop { border-radius: 20px !important; padding: 8px !important; }
+html.brume .modal { border-radius: 22px !important; }
+html.brume .menu-item { border-radius: 12px !important; color: var(--j-encre); }
+html.brume .menu-item:hover { background: var(--j-voile) !important; }
+html.brume .menu-item small { color: var(--j-encre-3) !important; }
+html.brume .menu-pop hr { border-top-color: var(--j-trait) !important; }
+html.brume .scrim { background: rgba(60, 40, 50, .18) !important; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+html.brume .modal-h { border-bottom-color: var(--j-trait) !important; }
+html.brume .modal-h h2, html.brume .modal-h h3, html.brume .modal h2 { font: italic 300 28px/1.1 var(--brume-titre) !important; color: var(--j-encre); }
+html.brume .modal .hint, html.brume .hint { color: var(--j-encre-2) !important; }
+html.brume .modal-f { border-top-color: var(--j-trait) !important; }
+html.brume .banner {
+  background: rgba(255, 255, 255, .9) !important; color: var(--j-encre) !important; border: 1px solid var(--j-trait) !important;
+  border-radius: 999px !important; font-family: var(--brume-texte) !important; box-shadow: var(--j-ombre) !important;
+  -webkit-backdrop-filter: var(--j-flou); backdrop-filter: var(--j-flou);
+}
+html.brume .toast, html.brume .toast-site {
+  background: rgba(44, 38, 48, .88) !important; color: #fff !important; border: 0 !important; border-radius: 999px !important;
+  font: 500 13px var(--brume-texte) !important; box-shadow: 0 16px 40px -18px rgba(44, 38, 48, .6) !important; text-shadow: none !important;
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+}
+html.brume .toast button { color: #FFD0D6 !important; }
+
+/* Modèles (fenêtre d'accueil du jeu) */
+html.brume .tpl { border: 1px solid var(--j-trait) !important; border-radius: 16px !important; background: rgba(255, 255, 255, .8) !important; color: var(--j-encre); transition: transform .2s, box-shadow .2s; }
+html.brume .tpl:hover { background: #fff !important; box-shadow: var(--j-ombre); transform: translateY(-2px); }
+html.brume .tpl b { font: italic 400 19px var(--brume-titre); }
+html.brume .tpl.main { background: var(--j-encre) !important; border-color: #fff !important; color: #fff; }
+html.brume .tpl.main:hover { filter: none; background: #3d3541 !important; }
+
+/* Ambiances de lumière : icônes au trait, choix actif en encre */
+html.brume .light-grid { gap: 6px; }
+html.brume .light-opt {
+  background: rgba(255, 255, 255, .8) !important; border: 1px solid var(--j-trait) !important; border-radius: 999px !important;
+  color: var(--j-encre) !important; font: 500 12.5px var(--brume-texte); padding: 7px 12px;
+}
+html.brume .light-opt:hover { border-color: var(--j-trait-2) !important; background: #fff !important; }
+html.brume .light-opt.on { background: var(--j-encre) !important; color: #fff !important; border-color: #fff !important; }
+html.brume .light-opt > i { display: none; }
+html.brume .light-opt::before { content: ""; width: 15px; height: 15px; flex: none; background: currentColor; -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+html.brume .light-opt:nth-child(1) { --ic: var(--ic-soleil); }
+html.brume .light-opt:nth-child(2) { --ic: var(--ic-couchant); }
+html.brume .light-opt:nth-child(3) { --ic: var(--ic-flamme); }
+html.brume .light-opt:nth-child(4) { --ic: var(--ic-sapin); }
+html.brume .light-opt:nth-child(5) { --ic: var(--ic-lune); }
+html.brume .light-pop .menu-row b, html.brume .light-pop .warm-row > span { font: 600 10.5px var(--brume-texte); letter-spacing: .16em; text-transform: uppercase; color: var(--j-encre-2); }
+html.brume .light-pop .warm-row b { letter-spacing: .04em; color: var(--j-encre); }
+
+/* Guide « Pour commencer » : verre transparent, texte blanc */
+html.brume .guide { border-radius: 18px !important; padding: 12px 14px 14px !important; }
+html.brume .guide-h b { font: italic 400 19px var(--brume-titre) !important; color: #fff; }
+html.brume .guide-h span, html.brume .guide li, html.brume .guide li p { color: rgba(255, 255, 255, .82) !important; }
+html.brume .guide li.cur, html.brume .guide li.cur b { color: #fff !important; }
+html.brume .guide .btn { color: #fff !important; }
+html.brume .guide .btn.soft { background: rgba(255, 255, 255, .16) !important; border: 1px solid rgba(255, 255, 255, .42) !important; border-radius: 999px !important; }
+html.brume .guide .btn.soft:hover { background: rgba(255, 255, 255, .26) !important; }
+html.brume .guide-bar { background: rgba(255, 255, 255, .25) !important; }
+html.brume .guide-bar i, html.brume .guide li.ok .tick { background: #fff !important; border-color: #fff !important; color: var(--j-encre) !important; }
+html.brume .guide .tick { border-color: rgba(255, 255, 255, .6) !important; }
+html.brume .guide li.cur .tick { border-color: #fff !important; }
+
+/* ---------- Fenêtre « Défis & niveau » ---------- */
+html.brume .niv-carte { background: linear-gradient(135deg, #fbf1e6, #f3dcc4); border: 1px solid rgba(196, 136, 88, .3); color: #5a3a24; border-radius: 18px; }
+html.brume .niv-rond { background: linear-gradient(160deg, #d99060, #b8683a); border: 0; color: #fff; box-shadow: 0 10px 24px -12px rgba(150, 80, 40, .55); }
+html.brume .niv-rond small { font: 600 9.5px var(--brume-texte); letter-spacing: .16em; text-transform: uppercase; color: rgba(255, 255, 255, .85); }
+html.brume .niv-rond b { font: italic 300 32px/1 var(--brume-titre); }
+html.brume .niv-t b { font: italic 400 24px/1.1 var(--brume-titre); }
+html.brume .niv-t span { color: #8a5f3e; font-size: 12px; }
+html.brume .niv-barre { height: 5px; background: rgba(150, 90, 50, .15); border-radius: 99px; }
+html.brume .niv-barre i { background: linear-gradient(90deg, #e0a070, #c06f3c); border-radius: 99px; }
+html.brume .defis { gap: 8px; }
+html.brume .defis li { background: rgba(255, 255, 255, .6) !important; border: 1px solid var(--j-trait) !important; border-radius: 16px; color: var(--j-encre); padding: 10px 12px; }
+html.brume .defis li b { font-weight: 600; }
+html.brume .defis li div span { color: var(--j-encre-2) !important; }
+html.brume .defis li em { color: #b0683a; font-weight: 600; }
+html.brume .defis li.ok { background: linear-gradient(135deg, rgba(255, 236, 214, .85), rgba(246, 214, 182, .7)) !important; border-color: rgba(196, 136, 88, .35) !important; color: #5a3a24; }
+html.brume .defis li.ok div span { color: #8a5f3e !important; }
+html.brume .defis li.ok em { color: var(--j-encre-3); text-decoration: line-through; }
+html.brume .defi-ic { border: 1.5px solid var(--j-trait-2); width: 22px; height: 22px; font-size: 12px; }
+html.brume .defis li.ok .defi-ic { background: #c97b45; border-color: #c97b45; color: #fff; }
+
+/* Concours, copie, apparts des autres */
+html.brume .remix, html.brume .copyfirst { background: rgba(255, 227, 194, .45) !important; border: 1px solid rgba(180, 120, 80, .18); color: var(--j-encre) !important; }
+html.brume .remix .link { color: var(--j-encre) !important; }
+html.brume .remix-art span { border-color: var(--j-encre) !important; background: #fff !important; }
+html.brume .remix-art span:nth-child(3) { background: var(--j-encre) !important; }
+html.brume .concours-theme { background: linear-gradient(135deg, rgba(255, 208, 214, .7), rgba(255, 227, 194, .7)) !important; color: var(--j-encre) !important; border: 1px solid var(--j-trait); }
+html.brume .concours-theme .btn.primary { background: var(--j-encre) !important; color: #fff !important; }
+html.brume .concours-theme .btn.soft { background: rgba(255, 255, 255, .7) !important; color: var(--j-encre) !important; }
+html.brume .appart { border-radius: 18px !important; background: rgba(255, 255, 255, .8) !important; }
+html.brume .appart.moi { border-color: #e48a9a !important; box-shadow: 0 0 0 2px rgba(228, 138, 154, .35) !important; }
+html.brume .appart-photo { background: #f4efed !important; }
+html.brume .avatar { font-family: var(--brume-titre); font-style: italic; font-weight: 400; text-shadow: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6); }
+
+/* ---------- Écran de démarrage ---------- */
+html.brume .boot { background: transparent !important; color: var(--j-encre) !important; text-shadow: none !important; }
+html.brume .boot b { font: italic 300 28px var(--brume-titre) !important; color: var(--j-encre) !important; }
+html.brume .boot a { color: var(--j-encre); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Fenêtre « Public ou privé » ---------- */
+html.brume .compte-fond { background: rgba(60, 40, 50, .18); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+html.brume .compte {
+  background: rgba(255, 255, 255, .92); color: var(--j-encre); border: 1px solid var(--j-trait); border-radius: 22px;
+  box-shadow: var(--j-ombre-fenetre); font: 13px/1.5 var(--brume-texte); text-shadow: none;
+  -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px);
+}
+html.brume .compte h2 { font: italic 300 26px var(--brume-titre); }
+html.brume .compte .choix-visi { background: #fff; border: 1px solid var(--j-trait); border-radius: 16px; color: var(--j-encre); }
+html.brume .compte .choix-visi b { font: italic 400 20px var(--brume-titre); }
+html.brume .compte .choix-visi span { color: var(--j-encre-2); }
+html.brume .compte .choix-visi.on { background: rgba(207, 227, 196, .4); box-shadow: inset 0 0 0 1.5px var(--j-encre); }
+html.brume .compte button.doux { font: 500 12.5px var(--brume-texte); background: var(--j-encre); color: #fff; border: 0; border-radius: 999px; box-shadow: none; padding: 9px 18px; }
+html.brume .compte .msg { color: #c4566a; }
+
+/* Boutons de la barre du haut (annuler, rétablir, Plan, aide) : encre, plus la crème du thème pixel */
+html.brume .top .btn:not(.jeu-btn):not(.primary):not(.accent) { color: var(--j-encre) !important; text-shadow: none !important; }
+html.brume .top .btn:not(.jeu-btn):not(.primary):not(.accent):hover { background: var(--j-voile) !important; }
+html.brume .top .menu[open] > summary { background: rgba(44, 38, 48, .08) !important; }
+
+/* ---------- Menu « Vue » : tout en arrondi ---------- */
+html.brume .menu-pop.stay { border-radius: 24px !important; padding: 10px !important; }
+html.brume .menu-pop .menu-check { border-radius: 999px; padding: 7px 12px; gap: 10px; display: flex; align-items: center; transition: background-color .2s; }
+html.brume .menu-pop .menu-check:hover { background: var(--j-voile); }
+html.brume .menu-pop .menu-check input[type="checkbox"] {
+  -webkit-appearance: none; appearance: none; width: 18px; height: 18px; margin: 0; flex: none; border-radius: 50%;
+  border: 1.5px solid var(--j-trait-2); background: #fff; display: grid; place-items: center; cursor: pointer; transition: background-color .2s, border-color .2s;
+}
+html.brume .menu-pop .menu-check input[type="checkbox"]::after {
+  content: ""; width: 10px; height: 10px; background: #fff; transform: scale(0); transition: transform .2s cubic-bezier(.22, 1, .36, 1);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+html.brume .menu-pop .menu-check input[type="checkbox"]:checked { background: var(--j-encre); border-color: #fff; }
+html.brume .menu-pop .menu-check input[type="checkbox"]:checked::after { transform: scale(1); }
+html.brume .menu-pop .menu-check input[type="checkbox"]:focus-visible { box-shadow: 0 0 0 3px rgba(228, 138, 154, .35); outline: none; }
+html.brume .menu-pop .menu-check input[type="checkbox"]:disabled { opacity: .5; }
+html.brume .menu-pop .menu-row .seg, html.brume .menu-pop .menu-row .seg button { border-radius: 999px !important; }
+
+/* ---------- Guide : reste visible à côté de l'inspecteur, coche animée, bravo ---------- */
+@media (min-width: 900px) {
+  html.brume .inspector ~ .guide { display: block !important; }
+  html.brume .stage-wrap:has(.guide) .inspector { max-height: calc(100% - 350px) !important; }
+}
+html.brume .guide li { border-radius: 12px; padding: 3px 4px; margin: 0 -4px; }
+html.brume .guide li.neuf { animation: guide-eclat 1.4s cubic-bezier(.22, 1, .36, 1); }
+html.brume .guide li.neuf .tick { animation: guide-coche .7s cubic-bezier(.22, 1, .36, 1); }
+@keyframes guide-eclat { 0% { background: rgba(255, 255, 255, .34); } 100% { background: transparent; } }
+@keyframes guide-coche {
+  0% { transform: scale(.4); box-shadow: 0 0 0 0 rgba(255, 255, 255, .8); }
+  55% { transform: scale(1.22); }
+  100% { transform: scale(1); box-shadow: 0 0 0 12px rgba(255, 255, 255, 0); }
+}
+html.brume .guide.fini { animation: guide-lueur 1.6s ease-out; }
+@keyframes guide-lueur { 0% { box-shadow: 0 0 0 0 rgba(255, 220, 190, .7), 0 14px 34px -22px rgba(20, 10, 30, .55); } 100% { box-shadow: 0 0 0 18px rgba(255, 220, 190, 0), 0 14px 34px -22px rgba(20, 10, 30, .55); } }
+html.brume .guide-bravo { position: relative; display: grid; justify-items: center; gap: 6px; text-align: center; padding: 10px 4px 4px; animation: guide-monte .6s cubic-bezier(.22, 1, .36, 1); }
+@keyframes guide-monte { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+html.brume .guide-bravo b { font: italic 400 28px/1.05 var(--brume-titre); color: #fff; }
+html.brume .guide-bravo p { margin: 0 0 6px; font-size: 12.5px; line-height: 1.5; color: rgba(255, 255, 255, .85); }
+html.brume .guide .btn.primary { background: rgba(255, 255, 255, .92) !important; color: var(--j-encre) !important; border: 0 !important; text-shadow: none !important; border-radius: 999px !important; padding: 0 16px !important; height: 32px; }
+html.brume .guide-etoiles { position: absolute; inset: 0; pointer-events: none; }
+html.brume .guide-etoiles i { position: absolute; width: 9px; height: 9px; background: #ffe3c2; opacity: 0;
+  -webkit-mask: var(--ic-etincelle) center / contain no-repeat; mask: var(--ic-etincelle) center / contain no-repeat;
+  animation: guide-etoile 1.8s cubic-bezier(.22, 1, .36, 1) forwards; }
+html.brume .guide-etoiles i:nth-child(1) { left: 12%; top: 18%; animation-delay: .05s; }
+html.brume .guide-etoiles i:nth-child(2) { left: 84%; top: 12%; width: 12px; height: 12px; animation-delay: .15s; background: #fff; }
+html.brume .guide-etoiles i:nth-child(3) { left: 26%; top: 2%; width: 7px; height: 7px; animation-delay: .3s; background: #ffd0d6; }
+html.brume .guide-etoiles i:nth-child(4) { left: 70%; top: 36%; animation-delay: .4s; }
+html.brume .guide-etoiles i:nth-child(5) { left: 6%; top: 46%; width: 11px; height: 11px; animation-delay: .5s; background: #fff; }
+html.brume .guide-etoiles i:nth-child(6) { left: 92%; top: 50%; width: 7px; height: 7px; animation-delay: .25s; background: #ffd0d6; }
+@keyframes guide-etoile { 0% { opacity: 0; transform: translateY(8px) scale(.3) rotate(0); } 40% { opacity: 1; transform: translateY(-4px) scale(1.1) rotate(20deg); } 100% { opacity: 0; transform: translateY(-16px) scale(.8) rotate(45deg); } }
+html.brume { --ic-etincelle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1c.6 5.6 2.4 8.4 11 11-8.6 2.6-10.4 5.4-11 11-.6-5.6-2.4-8.4-11-11 8.6-2.6 10.4-5.4 11-11z'/%3E%3C/svg%3E"); }
+@media (prefers-reduced-motion: reduce) {
+  html.brume .guide li.neuf, html.brume .guide li.neuf .tick, html.brume .guide.fini, html.brume .guide-bravo, html.brume .guide-etoiles i { animation: none !important; }
+}
+
+/* =====================================================================
+   Tout en blanc sur le plan : outils, boutons, guide, inspecteur, notifications.
+   (Remplace le verre foncé ci-dessus ; texte encre, élément actif = pastille encre.)
+   ===================================================================== */
+html.brume .tools, html.brume .hud-nav, html.brume .hud .seg.big, html.brume .hud-view > .menu > .hudbtn, html.brume .inspector, html.brume .guide {
+  background: rgba(255, 255, 255, .82) !important; border: 1px solid rgba(255, 255, 255, .9) !important; color: var(--j-encre) !important;
+  box-shadow: 0 14px 34px -20px rgba(60, 36, 50, .4) !important; text-shadow: none !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.15); backdrop-filter: blur(20px) saturate(1.15);
+}
+html.brume .tools > button, html.brume .hud .seg.big button { color: var(--j-encre-2) !important; }
+html.brume .tools > button:hover, html.brume .hud-nav .hudbtn:hover, html.brume .hud-view > .menu > .hudbtn:hover { background: rgba(44, 38, 48, .06) !important; color: var(--j-encre) !important; }
+html.brume .tools > button.on, html.brume .hud .seg.big button.on { background: var(--j-encre) !important; color: #fff !important; }
+html.brume .hud-nav .hudbtn, html.brume .hud-view > .menu > .hudbtn { color: var(--j-encre) !important; }
+
+/* Inspecteur */
+html.brume .inspector .btn:not(.primary) { color: var(--j-encre) !important; }
+html.brume .inspector .btn.soft { background: #fff !important; border-color: var(--j-trait-2) !important; }
+html.brume .inspector .in, html.brume .inspector select.in { color: var(--j-encre) !important; background-color: #fff !important; border: 1px solid var(--j-trait-2) !important; }
+html.brume .inspector .in:focus { background-color: #fff !important; box-shadow: var(--j-focus) !important; }
+html.brume .inspector label, html.brume .inspector .lbl, html.brume .inspector .meta, html.brume .inspector .hint, html.brume .inspector small { color: var(--j-encre-2) !important; }
+html.brume .inspector .field-l { color: var(--j-encre-2) !important; }
+html.brume .inspector .seg button:not(.on) { color: var(--j-encre-2) !important; }
+
+/* Guide */
+html.brume .guide-h b, html.brume .guide-bravo b { color: var(--j-encre) !important; }
+html.brume .guide-h span, html.brume .guide li, html.brume .guide li p, html.brume .guide-bravo p { color: var(--j-encre-2) !important; }
+html.brume .guide li.cur, html.brume .guide li.cur b, html.brume .guide .btn { color: var(--j-encre) !important; }
+html.brume .guide .btn.soft { background: #fff !important; border: 1px solid var(--j-trait-2) !important; }
+html.brume .guide .btn.soft:hover { background: rgba(44, 38, 48, .05) !important; }
+html.brume .guide .btn.primary { background: var(--j-encre) !important; color: #fff !important; }
+html.brume .guide-bar { background: rgba(44, 38, 48, .1) !important; }
+html.brume .guide-bar i, html.brume .guide li.ok .tick { background: var(--j-encre) !important; border-color: #fff !important; color: #fff !important; }
+html.brume .guide .tick { border-color: var(--j-trait-2) !important; }
+html.brume .guide li.cur .tick { border-color: var(--j-encre) !important; }
+@keyframes guide-eclat { 0% { background: rgba(255, 214, 220, .55); } 100% { background: transparent; } }
+@keyframes guide-coche { 0% { transform: scale(.4); box-shadow: 0 0 0 0 rgba(228, 138, 154, .6); } 55% { transform: scale(1.22); } 100% { transform: scale(1); box-shadow: 0 0 0 12px rgba(228, 138, 154, 0); } }
+@keyframes guide-lueur { 0% { box-shadow: 0 0 0 0 rgba(255, 208, 214, .8), 0 14px 34px -20px rgba(60, 36, 50, .4); } 100% { box-shadow: 0 0 0 18px rgba(255, 208, 214, 0), 0 14px 34px -20px rgba(60, 36, 50, .4); } }
+html.brume .guide-etoiles i { background: #f2b8c2 !important; }
+html.brume .guide-etoiles i:nth-child(2n) { background: #e8c9a8 !important; }
+
+/* Notifications : pilule blanche */
+html.brume .toast, html.brume .toast-site {
+  background: rgba(255, 255, 255, .92) !important; color: var(--j-encre) !important; border: 1px solid rgba(255, 255, 255, .95) !important;
+  box-shadow: 0 18px 40px -18px rgba(60, 36, 50, .45) !important; text-shadow: none !important;
+  -webkit-backdrop-filter: blur(26px); backdrop-filter: blur(26px);
+}
+html.brume .toast button { color: var(--j-encre) !important; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Niveau et défis : blanc, avec juste une touche beige */
+html.brume .niv-carte { background: #fff !important; border: 1px solid var(--j-trait) !important; color: var(--j-encre) !important; }
+html.brume .niv-rond { background: #fff !important; border: 1.5px solid #e6d6c6 !important; color: var(--j-encre) !important; box-shadow: 0 10px 24px -14px rgba(60, 36, 50, .35) !important; }
+html.brume .niv-rond small, html.brume .niv-t span { color: var(--j-encre-2) !important; }
+html.brume .niv-barre { background: rgba(44, 38, 48, .08) !important; }
+html.brume .niv-barre i { background: linear-gradient(90deg, #e9d6c3, #cfae8f) !important; }
+html.brume .defis li { background: #fff !important; }
+html.brume .defis li.ok { background: #fff !important; border-color: #eadccd !important; color: var(--j-encre) !important; }
+html.brume .defis li.ok div span { color: var(--j-encre-2) !important; }
+html.brume .defis li em { color: #a88468 !important; }
+html.brume .defis li.ok .defi-ic { background: #cfae8f !important; border-color: #cfae8f !important; color: #fff !important; }
+
+/* Survol : gris doux partout ; sélectionné : encre (noir doux) */
+html.brume { --j-gris: #e4dfe3; --j-gris-2: #d3ccd2; }
+html.brume .menu-pop .menu-check input[type="checkbox"]::after { background: #fff; }
+html.brume .btn:not(.primary):not(.accent):not(.on):hover,
+html.brume .menu > summary:hover,
+html.brume .hud-view > .menu > .hudbtn:hover, html.brume .hud-view > .menu[open] > .hudbtn,
+html.brume .hud-nav .hudbtn:hover,
+html.brume .tools > button:not(.on):hover,
+html.brume .seg button:not(.on):hover, html.brume .modes button:not(.on):hover,
+html.brume .chip:not(.on):hover,
+html.brume .light-opt:not(.on):hover,
+html.brume .menu-pop .menu-check:hover,
+html.brume .top .btn:not(.jeu-btn):not(.primary):not(.accent):hover,
+html.brume .btn.jeu-btn:hover {
+  background: var(--j-gris) !important; color: var(--j-encre) !important; border-color: var(--j-gris-2);
+}
+html.brume .btn.primary:hover, html.brume .btn.accent:hover, html.brume .guide .btn.primary:hover { background: #57505b !important; border-color: #57505b !important; color: #fff !important; }
+html.brume .btn:active:not(.primary):not(.accent), html.brume .tools > button:not(.on):active, html.brume .hudbtn:active { background: var(--j-gris-2) !important; }
+html.brume .guide-bar i { background: var(--j-encre) !important; }
+html.brume .guide-bar { background: rgba(44, 38, 48, .1) !important; }
+
+/* Messages (notifications) : pilule encre, texte blanc */
+html.brume .toast, html.brume .toast-site {
+  background: rgba(44, 38, 48, .9) !important; color: #fff !important; border: 0 !important;
+  box-shadow: 0 18px 40px -18px rgba(20, 10, 30, .55) !important;
+}
+html.brume .toast button { color: #FFD0D6 !important; }

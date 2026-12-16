@@ -3,32 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Galerie · Mon appart cosy</title>
-<meta name="theme-color" content="#8a5a33">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8F%A0%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Figtree:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="site.css">
+<title>Galerie · My little house</title>
+<meta name="description" content="Crée et décore ton appart en 3D, partage tes plans dans la galerie et récolte des cœurs.">
+<meta name="theme-color" content="#f0f0f0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;900&display=swap">
+<link rel="stylesheet" href="/accueil/accueil.css">
+  <script type="module" crossorigin src="/ui/galerie-BLpxmQ1t.js"></script>
+  <link rel="modulepreload" crossorigin href="/ui/utils-C7hhAQpq.js">
+  <link rel="modulepreload" crossorigin href="/ui/Travees-BI7yI6XL.js">
 </head>
-<body class="site">
-<main class="page">
-  <span class="bandeau">🖼️ La galerie</span>
-  <section class="panneau">
-    <h1 class="titre-pixel">Les apparts des joueurs</h1>
-    <p class="sous">Visite-les en 3D, donne des cœurs, garde tes préférés et copie-les chez toi pour les modifier.</p>
-    <div class="barre-outils">
-      <input class="recherche" id="recherche" type="search" placeholder="🔍 Chercher un plan ou un joueur" aria-label="Chercher un plan ou un joueur">
-      <span class="grow"></span>
-      <div role="group" aria-label="Trier" id="tri">
-        <button class="bouton petit actif" type="button" data-tri="recent">🕒 Récents</button>
-        <button class="bouton petit bois" type="button" data-tri="likes">❤ Plus aimés</button>
-        <button class="bouton petit bois" type="button" data-tri="favoris">⭐ Mes favoris</button>
-      </div>
-    </div>
-    <div id="grille"><p class="vide-msg">Chargement…</p></div>
-  </section>
-</main>
-<script src="site.js"></script>
-<script src="cartes.js"></script>
-<script src="galerie.js"></script>
+<body>
+<div id="racine"></div>
 </body>
 </html>

@@ -1,0 +1,151 @@
+/* Style « Le Trait » (accueil) : feuille d'architecte. Blanc, encre, traits de 1 px, un seul rouge terre cuite.
+   Ni carte, ni ombre, ni flou, ni arrondi. Appliqué par html[data-theme="trait"] ; la planche : public/labo-da/trait.html. */
+html[data-theme="trait"]{--papier:#FDFCFA;--encre:#0B0B0B;--calque:#E6E5E1;--mine:#6F7068;--repere:#C4502A;--trait:rgba(11,11,11,.16);--marge:clamp(16px,3.6vw,48px);--courbe:cubic-bezier(.76,0,.18,1);
+  --color-white:#0B0B0B;--color-encre:#FDFCFA;--font-titre:var(--mono);--font-main:var(--mono);color-scheme:light;background:var(--papier);scroll-behavior:smooth;scrollbar-width:thin}
+html[data-theme="trait"] body{background:var(--papier);color:var(--encre);font:var(--graisse) 14px/1.75 var(--mono);text-shadow:none;overflow-x:clip}
+[data-theme="trait"] :focus-visible{outline:1px solid var(--repere);outline-offset:3px;box-shadow:none}
+[data-theme="trait"] a{color:inherit;text-decoration:none}
+[data-theme="trait"] button{cursor:pointer}
+[data-theme="trait"] button:disabled{cursor:default;opacity:.5}
+[data-theme="trait"] h1,[data-theme="trait"] h2,[data-theme="trait"] h3,[data-theme="trait"] p,[data-theme="trait"] dl,[data-theme="trait"] dd,[data-theme="trait"] ul,[data-theme="trait"] ol{margin:0;padding:0;list-style:none}
+.t-etiquette{font:var(--graisse) 10px/1.7 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.t-mine{color:var(--mine)}
+.t-brouille{display:inline-grid;max-width:100%}
+.t-brouille>span{grid-area:1/1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t-brouille>span:first-child{color:transparent}
+.t-barre{position:fixed;inset:0 0 auto;height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--marge);border-bottom:1px solid var(--trait);background:var(--papier);z-index:20}
+.t-marque{display:flex;align-items:center;gap:16px;font-size:9px;line-height:1.5;letter-spacing:.14em}
+.t-marque svg{width:48px;height:26px;fill:none;stroke:var(--encre);stroke-width:1.2}
+.t-menu{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.14em}
+.t-menu i{width:28px;height:28px;border:1px solid var(--trait);border-radius:50%;background:linear-gradient(var(--encre),var(--encre)) center 11px/10px 1px no-repeat,linear-gradient(var(--encre),var(--encre)) center 16px/10px 1px no-repeat;transition:transform .5s var(--courbe)}
+.t-menu[aria-expanded="true"] i{transform:rotate(90deg)}
+
+.t-index{position:fixed;inset:78px 0 0;background:var(--papier);z-index:19;padding:3vh var(--marge);overflow:auto;animation:t-rideau .8s var(--courbe)}
+@keyframes t-rideau{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.t-index a,.t-index button{width:100%;background:none;border:0;border-bottom:1px solid var(--trait);text-align:left;display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:1.1vh 0;transition:padding .5s var(--courbe)}
+.t-index a:hover,.t-index button:hover{padding-left:24px}
+.t-index b{font-weight:var(--graisse);font-size:clamp(32px,min(6vw,7.5vh),70px);line-height:1.1}
+.t-index small{font-size:10px;color:var(--mine)}
+
+.t-maison{height:360vh;border-top:1px solid var(--trait)}
+.t-colle{position:sticky;top:78px;height:calc(100svh - 78px);padding:var(--marge)}
+.t-feuille{position:relative;height:100%;border:1px solid var(--trait);display:flex;flex-direction:column}
+.t-phases{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--trait)}
+.t-phases li+li{border-left:1px solid var(--trait)}
+.t-phases button{width:100%;background:none;border:0;font-family:var(--mono);text-align:left;padding:12px 16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mine);position:relative;overflow:hidden}
+.t-phases button::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--encre);transform:scaleX(var(--a,0));transform-origin:left}
+.t-phases button[aria-current]{color:var(--encre)}
+.t-phases b{font-weight:var(--graisse);margin-right:8px}
+.t-feuille canvas{flex:1;min-height:0;width:100%}
+.t-legende,.t-avance{position:absolute;top:56px}
+.t-legende{left:16px;max-width:70%}
+.t-avance{right:16px}
+
+
+.t-ouverture{position:relative;min-height:100svh;padding:118px var(--marge) 40px;display:flex;flex-direction:column;gap:32px}
+.t-train{flex:1;display:flex;min-height:420px}
+.t-train canvas{width:100%;height:auto;flex:1;min-height:0;position:absolute;left:var(--marge);right:var(--marge);width:calc(100% - 2*var(--marge));top:170px;height:calc(100% - 200px)}
+.t-cote{position:absolute;left:10px;top:32%;bottom:12%;display:flex;flex-direction:column;justify-content:space-between;writing-mode:vertical-rl;rotate:180deg;color:var(--mine);font-size:9px!important}
+.t-ouverture.courte{min-height:0}
+.t-chiffres{color:var(--mine)}
+.t-geant{font-weight:var(--graisse);line-height:1.05;letter-spacing:-.02em}
+.t-ligne{display:flex;align-items:stretch;gap:.06em}
+.t-mot{display:flex;white-space:pre;overflow:hidden;padding-bottom:.06em}
+.t-mot>span{animation:t-monte 1s var(--courbe) calc(var(--i)*45ms + var(--d)) both}
+@keyframes t-monte{from{transform:translateY(110%)}}
+.t-bloc{position:relative;flex:var(--g);background:var(--calque);margin:.16em 0;animation:t-tire 1.1s var(--courbe) calc(var(--d) + .5s) both;transform-origin:left}
+.t-bloc:last-child{flex:var(--dr);transform-origin:right}
+@keyframes t-tire{from{transform:scaleX(0)}}
+.t-bloc::before,.t-bloc::after,.t-btn.plein::before,.t-btn.plein::after,.t-dernier::before,.t-dernier::after{content:"";position:absolute;width:5px;height:5px;background:var(--repere)}
+.t-bloc::before,.t-dernier::before{left:-1px;top:-1px}
+.t-bloc::after,.t-dernier::after{right:-1px;bottom:-1px}
+.t-intro{display:grid;grid-template-columns:1fr 1fr;gap:32px;border-top:1px solid var(--trait);padding-top:28px;align-items:start}
+.t-intro h2{font-weight:var(--graisse);font-size:clamp(24px,3vw,40px);line-height:1.2;overflow-wrap:anywhere}
+.t-dernier{position:relative;display:grid;place-items:center;aspect-ratio:16/9;max-height:300px;width:100%;border:1px solid var(--trait)}
+.t-dessin{position:absolute;inset:0;width:100%;height:100%}
+.t-boutons{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px}
+.t-btn{position:relative;display:inline-flex;gap:28px;align-items:center;border:1px solid var(--encre);background:none;padding:13px 22px;font:var(--graisse) 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;transition:background .3s}
+.t-btn:hover{background:var(--calque)}
+.t-btn.plein{background:var(--encre);color:var(--papier)!important}
+.t-btn.plein:hover{background:#3a3a37}
+.t-btn.plein::before{left:-3px;top:-3px}.t-btn.plein::after{right:-3px;bottom:-3px}
+[data-theme="trait"] i{font-style:normal}
+.t-btn i,.t-plan-lien>i{transition:transform .4s var(--courbe)}
+.t-btn:hover i,.t-plan-lien:hover>i{transform:translate(3px,-3px)}
+.t-bande{padding:150px var(--marge) 0;scroll-margin-top:0}
+.t-titre{display:flex;align-items:baseline;gap:24px;border-bottom:1px solid var(--trait);padding-bottom:20px}
+.t-titre span{font-size:11px}
+.t-titre h2{font-weight:var(--graisse);font-size:clamp(34px,5.4vw,78px);line-height:1.1}
+.t-outils{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:24px 0 8px}
+.t-onglets{display:flex;gap:24px}
+.t-onglets button,.t-actions button,.t-actions a{background:none;border:0;border-bottom:1px solid transparent;padding:4px 0;font:var(--graisse) 10px/1.7 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mine)}
+.t-onglets button[aria-pressed="true"],.t-actions button[aria-pressed="true"]{color:var(--encre);border-color:var(--encre)}
+.t-actions button:hover,.t-actions a:hover{color:var(--encre)}
+.t-actions button.danger:hover{color:var(--repere)}
+.t-note{margin-bottom:16px!important}
+.t-liste{border-top:1px solid var(--trait)}
+.t-plan{display:flex;align-items:center;gap:24px;border-bottom:1px solid var(--trait);position:relative;isolation:isolate}
+.t-plan::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--calque);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--courbe)}
+.t-plan:hover::before,.t-plan:focus-within::before{transform:none}
+.t-plan-lien{flex:1;min-width:0;display:flex;align-items:center;gap:24px;padding:18px 0}
+.t-modele{background:none;border:0;text-align:left;font-family:var(--mono)}
+.t-num{font-size:11px;color:var(--mine)}
+.t-vignette{position:relative;display:grid;place-items:center;width:clamp(150px,22vw,300px);aspect-ratio:4/3;flex:none}
+.t-cartouche{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;border-top:1px solid var(--trait);padding:18px 16px}
+.t-cartouche h2{font-weight:var(--graisse);font-size:clamp(20px,2.6vw,34px);line-height:1.3;overflow-wrap:anywhere}
+.t-cartouche .t-boutons{margin-top:0}
+.t-nom{flex:1;min-width:0;display:flex;flex-direction:column}
+.t-nom b{font-weight:var(--graisse);font-size:clamp(18px,2.6vw,34px);line-height:1.35}
+.t-nom small{font-size:11px;color:var(--mine)}
+.t-actions{display:flex;gap:20px;padding-right:4px}
+.t-vide{padding:40px 0;border-block:1px solid var(--trait)}
+.t-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.t-grille li{padding:32px 32px 32px 0;border-bottom:1px solid var(--trait)}
+.t-grille h3{font-weight:var(--graisse);font-size:22px;line-height:1.3;margin:12px 0 8px!important}
+.t-grille p:last-child{max-width:40ch}
+.t-atelier{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding-top:32px}
+.t-atelier>div{display:flex;flex-direction:column;gap:20px;min-width:0}
+[data-theme="trait"] [role="progressbar"]{height:1px;border-radius:0;background:var(--trait);margin:12px 0}
+[data-theme="trait"] [role="progressbar"]>div{background:var(--encre);border-radius:0}
+.t-stats{display:flex;flex-wrap:wrap;gap:40px}
+.t-stats dd{font-size:clamp(34px,4vw,56px);line-height:1.2}
+.t-carnet input,.t-carnet button,.t-carnet li{border-radius:0!important;rotate:none!important;backdrop-filter:none!important}
+.t-carnet input{background:none!important;border-width:0 0 1px!important;border-color:var(--trait)!important;box-shadow:none!important;padding-left:0!important;font-size:14px!important}
+.t-carnet input:focus{border-color:var(--encre)!important}
+.t-carnet li{background:none!important;border-width:0 0 1px!important;border-color:var(--trait)!important;padding-left:0!important}
+.t-carnet .manuscrit{font-size:14px;line-height:1.7;letter-spacing:0}
+.t-fin{margin-top:180px;border-top:1px solid var(--trait);padding:64px var(--marge) 32px}
+.t-phrase{font:var(--graisse) clamp(28px,3.6vw,44px)/1.3 var(--serif);max-width:22em}
+.t-phrase span{color:var(--mine)}
+.t-fin div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:96px;font-size:11px}
+/* Fenêtre de confirmation, infobulles, notifications */
+[data-theme="trait"] .verre-fonce{background:var(--papier);border:1px solid var(--encre);border-radius:0;box-shadow:none;backdrop-filter:none;color:var(--encre)}
+[data-theme="trait"] .verre-fonce button{border-radius:0;border:1px solid var(--encre);background:none;box-shadow:none;backdrop-filter:none;color:var(--encre)}
+[data-theme="trait"] .verre-fonce button.bouton-danger{background:var(--encre);color:var(--papier)}
+[data-theme="trait"] [data-sonner-toast]{border-radius:0!important;background:var(--encre)!important;color:var(--papier)!important;border:0!important;box-shadow:none!important}
+
+@media (max-width:800px){
+  .t-chiffres{display:none}
+  .t-intro,.t-atelier{grid-template-columns:1fr;gap:24px}
+  .t-plan{flex-wrap:wrap;gap:0 24px}
+  .t-plan-lien{flex-basis:100%;gap:12px}
+  .t-vignette{width:120px}
+  .t-cote{display:none}
+  .t-actions{padding:0 0 14px}
+  .t-phases button{padding:10px 6px;font-size:9px;letter-spacing:.06em}
+  .t-phases b{display:block}
+  .t-legende{max-width:65%;top:68px}
+  .t-avance{top:auto;bottom:45%}
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-theme="trait"]{scroll-behavior:auto}
+  [data-theme="trait"] *{animation:none!important;transition:none!important}
+}
+
+/* Choix de la version des polices (lib/polices.ts pose --mono, --serif et --graisse) */
+.t-polices{display:flex;align-items:center;gap:6px;margin-left:auto;margin-right:28px}
+.t-polices .t-etiquette{margin-right:8px;color:var(--mine)}
+.t-polices button{width:30px;height:30px;border:1px solid var(--trait);background:none;font-size:13px;line-height:1}
+.t-polices button[aria-pressed="true"]{background:var(--encre);border-color:var(--encre);color:var(--papier)}
+@media (max-width:800px){.t-polices{margin-right:12px;gap:4px}.t-polices .t-etiquette{display:none}.t-polices button{width:28px;height:28px}.t-marque span{display:none}}
+.t-chiffres{margin-left:40px}

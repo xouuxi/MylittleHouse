@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Direction « Le Trait » · My little house</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@200;300;400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap">
+<link rel="stylesheet" href="trait.css">
+</head>
+<body>
+
+<header class="barre">
+  <a class="marque" href="#haut">
+    <svg viewBox="0 0 48 26" aria-hidden="true"><path d="M1 26V1h23v25M24 7h11v19M35 16h12v10"/></svg>
+    <span>MY LITTLE<br>HOUSE</span>
+  </a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="index"><span data-brouille>MENU</span><i></i></button>
+</header>
+
+<nav class="index" id="index" aria-label="Index">
+  <a href="#haut"><b data-brouille>ACCUEIL</b><small>Ouverture</small></a>
+  <a href="#maison"><b data-brouille>MAISON</b><small>L'animation</small></a>
+  <a href="#lettres"><b data-brouille>LETTRES</b><small>Police et tailles</small></a>
+  <a href="#regles"><b data-brouille>RÈGLES</b><small>Couleurs, traits, air</small></a>
+  <a href="#plans"><b data-brouille>PLANS</b><small>Application au site</small></a>
+</nav>
+
+<main id="haut">
+
+  <section class="ouverture">
+    <p class="etiquette" data-brouille>PLAN · VOLUME · MATIÈRE · LUMIÈRE</p>
+    <p class="cote c1">DIRECTION ARTISTIQUE</p>
+    <p class="cote c2">PROPOSITION « LE TRAIT »</p>
+    <h1 class="geant" aria-label="Dessinez votre chez-vous.">
+      <span class="ligne l1" aria-hidden="true"><i class="bloc"></i><span class="mot">Dessinez</span><i class="bloc"></i></span>
+      <span class="ligne l2" aria-hidden="true"><i class="bloc"></i><span class="mot">votre</span><i class="bloc"></i></span>
+      <span class="ligne l3" aria-hidden="true"><i class="bloc"></i><span class="mot">chez-vous.</span><i class="bloc"></i></span>
+    </h1>
+    <div class="intro">
+      <p class="etiquette">MY LITTLE HOUSE<br>ARCHITECTURE INTÉRIEURE</p>
+      <p>Un atelier d'architecture dans le navigateur. On trace un plan, les murs s'élèvent, puis on habite.</p>
+    </div>
+  </section>
+
+  <section class="maison" id="maison">
+    <div class="colle">
+      <div class="feuille">
+        <ol class="phases">
+          <li><button type="button" data-p="0"><b>01</b> Tracer</button></li>
+          <li><button type="button" data-p="1"><b>02</b> Élever</button></li>
+          <li><button type="button" data-p="2"><b>03</b> Meubler</button></li>
+          <li><button type="button" data-p="3"><b>04</b> Habiter</button></li>
+        </ol>
+        <canvas id="plan" aria-label="Un appartement qui se dessine, s'élève, se meuble puis prend ses couleurs"></canvas>
+        <p class="legende" id="legende"></p>
+        <p class="coord" id="coord">X 0.00 · Y 0.00</p>
+        <p class="avance" id="avance">000 %</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bande" id="lettres">
+    <header class="titre"><span class="num">A.</span><h2 class="apparait">Les lettres</h2></header>
+    <div class="rang"><span class="etiquette">TITRE GÉANT<br>SOURCE CODE PRO 300<br>64 – 148 PX · 1.05</span><p class="t1">Salon.</p></div>
+    <div class="rang"><span class="etiquette">INDEX / MENU<br>300 · 40 – 78 PX</span><p class="t2" data-brouille>CUISINE</p></div>
+    <div class="rang"><span class="etiquette">TEXTE<br>300 · 14 PX · 1.75<br>40 SIGNES PAR LIGNE</span><p class="t3">Une pièce lumineuse de 24 m², ouverte sur la cuisine. Deux fenêtres au sud, un parquet en chêne clair.</p></div>
+    <div class="rang"><span class="etiquette">PHRASE D'ARCHITECTE<br>NEWSREADER 300<br>32 – 48 PX</span><p class="t4"><span>Une pièce en tête ?</span><br>Commencez par un trait.</p></div>
+    <div class="rang"><span class="etiquette">ÉTIQUETTE<br>300 · 10 PX · +0.14 EM</span><p class="etiquette">CHAMBRE · 12.40 M² · SUD-EST · REZ</p></div>
+  </section>
+
+  <section class="bande" id="regles">
+    <header class="titre"><span class="num">B.</span><h2 class="apparait">Les règles</h2></header>
+    <div class="couleurs">
+      <div style="--c:#FDFCFA"><i></i><b>Papier</b><span>#FDFCFA · 85 %</span></div>
+      <div style="--c:#0B0B0B"><i></i><b>Encre</b><span>#0B0B0B · texte, traits</span></div>
+      <div style="--c:#E6E5E1"><i></i><b>Calque</b><span>#E6E5E1 · blocs, survol</span></div>
+      <div style="--c:#6F7068"><i></i><b>Mine</b><span>#6F7068 · secondaire</span></div>
+      <div style="--c:#C4502A"><i></i><b>Repère</b><span>#C4502A · moins de 1 %</span></div>
+    </div>
+    <div class="trois">
+      <div><h3 class="etiquette">LE TRAIT</h3><p>1 px, encre à 16 %. Il sépare à la place des cartes. Ni ombre, ni flou, ni arrondi.</p></div>
+      <div><h3 class="etiquette">L'AIR</h3><p>Marge 32 px, 120 à 200 px entre deux sections. Une seule idée par écran.</p></div>
+      <div><h3 class="etiquette">LE REPÈRE</h3><p>Un carré rouge de 5 px aux angles opposés : ce qui est saisi, choisi ou à corriger.</p></div>
+    </div>
+  </section>
+
+  <section class="bande" id="plans">
+    <header class="titre"><span class="num">C.</span><h2 class="apparait">Sur le site</h2></header>
+    <p class="etiquette">« MES PLANS » DEVIENT UN INDEX (EXEMPLE FICTIF)</p>
+    <ul class="liste">
+      <li><a href="#plans"><span>001</span><b data-brouille>Studio sous les toits</b><em>24 m²</em><em>Modifié hier</em><i>↗</i></a></li>
+      <li><a href="#plans"><span>002</span><b data-brouille>Trois pièces à meubler</b><em>117 m²</em><em>Il y a 4 jours</em><i>↗</i></a></li>
+      <li><a href="#plans"><span>003</span><b data-brouille>Maison de vacances</b><em>68 m²</em><em>Brouillon</em><i>↗</i></a></li>
+    </ul>
+    <div class="actions">
+      <button type="button" class="btn plein">Nouveau plan <i>↗</i></button>
+      <button type="button" class="btn">Voir la galerie <i>↗</i></button>
+      <label class="champ"><span class="etiquette">NOM DU PLAN</span><input placeholder="Mon appartement"></label>
+    </div>
+  </section>
+
+  <footer class="fin">
+    <p class="t4"><span>Une pièce en tête ?</span><br>Commencez par un trait.</p>
+    <div><a href="#haut">Revenir en haut ↑</a><button type="button" id="rejouer">Rejouer l'ouverture ↻</button></div>
+  </footer>
+</main>
+
+<script src="trait.js"></script>
+</body>
+</html>

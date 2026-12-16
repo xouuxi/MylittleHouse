@@ -66,7 +66,7 @@
     const q = new URLSearchParams({ plan: planId });
     if (voir) q.set("voir", voir);
     history.replaceState(null, "", "/index.html?" + q);
-    document.title = (meta.titre || "Mon plan") + " · Mon appart cosy";
+    document.title = (meta.titre || "Mon plan") + " · My little house";
   }
 
   // ---------- Base de données vue par le jeu ----------
@@ -111,7 +111,7 @@
           const st = j.stats();
           await plans({ op: "maj", planId, ...st });
           meta.titre = st.titre;
-          document.title = (st.titre || "Mon plan") + " · Mon appart cosy";
+          document.title = (st.titre || "Mon plan") + " · My little house";
           if (tout || Date.now() - dernierePhoto > 30000) {
             dernierePhoto = Date.now();
             const photo = j.photo();
@@ -144,7 +144,7 @@
           fermer();
         } catch (e) { msg.textContent = e.message; }
       },
-    }, [el("b", {}, pub ? "🌍 Public" : "🔒 Privé"), el("span", {}, pub ? "Tout le monde le voit dans la galerie, peut l'aimer et le copier." : "Toi seul·e le vois.")]);
+    }, [el("b", {}, pub ? "Public" : "Privé"), el("span", {}, pub ? "Tout le monde le voit dans la galerie, peut l'aimer et le copier." : "Toi seul·e le vois.")]);
     const fond = el("div", { class: "compte-fond", onclick: (e) => e.target === fond && fermer() }, [
       el("div", { class: "compte", role: "dialog", "aria-modal": "true", "aria-label": "Public ou privé" }, [
         el("h2", {}, "Qui peut voir « " + (meta.titre || "ce plan") + " » ?"),
@@ -156,6 +156,47 @@
     document.addEventListener("keydown", echap);
     document.body.append(fond);
   };
+
+  // ---------- Logo maison : retour à l'accueil du site ----------
+  const versAccueil = () => { location.href = "/profil.html"; };
+  document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest(".top .brand")) versAccueil(); });
+  document.addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("brand")) { e.preventDefault(); versAccueil(); }
+  });
+  function preparerLogo() {
+    const b = document.querySelector(".top .brand");
+    if (!b || b.dataset.lien) return;
+    b.dataset.lien = "1";
+    b.setAttribute("role", "link");
+    b.setAttribute("tabindex", "0");
+    b.setAttribute("aria-label", "Retour à l'accueil");
+  }
+  new MutationObserver(preparerLogo).observe(document.documentElement, { childList: true, subtree: true });
+
+  // Guide « Pour commencer » : l'étape « Fais le tour » se valide dès qu'on bouge la caméra
+  // (glisser, molette) ou qu'on change de vue avec les touches 2 / 3.
+  function aFaitLeTour() {
+    var u = window.__store;
+    if (!u || !u.events || u.events.has("look")) return;
+    u.events.add("look");
+    u.rev.ui++;
+    if (window.__jeu && window.__jeu.rafraichir) window.__jeu.rafraichir();
+  }
+  var glisse = null;
+  document.addEventListener("pointerdown", function (e) {
+    glisse = e.target.closest && e.target.closest(".stage") ? { x: e.clientX, y: e.clientY } : null;
+  }, true);
+  document.addEventListener("pointermove", function (e) {
+    if (glisse && Math.abs(e.clientX - glisse.x) + Math.abs(e.clientY - glisse.y) > 40) { glisse = null; aFaitLeTour(); }
+  }, true);
+  document.addEventListener("pointerup", function () { glisse = null; }, true);
+  document.addEventListener("wheel", function (e) {
+    if (e.target.closest && e.target.closest(".stage")) aFaitLeTour();
+  }, { capture: true, passive: true });
+  document.addEventListener("keydown", function (e) {
+    var t = e.target;
+    if ((e.key === "2" || e.key === "3") && !(t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))) aFaitLeTour();
+  }, true);
 
   // ---------- Démarrage ----------
   const attendreJeu = async () => { for (let i = 0; i < 100 && !window.__jeu; i++) await pause(200); return window.__jeu; };
@@ -202,7 +243,18 @@
     .then(async (j) => {
       if (!j) return;
       if (voir) await visiter().catch((e) => S.toast(e.message));
-      else if (nouveau) j.accueil();
+      else if (nouveau) {
+        j.accueil();
+        // ?modele=loft : le modèle choisi depuis l'accueil du site est appliqué tout de suite.
+        const modele = params.get("modele");
+        if (modele && /^[a-z]+$/.test(modele)) {
+          for (let i = 0; i < 20; i++) {
+            const b = document.getElementById("tpl-" + modele);
+            if (b) { b.click(); break; }
+            await pause(100);
+          }
+        }
+      }
     })
     .catch(erreurDemarrage);
 })();

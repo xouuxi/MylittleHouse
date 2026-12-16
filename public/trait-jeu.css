@@ -1,0 +1,247 @@
+/* =====================================================================
+   « Le Trait » dans l'éditeur (index.html), chargé après brume-jeu.css : même langage que l'accueil.
+   Blanc, encre, traits de 1 px ; ni arrondi, ni ombre, ni flou ; un seul rouge terre cuite en petits repères.
+   Apparence seulement. La scène 3D garde son fond et son sol.
+   ===================================================================== */
+html.brume.brume {
+  --papier: #FDFCFA; --encre: #0B0B0B; --calque: #E6E5E1; --mine: #6F7068; --repere: #C4502A; --trait: rgba(11, 11, 11, .16);
+  --j-encre: #0B0B0B; --j-encre-2: #4a4b45; --j-encre-3: #6F7068;
+  --j-trait: rgba(11, 11, 11, .16); --j-trait-2: rgba(11, 11, 11, .3); --j-voile: #E6E5E1;
+  --j-surface: #FDFCFA; --j-surface-pleine: #FDFCFA; --j-flou: none; --j-ombre: none; --j-ombre-fenetre: none;
+  --j-focus: 0 0 0 1px #C4502A;
+  /* lues par le jeu : hexadécimal à 6 chiffres */
+  --bg: #fdfcfa !important; --panel: #fdfcfa !important; --panel-2: #f1f0ec !important;
+  --line: #d8d7d3 !important; --line-2: #b9b8b3 !important;
+  --fg: #0b0b0b !important; --fg-2: #4a4b45 !important; --fg-3: #6f7068 !important;
+  --accent: #0b0b0b !important; --accent-fg: #fdfcfa !important; --accent-soft: #e6e5e1 !important; --accent-ink: #0b0b0b !important;
+  --select: #c4502a !important; --danger: #c4502a !important; --warn-soft: #f4e3da !important; --warn-ink: #8d3a1f !important;
+  --paper: #fdfcfa !important; --plan-ink: #0b0b0b !important; --plan-wall: #0b0b0b !important;
+  --display: var(--police) !important; --body: var(--police) !important; --r: 0px !important;
+  --brume-titre: var(--police); --brume-texte: var(--police);
+  background: var(--papier);
+}
+html.brume.brume body { background: var(--papier) !important; font-family: var(--police) !important; font-weight: var(--graisse); }
+html.brume.brume body *:not(#_), html.brume.brume body *:not(#_)::before { border-radius: 0 !important; }
+html.brume.brume body *:not(#_) { font-family: var(--police) !important; font-style: normal !important; text-shadow: none !important; }
+html.brume.brume body :not(canvas) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* Surfaces : feuille blanche bordée d'un trait */
+html.brume.brume :is(.top, .side, .status, .tools, .hud-view .hudbtn, .hud .seg.big, .hud-nav, .menu-pop, .light-pop, .guide, .inspector, .modal, .hint, .hud .hudbtn) {
+  background-color: var(--papier) !important; box-shadow: none !important; color: var(--encre) !important;
+}
+html.brume.brume :is(.tools, .hud-view .hudbtn, .hud .seg.big, .hud-nav, .menu-pop, .light-pop, .guide, .inspector, .modal) { border: 1px solid var(--trait) !important; }
+html.brume.brume .top { border: 0 !important; border-bottom: 1px solid var(--trait) !important; margin: 0 !important; }
+html.brume.brume .side { border: 0 !important; border-right: 1px solid var(--trait) !important; margin: 0 !important; }
+html.brume.brume .status { border: 0 !important; border-top: 1px solid var(--trait) !important; }
+html.brume.brume .stage-wrap { border: 0 !important; margin: 0 !important; }
+
+/* Boutons : survol calque, choisi et principal en encre */
+html.brume.brume :is(button, summary, .btn, .in, .card-s, .cat-tile, .thumb, .light-opt, .tpl) { box-shadow: none !important; }
+html.brume.brume :is(.btn, .tools > button, .hud .seg.big button, .hudbtn, .menu-item, .seg button):not(.on):not(.primary):not(.accent):hover { background-color: var(--calque) !important; color: var(--encre) !important; }
+html.brume.brume :is(.tools > button.on, .hud .seg.big button.on, .seg button.on, .modes button.on, .btn.primary, .btn.accent, .btn.on, .chip.on, .light-opt.on) {
+  position: relative; background-color: var(--encre) !important; color: var(--papier) !important; border-color: var(--encre) !important;
+}
+/* le repère : deux carrés rouges aux angles opposés */
+html.brume.brume :is(.tools > button.on, .hud .seg.big button.on, .btn.primary)::after {
+  content: ""; position: absolute; inset: -2px; pointer-events: none; transform: none !important; opacity: 1 !important; width: auto !important; height: auto !important;
+  background: linear-gradient(var(--repere), var(--repere)) left top / 5px 5px no-repeat, linear-gradient(var(--repere), var(--repere)) right bottom / 5px 5px no-repeat !important;
+}
+
+/* Étiquettes d'architecte : petites capitales espacées */
+html.brume.brume :is(.tools > button, .hud .seg.big button, .hudbtn, .status, .btn, .lbl, .field-l, .cards-scroll h4, .menu-pop > div:first-child) { text-transform: uppercase; letter-spacing: .1em; }
+html.brume.brume :is(.tools > button, .hud .seg.big button, .hudbtn, .btn) { font-size: 10px !important; }
+html.brume.brume .status { font-size: 10px; color: var(--mine) !important; }
+
+/* Titres comme sur l'accueil */
+html.brume.brume :is(.plan-name, .top input, .modal h2, .guide-h b, .niv-t b) { font-weight: var(--graisse) !important; letter-spacing: -.01em; }
+html.brume.brume .top input { background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--trait) !important; font-size: 18px !important; }
+
+/* Catalogue : une grille au trait */
+html.brume.brume :is(.cat-tile, .card) { background: var(--papier) !important; border: 1px solid var(--trait) !important; }
+html.brume.brume :is(.cat-tile, .card):hover { border-color: var(--encre) !important; }
+html.brume.brume :is(.thumb, .thumb-ph) { background-color: var(--papier) !important; }
+html.brume.brume .in { background: var(--papier) !important; border: 1px solid var(--trait) !important; }
+html.brume.brume .in:focus { border-color: var(--encre) !important; }
+
+/* Logo : le plan au trait, comme sur l'accueil */
+html.brume.brume .brand { background: none !important; border: 0 !important; width: 52px !important; }
+html.brume.brume .brand::before {
+  width: 48px !important; height: 26px !important; background: var(--encre) !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 26%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.4%27%3E%3Cpath d=%27M1 26V1h23v25M24 7h11v19M35 16h12v10%27/%3E%3C/svg%3E") center / contain no-repeat !important;
+          mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 26%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.4%27%3E%3Cpath d=%27M1 26V1h23v25M24 7h11v19M35 16h12v10%27/%3E%3C/svg%3E") center / contain no-repeat !important;
+}
+
+/* Notifications et barres de progression */
+html.brume.brume :is(.toast, .toast-site) { background: var(--encre) !important; color: var(--papier) !important; border: 0 !important; box-shadow: none !important; }
+html.brume.brume :is(.guide-bar, .niv-barre) { height: 2px !important; background: var(--trait) !important; }
+html.brume.brume :is(.guide-bar i, .niv-barre i) { background: var(--encre) !important; }
+/* Fenêtre « Défis & niveau » : coches en encre */
+html.brume.brume .defis li { border: 1px solid var(--trait) !important; background: var(--papier) !important; }
+html.brume.brume .defis li.ok .defi-ic { background: var(--encre) !important; border-color: var(--encre) !important; color: var(--papier) !important; }
+/* Le logo n'a rien d'un bouton : seulement les trois formes, cliquables (retour à l'accueil) */
+html.brume.brume .brand:not(#_), html.brume.brume .brand:not(#_):hover, html.brume.brume .brand:not(#_):active, html.brume.brume .brand:not(#_):focus-visible {
+  background: none !important; border: 0 !important; box-shadow: none !important; outline: 0 !important;
+  padding: 0 !important; transform: none !important; cursor: pointer;
+}
+html.brume.brume .brand:not(#_) > * { display: none !important; }
+html.brume.brume .brand:not(#_):hover::before { opacity: .55; }
+/* au clavier, le repère reste visible sans dessiner de bouton */
+html.brume.brume .brand:not(#_):focus-visible::before { background: var(--repere) !important; }
+html.brume.brume .search .in { border: 0 !important; }
+
+/* Carnet de chantier : la fenêtre des missions comme une planche, numérotée et au trait */
+html.brume.brume .modal:has(.defis) { border: 1px solid var(--encre) !important; width: min(880px, 94vw); }
+html.brume.brume .modal h2 { font-size: 34px !important; line-height: 1.2; }
+html.brume.brume .tabs > button.on:not(#_) { text-transform: uppercase; letter-spacing: .14em; font-size: 10px !important; background: var(--encre) !important; color: var(--papier) !important; }
+html.brume.brume .niv-carte { border: 0 !important; border-block: 1px solid var(--trait) !important; background: none !important; padding: 18px 0 !important; gap: 24px; }
+html.brume.brume .niv-rond { position: relative; width: 92px !important; height: 92px !important; background: var(--papier) !important; border: 1px solid var(--encre) !important; box-shadow: none !important; }
+html.brume.brume .niv-rond::before { content: ""; position: absolute; inset: -3px; background: linear-gradient(var(--repere), var(--repere)) left top / 5px 5px no-repeat, linear-gradient(var(--repere), var(--repere)) right bottom / 5px 5px no-repeat; }
+html.brume.brume .niv-rond small { font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+html.brume.brume .niv-rond b { font-size: 46px !important; line-height: 1; font-weight: var(--graisse) !important; }
+html.brume.brume .niv-t > b { font-size: 30px !important; line-height: 1.25; }
+html.brume.brume .niv-t > span { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--mine); }
+/* la progression est une échelle graduée, comme sur un plan */
+html.brume.brume .niv-barre { height: 8px !important; margin: 10px 0 !important; border-bottom: 1px solid var(--encre); background: repeating-linear-gradient(90deg, var(--encre) 0 1px, transparent 1px 10%) !important; }
+html.brume.brume .niv-barre i { display: block; height: 3px !important; margin-top: 5px; }
+html.brume.brume .defis { counter-reset: mission; gap: 0 28px !important; border-top: 1px solid var(--encre); }
+html.brume.brume .defis li:not(#_) { counter-increment: mission; border: 0 !important; border-bottom: 1px solid var(--trait) !important; padding: 14px 0 !important; }
+html.brume.brume .defis li:not(#_):hover { background: var(--calque) !important; }
+html.brume.brume .defis li div b::before { content: "M-" counter(mission, decimal-leading-zero); display: block; font-size: 9px; letter-spacing: .18em; color: var(--mine); font-weight: 300; }
+html.brume.brume .defis li div b { font-size: 17px; line-height: 1.35; font-weight: var(--graisse) !important; }
+html.brume.brume .defis li em { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--trait); padding: 3px 7px; background: none !important; }
+html.brume.brume .defis li.ok em { border-color: var(--repere); color: var(--repere) !important; }
+
+/* =====================================================================
+   Même dessin que la grande page de l'accueil : gris très clair, noir, Helvetica,
+   travées apparentes, repères sous la navigation, titres grands et légers.
+   ===================================================================== */
+html.brume.brume {
+  --police: "Helvetica Neue", "Inter Tight", Arial, sans-serif !important; --graisse: 400 !important;
+  --papier: #f0f0f0; --encre: #0f0f0f; --repere: #0f0f0f; --calque: #e4e4e4; --mine: #6b6b6b; --trait: rgba(15, 15, 15, .12);
+  --j-encre: #0f0f0f; --j-trait: rgba(15, 15, 15, .12); --j-surface: #f0f0f0; --j-surface-pleine: #f0f0f0; --j-focus: 0 0 0 1px #0f0f0f;
+  --bg: #f0f0f0 !important; --panel: #f0f0f0 !important; --panel-2: #e9e9e9 !important; --line: #d8d8d8 !important; --line-2: #bbbbbb !important;
+  --fg: #0f0f0f !important; --select: #0f0f0f !important; --paper: #f0f0f0 !important; --accent: #0f0f0f !important;
+  --stage: #f0f0f0 !important; --plan-grid: rgba(15,15,15,.05) !important; --plan-grid2: rgba(15,15,15,.14) !important; --plan-glass: #0f0f0f !important; --plan-ink: #0f0f0f !important; --plan-wall: #0f0f0f !important;
+}
+/* la navigation posée sur la trame, chaque entrée tenue par un petit repère */
+html.brume.brume .top { background-image: repeating-linear-gradient(90deg, var(--trait) 0 1px, transparent 1px 12.5%) !important; }
+html.brume.brume .top :is(.btn, .menu > summary):not(#_) { border: 0 !important; border-left: 1px solid var(--encre) !important; background: transparent !important; font-weight: 600; letter-spacing: 0; text-transform: none; font-size: 12px !important; }
+html.brume.brume .top :is(.btn, .menu > summary):not(#_):hover { text-decoration: underline; text-underline-offset: 4px; }
+html.brume.brume .top input { font-size: 24px !important; letter-spacing: -.02em; }
+/* le catalogue comme la grille de travées */
+html.brume.brume :is(.cat-tile, .card):not(#_) { border-width: 0 1px 1px 0 !important; }
+html.brume.brume .status b { font-size: 16px; font-weight: 400; }
+/* outils : texte souligné plutôt que pastilles */
+html.brume.brume :is(.tools, .hud .seg.big, .hud-nav):not(#_) { border-color: var(--encre) !important; }
+/* fenêtres et guide : grands titres légers */
+html.brume.brume :is(.guide-h b, .modal h4) { font-size: 22px !important; letter-spacing: -.01em; }
+html.brume.brume .modal h2 { font-size: clamp(32px, 4vw, 54px) !important; letter-spacing: -.02em; }
+html.brume.brume .modal:has(.defis) { width: min(1100px, 96vw) !important; max-width: 96vw !important; }
+
+/* Le cours d'architecte, sous les missions */
+html.brume.brume .cours { margin-top: 56px; }
+html.brume.brume .cours-titre { font-size: 34px; font-weight: 400; letter-spacing: -.02em; margin: 0 0 4px; }
+html.brume.brume .cours-note { color: var(--mine); margin: 0 0 22px; }
+html.brume.brume .lecon { border-top: 1px solid var(--encre); }
+html.brume.brume .lecon summary { display: grid; grid-template-columns: 90px 1fr auto; gap: 12px; align-items: baseline; padding: 18px 0; cursor: pointer; list-style: none; }
+html.brume.brume .lecon summary::-webkit-details-marker { display: none; }
+html.brume.brume .lecon-n, html.brume.brume .lecon-etat { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--mine); }
+html.brume.brume .lecon-t { font-size: clamp(20px, 2.4vw, 30px); line-height: 1.15; letter-spacing: -.01em; }
+html.brume.brume .lecon-t small { display: block; font-size: 12px; letter-spacing: 0; color: var(--mine); margin-top: 3px; }
+html.brume.brume .lecon-etat::after { content: " +"; font-size: 16px; }
+html.brume.brume .lecon[open] .lecon-etat::after { content: " −"; }
+html.brume.brume .lecon-points { list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); counter-reset: point; }
+html.brume.brume .lecon-points li { counter-increment: point; border-top: 1px solid var(--trait); padding: 12px 18px 16px 0; }
+html.brume.brume .lecon-points li::before { content: counter(point, decimal-leading-zero); font-size: 9px; letter-spacing: .18em; color: var(--mine); }
+html.brume.brume .lecon-points b { display: block; font-size: 16px; font-weight: 500; margin: 4px 0; }
+html.brume.brume .lecon-points p { font-size: 13px; line-height: 1.55; margin: 0; }
+html.brume.brume .top input { font-size: 19px !important; }
+
+/* =====================================================================
+   La table d'architecte : le jeu repris dans la forme du site (lignes, travées, titres légers).
+   ===================================================================== */
+/* le catalogue devient un index : une ligne par famille */
+html.brume.brume .cat-tiles:not(#_) { grid-template-columns: 1fr !important; gap: 0 !important; counter-reset: famille; border-top: 1px solid var(--encre); }
+html.brume.brume .cat-tile:not(#_) { counter-increment: famille; display: grid !important; grid-template-columns: 30px 1fr 80px; grid-template-rows: auto auto; align-content: center; align-items: center; column-gap: 10px; min-height: 68px; padding: 6px 2px !important; border: 0 !important; border-bottom: 1px solid var(--trait) !important; background: transparent !important; text-align: left; transform: none !important; }
+html.brume.brume .cat-tile:not(#_)::before { content: counter(famille, decimal-leading-zero); grid-column: 1; grid-row: 1 / 3; align-self: start; padding-top: 8px; font-size: 9px; letter-spacing: .12em; color: var(--mine); }
+html.brume.brume .cat-tile:not(#_) > * { grid-column: 2; text-align: left; margin: 0 !important; }
+html.brume.brume .cat-tile:not(#_) > .thumb { grid-column: 3; grid-row: 1 / 3; width: 80px !important; height: 60px !important; min-height: 0 !important; aspect-ratio: auto !important; background: transparent !important; filter: grayscale(1) contrast(1.05); transition: filter .35s; }
+html.brume.brume .cat-tile:not(#_) > .thumb img { width: 100%; height: 100%; object-fit: contain; }
+html.brume.brume .cat-tile:not(#_):hover > .thumb { filter: none; }
+html.brume.brume .cat-tile:not(#_) > :not(.thumb) { transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
+html.brume.brume .cat-tile:not(#_):hover > :not(.thumb) { transform: translateX(8px); }
+html.brume.brume .cat-tile:not(#_) > :nth-child(2) { font-size: 17px; font-weight: 300; letter-spacing: -.01em; line-height: 1.15; align-self: end; }
+html.brume.brume .cat-tile:not(#_) > :nth-child(3) { align-self: start; font-size: 10px; color: var(--mine); }
+/* les objets : au trait, en couleur au survol */
+html.brume.brume .card:not(#_) .thumb img { filter: grayscale(1); transition: filter .35s; }
+html.brume.brume .card:not(#_):hover .thumb img { filter: none; }
+html.brume.brume .search .in:not(#_) { border-bottom: 1px solid var(--encre) !important; }
+
+/* les outils : une règle verticale au bord de la feuille */
+html.brume.brume .tools:not(#_) { flex-direction: column !important; top: 14px !important; left: 14px !important; right: auto !important; bottom: auto !important; transform: none !important; width: 70px; padding: 0 !important; gap: 0 !important; border: 1px solid var(--encre) !important; }
+html.brume.brume .tools:not(#_) > button { width: 100% !important; min-height: 58px; flex-direction: column; justify-content: center; border: 0 !important; border-bottom: 1px solid var(--trait) !important; font-size: 8.5px !important; letter-spacing: .1em; }
+html.brume.brume .tools:not(#_) > button:last-child { border-bottom: 0 !important; }
+html.brume.brume .tools:not(#_) > button::after { display: none !important; }
+html.brume.brume .tools:not(#_) svg { stroke-width: 1.2; }
+/* vues, lumière, zoom : posés au trait en bas de la feuille */
+html.brume.brume :is(.hud-view .hudbtn, .hud .seg.big, .hud-nav):not(#_) { border: 1px solid var(--encre) !important; }
+html.brume.brume .hud .seg.big button::after { display: none !important; }
+html.brume.brume svg { stroke-width: 1.25; }
+
+/* la barre du haut : la navigation du site */
+html.brume.brume .top:not(#_) { min-height: 56px; border-bottom: 1px solid var(--encre) !important; }
+/* la barre du bas : des chiffres, comme dans l'atelier */
+html.brume.brume .status:not(#_) { height: 44px; align-items: center; gap: 36px; background-image: repeating-linear-gradient(90deg, var(--trait) 0 1px, transparent 1px 12.5%) !important; border-top: 1px solid var(--encre) !important; }
+html.brume.brume .status:not(#_) b { font-size: 24px; font-weight: 300; letter-spacing: -.03em; color: var(--encre); margin-right: 4px; }
+
+/* la trame de huit travées sur le catalogue, le guide et l'inspecteur en planches */
+html.brume.brume .side:not(#_) { border-right: 1px solid var(--encre) !important; }
+html.brume.brume :is(.guide, .inspector, .menu-pop, .modal):not(#_) { border: 1px solid var(--encre) !important; }
+html.brume.brume :is(.guide-h b, .inspector h3, .inspector h4):not(#_) { font-weight: 300 !important; font-size: 24px !important; letter-spacing: -.02em; }
+/* la consigne de l'outil se lit à droite de la règle, pas dedans */
+html.brume.brume .tools:not(#_) { position: absolute; overflow: visible !important; }
+html.brume.brume .tools:not(#_) > :not(button) { position: absolute; left: calc(100% + 10px); top: 0; width: max-content; max-width: 260px; margin: 0 !important; padding: 10px 14px !important; background: var(--papier); border: 1px solid var(--encre); }
+@media (max-width: 700px) {
+  html.brume.brume .tools:not(#_) { width: 46px; top: 8px !important; left: 8px !important; }
+  html.brume.brume .tools:not(#_) > button { min-height: 44px; }
+  html.brume.brume .tools:not(#_) > :not(button) { max-width: 200px; }
+}
+
+/* =====================================================================
+   Le plan d'abord : la scène prend tout l'écran, le reste est posé dessus.
+   ===================================================================== */
+button.plein-ecran { position: fixed; z-index: 30; top: 9px; right: 14px; padding: 4px 0; background: none; border: 0; border-bottom: 1px solid #0f0f0f; color: #0f0f0f; font: 600 11px/1.6 "Helvetica Neue", "Inter Tight", Arial, sans-serif; cursor: pointer; }
+@media (min-width: 701px) {
+  html.brume.brume .app { position: relative; grid-template-rows: auto minmax(0, 1fr) 0; }
+  html.brume.brume .top:not(#_) { min-height: 44px; height: 44px; padding-top: 0 !important; padding-bottom: 0 !important; flex-wrap: nowrap; }
+  html.brume.brume .top input { font-size: 17px !important; }
+  html.brume.brume .brand:not(#_) { height: 30px; }
+  html.brume.brume .main { position: relative; }
+  /* le catalogue : un tiroir posé sur la feuille */
+  html.brume.brume .side:not(#_) { position: absolute; left: 0; top: 0; bottom: 0; width: 264px; z-index: 8; }
+  html.brume.brume .panel-closed .side:not(#_) { width: 0; border: 0 !important; }
+  html.brume.brume .side-grip:not(#_) { border: 1px solid var(--encre) !important; border-left: 0 !important; background: var(--papier) !important; top: 50%; }
+  html.brume.brume .panel-closed .side-grip span { font-size: 0; }
+  html.brume.brume .panel-closed .side-grip span::after { content: "Meubles"; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  /* les outils : une barre fine en haut, au milieu */
+  html.brume.brume .tools:not(#_) { flex-direction: row !important; width: auto; top: 10px !important; left: 50% !important; transform: translateX(-50%) !important; flex-wrap: nowrap; }
+  html.brume.brume .panel-open .tools:not(#_) { left: calc(50% + 132px) !important; }
+  html.brume.brume .tools:not(#_) > button { width: auto !important; min-height: 36px; flex-direction: row; gap: 7px; padding: 0 14px !important; border-bottom: 0 !important; border-right: 1px solid var(--trait) !important; }
+  html.brume.brume .tools:not(#_) > button:last-of-type { border-right: 0 !important; }
+  html.brume.brume .tools:not(#_) > :not(button) { left: 50%; top: calc(100% + 8px); transform: translateX(-50%); max-width: 360px; }
+  html.brume.brume .panel-open .hud-view { left: 278px; }
+  /* les chiffres montent dans la barre du haut */
+  html.brume.brume .status:not(#_) { position: absolute; top: 0; right: 150px; height: 43px; min-height: 0; gap: 20px; padding: 0 !important; border: 0 !important; background: none !important; z-index: 25; }
+  html.brume.brume .status:not(#_) b { font-size: 16px; }
+  html.brume.brume .guide:not(#_) { width: 236px; bottom: 60px; }
+  html.brume.brume .guide-h b:not(#_) { font-size: 17px !important; }
+}
+@media (max-width: 1100px) { html.brume.brume .status:not(#_) { display: none; } }
+@media (max-width: 700px) { button.plein-ecran { display: none; } }
+/* plein écran : le plan, les outils, les vues */
+html.plein.brume.brume :is(.top, .side, .status, .guide):not(#_) { display: none !important; }
+html.plein.brume.brume .app { grid-template-rows: 0 minmax(0, 1fr) 0; }
+html.plein.brume.brume .main { grid-row: 2; }
+html.plein.brume.brume .tools:not(#_) { left: 50% !important; }
+html.plein.brume.brume .hud-view { left: 14px; }
+html.plein button.plein-ecran { top: 16px; background: #f0f0f0; padding: 6px 10px; border: 1px solid #0f0f0f; }
