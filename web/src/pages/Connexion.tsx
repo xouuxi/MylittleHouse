@@ -16,8 +16,8 @@ export function retourSur() {
 const ATOUTS = [
   ["Trace", "Tes pièces, puis plus de 1000 objets pour les meubler."],
   ["Éclaire", "Des lumières douces, un rayon Noël, la vue en 3D."],
-  ["Montre", "Publie tes plans dans la galerie et récolte des cœurs."],
-  ["Progresse", "Des missions, des leçons d'architecture, des niveaux."],
+  ["Partage", "Publie tes plans dans la galerie."],
+  ["Exporte", "Télécharge ton plan ou une image de la vue."],
 ];
 
 export function Connexion() {
@@ -91,7 +91,7 @@ export function Connexion() {
             )}
             <p role="alert" className="erreur">{erreur}</p>
             <button type="submit" className="action valider" disabled={envoi}>
-              {envoi ? "Un instant…" : ins ? "Créer mon compte" : "Jouer"} <span>→</span>
+              {envoi ? "Un instant…" : ins ? "Créer mon compte" : "Se connecter"} <span>→</span>
             </button>
           </form>
         </section>

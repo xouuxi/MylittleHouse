@@ -25,15 +25,15 @@ function Contenu() {
   if (!data || !etat) return <Attente />;
 
   const vide = tri === "favoris" ? "Pas encore de favoris. Touche l'étoile sous un plan pour le garder ici."
-    : q ? "Aucun résultat. Essaie un autre mot, ou le pseudo d'un joueur."
+    : q ? "Aucun résultat. Essaie un autre mot, ou le pseudo d'un auteur."
     : "La galerie est encore vide. Sois la première personne à publier un plan depuis ton accueil !";
   return (
     <main>
-      <Chapitre id="galerie" titre="La galerie" note="Les plans des joueurs. Visite-les en 3D, donne des cœurs, garde tes préférés ou copie-les chez toi.">
+      <Chapitre id="galerie" titre="La galerie" note="Les plans publiés. Visite-les en 3D, garde tes préférés ou copie-les chez toi.">
         <div className="travees outils recherche">
           <label className="champ">
             <span className="petit">Chercher</span>
-            <input type="search" placeholder="Un plan ou un joueur" value={recherche} onChange={(e) => setRecherche(e.target.value)} />
+            <input type="search" placeholder="Un plan ou un auteur" value={recherche} onChange={(e) => setRecherche(e.target.value)} />
           </label>
           <div className="tris" role="group" aria-label="Trier">
             {TRIS.map(([id, nom]) => <button key={id} type="button" className="lien" aria-pressed={tri === id} onClick={() => setTri(id)}>{nom}</button>)}
@@ -51,7 +51,7 @@ export function Galerie() {
   return (
     <Trame sortir={deconnecter} liens={[
       [2, "/profil.html#plans", "Mes plans"], [4, "/profil.html#modeles", "Modèles"], [5, "/profil.html#atelier", "Atelier"],
-      [6, "/galerie.html", "Galerie", true], [7, "/index.html", "Jouer"],
+      [6, "/galerie.html", "Galerie", true], [7, "/index.html", "Éditeur"],
     ]}>
       <Contenu />
     </Trame>

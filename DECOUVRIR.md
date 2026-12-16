@@ -4,7 +4,7 @@ Un atelier d'architecture intérieure dans le navigateur : on trace un plan à l
 
 **Essayer : https://studio-esquisse.vercel.app**
 
-Rien à installer. La page d'accueil se visite sans compte ; pour jouer, un pseudo et un mot de passe suffisent (aucun e-mail demandé).
+Rien à installer. La page d'accueil se visite sans compte ; pour créer un plan, un pseudo et un mot de passe suffisent (aucun e-mail demandé).
 
 ## En cinq minutes
 
@@ -45,7 +45,7 @@ Les explications détaillées sont dans le [README](README.md#sous-le-capot).
 | --- | --- |
 | La page d'accueil animée | `public/accueil/grande.js` |
 | Le plan d'architecte (cotes, nord, échelle) | `public/plan-architecte.js` |
-| Le lien entre le jeu et le serveur | `public/jeu-serveur.js` |
+| Le lien entre l'éditeur et le serveur | `public/jeu-serveur.js` |
 | Les comptes et les mots de passe | `api/compte.js`, `lib/securite.js` |
 | Qui peut lire et écrire quoi | `api/db.js`, `api/plans.js` |
 | Les pages du site | `web/src/pages/` |

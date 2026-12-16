@@ -1,5 +1,5 @@
 // Proposition D : la grande page. Le tunnel, les calques au trait, puis des chapitres à lire.
-import { ajuster, dessiner, preparer } from "./maison.js";
+import { ajuster, dessiner, emprise, preparer } from "./maison.js";
 
 const PHASES = [["Tracer", 0, "Le plan à plat : murs, cotes et surfaces."], ["Élever", 0.26, "La feuille bascule, les murs montent."], ["Meubler", 0.5, "Les meubles se posent un à un."], ["Habiter", 0.76, "La matière arrive : chêne, terre cuite, sauge."]];
 
@@ -62,9 +62,8 @@ export function grande(D, o) {
   const QUESTIONS = [
     ["Faut-il savoir dessiner ?", "Non. Tu tires un rectangle, la pièce apparaît avec sa surface. Les portes et les fenêtres se posent d'un clic sur un mur."],
     ["Combien d'objets puis-je poser ?", "Le catalogue en compte plus de mille : assises, lits, cuisine, salle de bain, plantes, luminaires et un rayon Noël."],
-    ["Qui voit mes plans ?", "Toi seul tant qu'un plan est privé. Si tu le rends public, il entre dans la galerie et les autres peuvent le visiter et lui donner un cœur."],
+    ["Qui voit mes plans ?", "Toi seul tant qu'un plan est privé. Si tu le rends public, il entre dans la galerie et les autres peuvent le visiter et l'aimer."],
     ["Puis-je garder une copie ?", "Oui : depuis le menu Plan, télécharge le fichier du plan ou une image PNG de la vue."],
-    ["À quoi sert l'XP ?", "Chaque mission du carnet de chantier en rapporte, chaque cœur reçu aussi. Elle fait passer de Stagiaire d'agence à Bâtisseur·se de légende."],
   ];
 
   const manifeste = `Une maison n'est pas une liste de meubles. C'est une suite de gestes : entrer, poser ses clés, chercher la lumière, s'asseoir quelque part sans y penser. Dessiner un plan, c'est décider de ces gestes avant de les vivre. Ici tu traces à l'échelle, tu te trompes sans rien casser, et tu recommences jusqu'à ce que la pièce ait l'air d'avoir toujours été comme ça.`;
@@ -157,14 +156,20 @@ export function grande(D, o) {
       const t = part(tunnel), q = doucement("t", t.p);
       if (t.vu) {
         // première partie : le tunnel ; ensuite, ton plan se construit
-        const u = clamp(q / 0.34), monde = $(".monde"), cam = entre(u, 0, 1) * 5900;
-        monde.style.setProperty("--l", `${Math.min(innerWidth * 0.7, 900)}px`);
-        monde.style.setProperty("--h", `${Math.min(innerHeight * 0.66, 560)}px`);
+        // la caméra s'arrête pile sur le dernier rectangle, qui a la taille et la place de la maison à plat
+        const u = clamp(q / 0.34), monde = $(".monde"), cam = entre(u, 0, 1) * (11 * 520 + 200), feuille = $(".arrivee canvas");
+        const taille = maison ? emprise(feuille.clientWidth, feuille.clientHeight, maison) : { l: Math.min(innerWidth * 0.7, 900), h: Math.min(innerHeight * 0.66, 560) };
+        monde.style.setProperty("--l", `${taille.l}px`);
+        monde.style.setProperty("--h", `${taille.h}px`);
+        monde.style.top = `${feuille.offsetTop + feuille.clientHeight / 2}px`;
         monde.style.transform = `translateZ(${cam}px) rotateZ(${(entre(u, 0.35, 0.65) - entre(u, 0.65, 0.95)) * 90}deg)`;
         [...monde.children].forEach((porte, i) => { const z = cam - i * 520 - 200; porte.style.opacity = z > 420 ? 0 : clamp(1 + (z + 500) / 1500); });
-        tunnel.toggleAttribute("data-nuit", q < 0.33);
+        // les mots du dernier rectangle s'effacent : il ne reste que son trait
+        monde.lastElementChild.querySelectorAll(".face").forEach((face) => (face.style.opacity = 1 - entre(u, 0.8, 0.97)));
+        const arrive = q > 0.338;
+        tunnel.toggleAttribute("data-nuit", !arrive);
         $(".titre").style.opacity = 1 - entre(u, 0.02, 0.14);
-        $(".arrivee").classList.toggle("la", q > 0.33);
+        $(".arrivee").classList.toggle("la", arrive);
         const p = clamp((q - 0.37) / 0.6), cv = $(".arrivee canvas"), cle = `${p}|${souris}|${innerWidth}x${innerHeight}`;
         if (q > 0.3 && cle !== dessine && maison) {
           dessine = cle;

@@ -86,6 +86,12 @@ function teinte(hex, t, ombre = 1) {
 }
 const aire = (pts) => Math.abs(pts.reduce((s, p, i) => { const q = pts[(i + 1) % pts.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
 
+/** Taille à l'écran de la maison vue à plat : le rectangle du tunnel prend exactement ces dimensions. */
+export function emprise(W, Hc, { boite: B }) {
+  const L = B.x1 - B.x0, P = B.y1 - B.y0, E = Math.min(W / (L * 1.28), Hc / (P * 1.28));
+  return { l: L * E, h: P * E };
+}
+
 /** Dessine `plan` (déjà préparé) dans le contexte. `vignette` : petit dessin, sans cotes ni grille. */
 export function dessiner(x, W, Hc, plan, p, souris = 0, vignette = false) {
   x.clearRect(0, 0, W, Hc);
@@ -147,6 +153,9 @@ export function dessiner(x, W, Hc, plan, p, souris = 0, vignette = false) {
     const t = clamp(trace * 3 - (k / sols.length) * 2);
     ligne(pt(a[0], a[1]), pt(b[0], b[1]), t, "rgba(11,11,11,.55)");
   }));
+
+  // le rectangle venu du tunnel : il reste, et le plan se construit dessus
+  if (!vignette) poly([[B.x0, B.y0], [B.x1, B.y0], [B.x1, B.y1], [B.x0, B.y1]].map((q) => pt(q[0], q[1])), null, "rgba(15,15,15,.55)");
 
   // murs et meubles, du plus loin au plus proche
   const objets = [];

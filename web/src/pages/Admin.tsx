@@ -66,7 +66,7 @@ export function Admin() {
       {d && (
         <>
           <Panneau className="mb-6 flex flex-wrap gap-x-8 gap-y-4">
-            {([["Base", d.stats.base], ["Joueurs", d.stats.joueurs], ["Plans", d.stats.plans], ["Publics", d.stats.publics], ["Clés", d.stats.cles]] as const).map(([t, v]) => (
+            {([["Base", d.stats.base], ["Comptes", d.stats.joueurs], ["Plans", d.stats.plans], ["Publics", d.stats.publics], ["Clés", d.stats.cles]] as const).map(([t, v]) => (
               <Chiffre key={t} valeur={v} texte={t} />
             ))}
           </Panneau>
@@ -88,9 +88,9 @@ export function Admin() {
                           surOui={() => agir.mutate({ op: "retirer", planId: a.id })}>
                           {(o) => <Bouton taille="petit" onClick={o}><EyeOff /> Retirer</Bouton>}
                         </Confirmer>
-                        <Confirmer titre="Bloquer ce joueur ?" texte="Tous ses plans quittent la galerie et il ne pourra plus se connecter ni publier."
+                        <Confirmer titre="Bloquer ce compte ?" texte="Tous ses plans quittent la galerie et il ne pourra plus se connecter ni publier."
                           oui={<><UserX /> Bloquer</>} surOui={() => agir.mutate({ op: "bannir", id: a.owner, oui: true })}>
-                          {(o) => <Bouton taille="petit" variant="danger" onClick={o}><UserX /> Bloquer le joueur</Bouton>}
+                          {(o) => <Bouton taille="petit" variant="danger" onClick={o}><UserX /> Bloquer le compte</Bouton>}
                         </Confirmer>
                       </div>
                     </div>
@@ -101,13 +101,13 @@ export function Admin() {
           </Panneau>
 
           <Panneau className="mt-[22px]">
-            <Titre as="h2" className="mb-4">Joueurs bloqués</Titre>
+            <Titre as="h2" className="mb-4">Comptes bloqués</Titre>
             {d.bannis.length ? (
               <ul className="m-0 grid list-none gap-2 p-0">
                 {d.bannis.map((id) => (
                   <li key={id} className="flex flex-wrap items-center gap-2 break-all">
                     {id}
-                    <Confirmer titre="Débloquer ce joueur ?" texte="Il pourra de nouveau se connecter et publier." oui={<><ShieldOff /> Débloquer</>}
+                    <Confirmer titre="Débloquer ce compte ?" texte="Il pourra de nouveau se connecter et publier." oui={<><ShieldOff /> Débloquer</>}
                       surOui={() => agir.mutate({ op: "bannir", id, oui: false })}>
                       {(o) => <Bouton taille="petit" onClick={o}><ShieldOff /> Débloquer</Bouton>}
                     </Confirmer>

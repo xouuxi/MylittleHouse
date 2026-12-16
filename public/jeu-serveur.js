@@ -228,7 +228,7 @@
   function erreurDemarrage(e) {
     const app = document.getElementById("app");
     if (!app) return;
-    app.replaceChildren(el("div", { class: "boot" }, [el("b", {}, "Oups, le jeu n'a pas pu démarrer"), el("span", {}, e.message), el("a", { href: "/profil.html" }, "Retour à mes plans")]));
+    app.replaceChildren(el("div", { class: "boot" }, [el("b", {}, "L'éditeur n'a pas pu démarrer"), el("span", {}, e.message), el("a", { href: "/profil.html" }, "Retour à mes plans")]));
   }
 
   preparer()
@@ -236,7 +236,7 @@
       const sc = document.createElement("script");
       sc.src = "app.js";
       sc.onload = ok;
-      sc.onerror = () => ko(new Error("Le jeu n'a pas pu se charger."));
+      sc.onerror = () => ko(new Error("L'éditeur n'a pas pu se charger."));
       document.body.append(sc);
     }))
     .then(attendreJeu)

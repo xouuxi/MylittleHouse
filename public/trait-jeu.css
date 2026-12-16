@@ -245,3 +245,6 @@ html.plein.brume.brume .main { grid-row: 2; }
 html.plein.brume.brume .tools:not(#_) { left: 50% !important; }
 html.plein.brume.brume .hud-view { left: 14px; }
 html.plein button.plein-ecran { top: 16px; background: #f0f0f0; padding: 6px 10px; border: 1px solid #0f0f0f; }
+
+/* Outil professionnel : pas de bouton de missions ni de niveau. */
+#jeu-btn { display: none !important; }

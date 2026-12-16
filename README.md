@@ -1,8 +1,8 @@
 # Esquisse
 
-Jeu de décoration d'appartement en 3D dans le navigateur : plus de 800 objets, défis, niveaux, galerie et concours de déco hebdomadaire.
+Outil de plans d'architecture intérieure dans le navigateur : dessin en 2D, visite en 3D, plus de 800 objets et une galerie.
 
-**Jouer en ligne : https://studio-esquisse.vercel.app**
+**En ligne : https://studio-esquisse.vercel.app**
 
 Curieux ? Commencer par [Découvrir Esquisse](DECOUVRIR.md).
 
@@ -12,9 +12,9 @@ Hébergement : Vercel et Upstash Redis (plans gratuits).
 
 - Inscription avec un pseudo et un mot de passe.
 - Les plans sont sauvegardés automatiquement. Ils sont privés par défaut et peuvent être publiés dans la galerie.
-- `/profil.html` : plans, niveau, XP, cœurs et favoris.
+- `/profil.html` : plans et favoris.
 - `/galerie.html` : visiter, aimer, enregistrer et copier les plans publics.
-- `/profil.html?u=<pseudo>` : page publique d'un joueur.
+- `/profil.html?u=<pseudo>` : page publique d'un utilisateur.
 
 ## Sous le capot
 
@@ -40,7 +40,7 @@ Aucune forme 3D n'est enregistrée. La 2D et la 3D sont deux dessins de ces mêm
 
 ### La 3D
 
-Le jeu n'importe aucun modèle : ni Blender, ni fichier `.glb`. Chaque meuble est **construit par du code**, en assemblant des formes simples à leurs dimensions réelles. Voici un extrait simplifié du canapé :
+L'éditeur n'importe aucun modèle : ni Blender, ni fichier `.glb`. Chaque meuble est **construit par du code**, en assemblant des formes simples à leurs dimensions réelles. Voici un extrait simplifié du canapé :
 
 ```js
 // l'assise : une boîte aux bords arrondis
@@ -71,7 +71,7 @@ La vue 2D n'est pas la 3D vue de dessus : elle est dessinée à part, au trait, 
 | Style homogène, une variante en quelques lignes | Liberté totale sur les formes |
 | Formes organiques difficiles | Formes organiques faciles |
 
-Pour un plan d'appartement, les meubles sont surtout des volumes géométriques : le code suffit et le jeu reste léger. Blender deviendrait intéressant pour des objets très détaillés (sculptures, animaux, plantes réalistes), au prix d'un chargement plus lourd et d'optimisations supplémentaires.
+Pour un plan d'appartement, les meubles sont surtout des volumes géométriques : le code suffit et l'éditeur reste léger. Blender deviendrait intéressant pour des objets très détaillés (sculptures, animaux, plantes réalistes), au prix d'un chargement plus lourd et d'optimisations supplémentaires.
 
 ### Rester fluide
 
@@ -84,14 +84,14 @@ Ce que fait le moteur :
 - **Mode Rapide** : sans les effets, à résolution simple.
 - **Caches** : les symboles 2D sont réutilisés, et les vignettes du catalogue sont fabriquées par petites tranches pour ne pas figer la page.
 
-Pour ajouter un objet sans ralentir le jeu :
+Pour ajouter un objet sans ralentir l'éditeur :
 
 - réutiliser les matières existantes ;
 - éviter les détails invisibles à l'échelle d'une pièce et les courbes trop finement découpées ;
 - limiter les lumières, qui coûtent bien plus cher que les formes ;
 - tester avec beaucoup d'exemplaires, sur un téléphone.
 
-Si le jeu rame : passer les **Détails** sur **Rapide** dans le menu, fermer les autres onglets et vérifier que l'accélération matérielle du navigateur est activée.
+Si l'éditeur rame : passer les **Détails** sur **Rapide** dans le menu, fermer les autres onglets et vérifier que l'accélération matérielle du navigateur est activée.
 
 ### Une particularité
 
@@ -147,25 +147,22 @@ Pour un nouveau projet Vercel :
 
 - Mots de passe hachés avec scrypt, sessions signées valables 60 jours.
 - Un plan privé n'est accessible qu'à son propriétaire.
-- Limites anti-abus sur les connexions et les actions, 30 plans par joueur.
+- Limites anti-abus sur les connexions et les actions, 30 plans par compte.
 - Filtre de gros mots sur les pseudos et les noms des plans publics.
 - Aucun e-mail enregistré : un mot de passe oublié ne peut pas être récupéré.
 
 ## Modération
 
-Sur `/admin.html`, avec `ADMIN_KEY` : retirer un plan de la galerie ou bloquer un joueur.
+Sur `/admin.html`, avec `ADMIN_KEY` : retirer un plan de la galerie ou bloquer un compte.
 
 ## Personnalisation
 
 | À modifier | Emplacement |
 | --- | --- |
-| Appartement de départ | `public/mon-appart.json` (plan téléchargé depuis le jeu) |
-| Thèmes du concours | `THEMES=` dans `public/app.js` |
-| Défis | `DEFIS=` dans `public/app.js` |
-| Noms des missions et niveaux | `outils/noms-architecte.js` |
+| Appartement de départ | `public/mon-appart.json` (plan téléchargé depuis l'éditeur) |
 | Mots interdits | `PARTOUT` et `SEULS` dans `lib/securite.js` |
 
 ## Limites des plans gratuits
 
-- Upstash : 256 Mo et 500 000 commandes par mois, soit environ 40 000 ouvertures du jeu.
+- Upstash : 256 Mo et 500 000 commandes par mois, soit environ 40 000 ouvertures de l'éditeur.
 - Vercel Hobby : usage non commercial uniquement.

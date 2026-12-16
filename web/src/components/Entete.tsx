@@ -1,14 +1,11 @@
 // Barre du haut, posée dans le cadre de verre : logo + nom, liens en texte (le lien actif est une pilule de verre),
 // à droite les chiffres du joueur, son niveau dans un anneau et son avatar (menu : décor, déconnexion).
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Gamepad2, Heart, House, Images, LogOut, Palette, Sparkles } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { House, Images, LogOut, Palette } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { Bouton } from "@/components/ui/button";
-import { Infobulle } from "@/components/ui/tooltip";
 import { ChoixDecor } from "@/components/Decor";
-import { niveau } from "@/lib/niveau";
 import { STYLES, choisirStyle, styleChoisi } from "@/lib/style";
-import { useMoi } from "@/lib/requetes";
 import { deconnecter, useSession } from "@/lib/session";
 import { cn } from "@/lib/utils";
 
@@ -44,14 +41,6 @@ export function AnneauNiveau({ n, pct, taille = 38 }: { n: number; pct: number; 
     </span>
   );
 }
-
-const Puce = ({ children, texte }: { children: ReactNode; texte: string }) => (
-  <Infobulle texte={texte}>
-    <span tabIndex={0} className={cn("verre inline-flex h-[30px] items-center gap-1.5 rounded-full px-3 text-[12px] font-semibold tracking-[0.04em] [&_svg]:size-3.5", anneauFocus)}>
-      {children}
-    </span>
-  </Infobulle>
-);
 
 function ChoixStyle() {
   const [actif, setActif] = useState(styleChoisi());
@@ -96,7 +85,7 @@ function MenuCompte({ pseudo }: { pseudo: string }) {
               <b className="block truncate font-titre text-[20px] font-normal italic">{pseudo}</b>
             </div>
             <a role="menuitem" href="/profil.html" className={item}><House /> Mon accueil</a>
-            <a role="menuitem" href="/index.html" className={item}><Gamepad2 /> Jouer</a>
+            <a role="menuitem" href="/index.html" className={item}><House /> Éditeur</a>
             <div className="my-1.5 border-t border-white/20" />
             {document.documentElement.dataset.theme && <div className="px-3.5 py-1.5">
               <span className="etiquette mb-2 flex items-center gap-1.5 text-white/75"><Palette className="size-3" /> Style</span>
@@ -117,8 +106,6 @@ function MenuCompte({ pseudo }: { pseudo: string }) {
 
 export function Entete({ actif, flottant = false }: { actif: Onglet; flottant?: boolean }) {
   const session = useSession((s) => s.session);
-  const { data: moi } = useMoi(!!session);
-  const nv = niveau(moi?.profil?.xp || 0);
 
   return (
     <header className={cn("sticky top-3 z-50 flex items-center gap-3 px-6 py-3.5 max-sm:px-3 max-sm:py-2.5",
@@ -153,20 +140,9 @@ export function Entete({ actif, flottant = false }: { actif: Onglet; flottant?: 
       <div className="ml-auto flex items-center gap-2">
         {session ? (
           <>
-            {moi && (
-              <div className="flex items-center gap-2 max-md:hidden">
-                <Puce texte="Ton expérience"><Sparkles /> {nv.xp}</Puce>
-                <Puce texte="Cœurs reçus"><Heart /> {moi.likesRecus}</Puce>
-              </div>
-            )}
             <Bouton asChild variant="plein" className="h-[38px] max-sm:w-[38px] max-sm:px-0">
-              <a href="/index.html" aria-label="Jouer"><Gamepad2 /><span className="max-sm:hidden">Jouer</span></a>
+              <a href="/index.html" aria-label="Éditeur"><House /><span className="max-sm:hidden">Éditeur</span></a>
             </Bouton>
-            {moi && (
-              <Infobulle texte={`Niveau ${nv.n} · ${nv.titre}`}>
-                <span tabIndex={0} aria-label={`Niveau ${nv.n}`} className={cn("rounded-full", anneauFocus)}><AnneauNiveau n={nv.n} pct={nv.pct} /></span>
-              </Infobulle>
-            )}
             <MenuCompte pseudo={session.pseudo || ""} />
           </>
         ) : (

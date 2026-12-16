@@ -1,9 +1,8 @@
 // Accueil (et profil public avec ?u=). Un seul langage du haut en bas : trame de huit travées,
 // chapitres numérotés, lignes fines, grands titres. Les styles sont dans public/accueil/accueil.css.
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Attente, Chapitre, Fin, Monte, Plans, Trame, useSuit } from "@/components/Travees";
+import { Attente, Chapitre, Fin, Plans, Trame, useSuit } from "@/components/Travees";
 import { MODELES } from "@/lib/modeles";
-import { niveau } from "@/lib/niveau";
 import { useCreer, useGalerie, useMoi, useProfil, type EtatJoueur } from "@/lib/requetes";
 import { useSession } from "@/lib/session";
 import { dateCourte, pluriel } from "@/lib/utils";
@@ -14,9 +13,8 @@ const INSCRIPTION = "/connexion.html?mode=inscription";
 const QUESTIONS = [
   ["Faut-il savoir dessiner ?", "Non. Tu tires un rectangle, la pièce apparaît avec sa surface. Les portes et les fenêtres se posent d'un clic sur un mur."],
   ["Combien d'objets puis-je poser ?", "Le catalogue en compte plus de mille : assises, lits, cuisine, salle de bain, plantes, luminaires et un rayon Noël."],
-  ["Qui voit mes plans ?", "Toi seul tant qu'un plan est privé. Publié, il entre dans la galerie : les autres peuvent le visiter et lui donner un cœur."],
+  ["Qui voit mes plans ?", "Toi seul tant qu'un plan est privé. Publié, il entre dans la galerie : les autres peuvent le visiter et l'aimer."],
   ["Puis-je garder une copie ?", "Oui : depuis le menu Plan, télécharge le fichier du plan ou une image PNG de la vue."],
-  ["À quoi sert l'XP ?", "Chaque mission du carnet de chantier en rapporte, chaque cœur reçu aussi. Elle fait passer de Stagiaire d'agence à Bâtisseur·se de légende."],
 ];
 
 /** La grande page (tunnel, plan qui se construit, calques, chapitres) : voir public/accueil/. */
@@ -62,36 +60,6 @@ function Modeles({ creer }: { creer?: ReturnType<typeof useCreer> }) {
         </li>
       ))}
     </ul>
-  );
-}
-
-const GAINS = [
-  ["Une mission du carnet", "Chaque défi réussi dans le jeu rapporte de l'XP et ouvre une leçon d'architecture."],
-  ["Un cœur reçu", "Publie un plan dans la galerie : chaque cœur vaut 10 XP."],
-];
-
-/** L'atelier : un grand chiffre, ce qu'il manque pour le suivant, et comment l'obtenir. */
-function Atelier({ xp, joueur }: { xp: number; joueur: string }) {
-  const nv = niveau(xp);
-  const ref = useSuit<HTMLDivElement>();
-  return (
-    <>
-      <div ref={ref} className="travees niveau suit">
-        <p className="niveau-geant"><Monte texte={String(nv.n)} lettres /></p>
-        <div className="niveau-texte">
-          <p className="petit">Ton grade</p>
-          <p className="grand">{nv.titre}</p>
-          <div className="barre-xp"><svg viewBox="0 0 100 3" preserveAspectRatio="none" aria-hidden><rect width={nv.pct} height="3" /></svg></div>
-          <p className="bornes"><span>{nv.xp} XP</span><span>{nv.prochain ? `encore ${nv.prochain - nv.xp} XP pour le niveau ${nv.n + 1}` : "niveau maximum"}</span></p>
-        </div>
-      </div>
-      <div className="lignes-atelier">
-        {GAINS.map(([t, x]) => (
-          <div key={t} className="travees"><p className="petit">Gagner de l'XP</p><h3>{t}</h3><p className="note">{x}</p></div>
-        ))}
-        <div className="travees"><p className="petit">Ton carnet d'idées</p><Carnet joueur={joueur} /></div>
-      </div>
-    </>
   );
 }
 
@@ -163,7 +131,6 @@ function MonProfil() {
   if (error) return <Attente message={error.message} />;
   if (!d) return <Attente />;
 
-  const xp = d.profil?.xp || 0;
   const etat: EtatJoueur = { moi: d.id, aime: new Set(d.aime), favoris: new Set(d.favorisIds) };
   const mesPlans = onglet === "plans";
   const dernier = [...d.plans].sort((a, b) => (b.maj || 0) - (a.maj || 0))[0];
@@ -190,8 +157,8 @@ function MonProfil() {
         <Modeles creer={creer} />
       </Chapitre>
 
-      <Chapitre id="atelier" n="09" titre="Ton atelier" note={`${pluriel(d.plans.length, "plan")}, ${d.plans.filter((x) => x.public).length} en galerie, ${pluriel(d.likesRecus, "cœur")} reçu${d.likesRecus > 1 ? "s" : ""}.`}>
-        <Atelier xp={xp} joueur={d.id} />
+      <Chapitre id="atelier" n="09" titre="Ton atelier" note={`${pluriel(d.plans.length, "plan")}, ${d.plans.filter((x) => x.public).length} en galerie.`}>
+        <div className="lignes-atelier"><div className="travees"><p className="petit">Ton carnet d'idées</p><Carnet joueur={d.id} /></div></div>
       </Chapitre>
 
       <Questions />
@@ -220,7 +187,7 @@ function ProfilAutre({ pseudo }: { pseudo: string }) {
   const parId = new Map(g.plans.map((p) => [p.id, p]));
   return (
     <main>
-      <Chapitre id="plans" titre={d.pseudo} note={`${niveau(d.xp || 0).titre} · ${pluriel(d.likesRecus, "cœur")} reçus${d.inscrit ? ` · depuis le ${dateCourte(d.inscrit)}` : ""}`}>
+      <Chapitre id="plans" titre={d.pseudo} note={`${pluriel(d.plans.length, "plan")} publié${d.plans.length > 1 ? "s" : ""}${d.inscrit ? ` · depuis le ${dateCourte(d.inscrit)}` : ""}`}>
         <Plans plans={d.plans.map((p) => parId.get(p.id) || p)} etat={etat} vide={d.pseudo + " n'a pas encore de plan public."} />
       </Chapitre>
       <Fin><p style={{ gridColumn: "5/9" }}><a className="action" href="/galerie.html">Retour à la galerie <span>→</span></a></p></Fin>
@@ -236,11 +203,11 @@ export function Profil() {
   const visiteur = !session && !autre;
   return (
     <Trame sortir={session ? sortir : undefined} liens={visiteur ? [
-      [4, "#modeles", "Modèles"], [6, "/galerie.html", "Galerie"], [7, "/index.html", "Jouer"], [8, "/connexion.html", "Se connecter"],
+      [4, "#modeles", "Modèles"], [6, "/galerie.html", "Galerie"], [7, "/index.html", "Éditeur"], [8, "/connexion.html", "Se connecter"],
     ] : [
       [2, "#plans", autre ? "Ses plans" : "Mes plans"],
       ...(moi ? [[4, "#modeles", "Modèles"], [5, "#atelier", "Atelier"]] as [number, string, string][] : []),
-      [6, "/galerie.html", "Galerie"], [7, "/index.html", "Jouer"],
+      [6, "/galerie.html", "Galerie"], [7, "/index.html", "Éditeur"],
     ]}>
       {visiteur ? <Visiteur /> : moi ? <MonProfil /> : <ProfilAutre pseudo={autre!} />}
     </Trame>

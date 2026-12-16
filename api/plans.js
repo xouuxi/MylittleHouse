@@ -159,7 +159,7 @@ module.exports = async (req, res) => {
       case "profil": {
         const cle = String(body.pseudo || "").trim().toLowerCase();
         const compte = /^[a-z0-9_\-]{3,20}$/.test(cle) ? await store.get("comptes", cle) : null;
-        if (!compte) return res.status(404).json({ erreur: "Ce joueur n'existe pas." });
+        if (!compte) return res.status(404).json({ erreur: "Ce compte n'existe pas." });
         const [profil, tous] = await Promise.all([store.get("profils", compte.id), store.list("plans")]);
         const siens = tous.map((d) => d.data).filter((p) => p.owner === compte.id);
         const publics = siens.filter((p) => p.public || compte.id === moi);
