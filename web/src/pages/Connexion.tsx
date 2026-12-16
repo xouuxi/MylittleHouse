@@ -13,6 +13,8 @@ export function retourSur() {
   return /^\/(?!\/)[\w\-./?=&%]*$/.test(r) && !r.startsWith("/connexion") ? r : "/profil.html";
 }
 
+const SAISIE = "w-full border-b border-encre text-[24px] font-light leading-[1.8] outline-0 focus-visible:border-b-2";
+
 const ATOUTS = [
   ["Trace", "Tes pièces, puis plus de 1000 objets pour les meubler."],
   ["Éclaire", "Des lumières douces, un rayon Noël, la vue en 3D."],
@@ -60,49 +62,49 @@ export function Connexion() {
   return (
     <Trame>
       <main>
-        <section className="travees entree">
-          <div ref={titre} className="entree-titre suit">
-            <h1 className="grand"><Monte texte="Entre" /><br /><Monte texte="chez toi." /></h1>
-            <p className="note">Ton atelier d'architecture intérieure, à ton échelle.</p>
+        <section className="travees min-h-screen items-center gap-y-[8vh] pt-[110px] mobile:min-h-0 mobile:content-start mobile:pb-[60px] mobile:pt-[90px]">
+          <div ref={titre} className="suit col-[1/5] px-2 mobile:col-[1/9]">
+            <h1 className="grand text-[length:clamp(56px,9vw,150px)] font-light leading-[.98] tracking-[-.05em]"><Monte texte="Entre" /><br /><Monte texte="chez toi." /></h1>
+            <p className="note mt-7">Ton atelier d'architecture intérieure, à ton échelle.</p>
           </div>
 
-          <form noValidate onSubmit={valider} className="fiche-entree">
-            <div className="onglets-entree" role="group" aria-label="Connexion ou inscription">
+          <form noValidate onSubmit={valider} className="col-[6/9] flex flex-col gap-[26px] px-2 mobile:col-[1/9]">
+            <div className="flex gap-6" role="group" aria-label="Connexion ou inscription">
               <button type="button" className="lien" aria-pressed={!ins} onClick={() => setMode("connexion")}>Se connecter</button>
               <button type="button" className="lien" aria-pressed={ins} onClick={() => setMode("inscription")}>S'inscrire</button>
             </div>
-            <label className="champ">
+            <label className="flex flex-col gap-1.5">
               <span className="petit">Pseudo</span>
-              <input ref={refPseudo} name="username" autoComplete="username" required minLength={3} maxLength={20} spellCheck={false}
+              <input ref={refPseudo} className={SAISIE} name="username" autoComplete="username" required minLength={3} maxLength={20} spellCheck={false}
                 value={pseudo} onChange={(e) => setPseudo(e.target.value)} aria-invalid={!!erreur && !pseudo.trim()} />
-              {ins && <small>3 à 20 caractères : lettres, chiffres, _ ou -. Visible dans la galerie.</small>}
+              {ins && <small className="text-[11px] text-gris">3 à 20 caractères : lettres, chiffres, _ ou -. Visible dans la galerie.</small>}
             </label>
-            <label className="champ">
+            <label className="flex flex-col gap-1.5">
               <span className="petit">Mot de passe</span>
-              <input type="password" name="password" autoComplete={ins ? "new-password" : "current-password"} required minLength={6} maxLength={100}
+              <input className={SAISIE} type="password" name="password" autoComplete={ins ? "new-password" : "current-password"} required minLength={6} maxLength={100}
                 value={mdp} onChange={(e) => setMdp(e.target.value)} />
-              {ins && <small>Au moins 6 caractères. Note-le bien : il ne peut pas être récupéré.</small>}
+              {ins && <small className="text-[11px] text-gris">Au moins 6 caractères. Note-le bien : il ne peut pas être récupéré.</small>}
             </label>
             {ins && (
-              <label className="champ">
+              <label className="flex flex-col gap-1.5">
                 <span className="petit">Répète le mot de passe</span>
-                <input type="password" autoComplete="new-password" maxLength={100} value={mdp2} onChange={(e) => setMdp2(e.target.value)} />
+                <input className={SAISIE} type="password" autoComplete="new-password" maxLength={100} value={mdp2} onChange={(e) => setMdp2(e.target.value)} />
               </label>
             )}
-            <p role="alert" className="erreur">{erreur}</p>
-            <button type="submit" className="action valider" disabled={envoi}>
+            <p role="alert" className="min-h-[1.6em] text-[12px] font-semibold">{erreur}</p>
+            <button type="submit" className="action flex justify-between self-stretch py-2 text-left text-[18px]" disabled={envoi}>
               {envoi ? "Un instant…" : ins ? "Créer mon compte" : "Se connecter"} <span>→</span>
             </button>
           </form>
         </section>
 
-        <ul ref={atouts} className="atouts suit">
+        <ul ref={atouts} className="suit grid grid-cols-[repeat(4,1fr)] border-y border-fil mobile:grid-cols-[1fr_1fr]">
           {ATOUTS.map(([t, x], i) => (
-            <li key={t}><p className="petit">{numero(i)}</p><h2>{t}</h2><p className="note">{x}</p></li>
+            <li key={t} className={`border-fil px-2 pb-12 pt-4 ${i ? "border-l" : ""} ${i % 2 ? "" : "mobile:border-l-0"} ${i > 1 ? "mobile:border-t" : ""}`}><p className="petit">{numero(i)}</p><h2 className="mb-3.5 mt-[8vh] text-[length:clamp(28px,3.4vw,52px)] font-light tracking-[-.03em]">{t}</h2><p className="note">{x}</p></li>
           ))}
         </ul>
 
-        <Fin><p className="petit" style={{ gridColumn: "5/9" }}>Esquisse</p></Fin>
+        <Fin><p className="petit col-[5/9]">Esquisse</p></Fin>
       </main>
     </Trame>
   );

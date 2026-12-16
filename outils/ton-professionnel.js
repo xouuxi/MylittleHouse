@@ -74,10 +74,6 @@ const remplacements = {
   "web/connexion.html": [["partage tes plans dans la galerie et récolte des cœurs.", "et partage tes plans dans la galerie."]],
   "web/galerie.html": [["partage tes plans dans la galerie et récolte des cœurs.", "et partage tes plans dans la galerie."]],
   "web/profil.html": [["partage tes plans dans la galerie et récolte des cœurs.", "et partage tes plans dans la galerie."]],
-  "public/accueil/grande.js": [
-    ['et lui donner un cœur."]', 'et l\'aimer."]'],
-    [/    \["À quoi sert l'XP \?".*\n/, ""],
-  ],
   "README.md": [
     ["Jeu de décoration d'appartement en 3D dans le navigateur : plus de 800 objets, défis, niveaux, galerie et concours de déco hebdomadaire.",
       "Outil de plans d'architecture intérieure dans le navigateur : dessin en 2D, visite en 3D, plus de 800 objets et une galerie."],

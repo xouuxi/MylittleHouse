@@ -30,19 +30,19 @@ function Contenu() {
   return (
     <main>
       <Chapitre id="galerie" titre="La galerie" note="Les plans publiés. Visite-les en 3D, garde tes préférés ou copie-les chez toi.">
-        <div className="travees outils recherche">
-          <label className="champ">
+        <div className="travees items-end gap-y-5 pb-5">
+          <label className="col-[1/4] flex flex-col gap-1.5 px-2 mobile:col-[1/9] mobile:mb-3.5">
             <span className="petit">Chercher</span>
-            <input type="search" placeholder="Un plan ou un auteur" value={recherche} onChange={(e) => setRecherche(e.target.value)} />
+            <input className="w-full border-b border-encre text-[24px] font-light leading-[1.8] outline-0 focus-visible:border-b-2" type="search" placeholder="Un plan ou un auteur" value={recherche} onChange={(e) => setRecherche(e.target.value)} />
           </label>
-          <div className="tris" role="group" aria-label="Trier">
+          <div className="col-[4/7] flex flex-wrap gap-6 justify-self-start px-2 mobile:col-[1/9] mobile:mb-3.5" role="group" aria-label="Trier">
             {TRIS.map(([id, nom]) => <button key={id} type="button" className="lien" aria-pressed={tri === id} onClick={() => setTri(id)}>{nom}</button>)}
           </div>
-          <p className="petit compte">{pluriel(liste.length, "plan")}</p>
+          <p className="petit col-[7/9] justify-self-end pr-2 mobile:col-[1/9] mobile:mb-3.5 mobile:justify-self-start">{pluriel(liste.length, "plan")}</p>
         </div>
-        <div className="en-grille"><Plans plans={liste} etat={etat} vide={vide} /></div>
+        <div><Plans grille plans={liste} etat={etat} vide={vide} /></div>
       </Chapitre>
-      <Fin><p style={{ gridColumn: "5/9" }}><a className="action" href="/profil.html">Retour chez toi <span>→</span></a></p></Fin>
+      <Fin><p className="col-[5/9]"><a className="action" href="/profil.html">Retour chez toi <span>→</span></a></p></Fin>
     </main>
   );
 }

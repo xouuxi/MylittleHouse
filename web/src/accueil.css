@@ -1,0 +1,74 @@
+/* L'accueil, la connexion et la galerie : Tailwind. Ici seulement les couleurs, la base
+   et les quelques classes répétées partout ; tout le reste est écrit sur les éléments.
+   Pas de « preflight » : la remise à zéro est celle ci-dessous. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./pages/Profil.tsx";
+@source "./pages/Connexion.tsx";
+@source "./pages/Galerie.tsx";
+@source "./components/Travees.tsx";
+@source "./grande";
+
+@custom-variant mobile (@media (max-width: 700px));
+
+@theme inline {
+  --color-fond: var(--fond);
+  --color-encre: var(--encre);
+  --color-fil: var(--fil);
+  --color-gris: var(--gris);
+  --animate-tirer: tirer 1.4s .2s cubic-bezier(.7, 0, .2, 1) both;
+  --animate-mot: mot .5s forwards;
+  @keyframes tirer { from { transform: scaleY(0); } }
+  @keyframes mot { to { opacity: 1; } }
+}
+
+:root { --fond: #f0f0f0; --encre: #0f0f0f; --fil: rgba(15, 15, 15, .1); --gris: rgba(15, 15, 15, .5); }
+/* Jour et nuit : un seul changement pour toute la page, barre comprise, parce que ce sont les couleurs
+   elles-mêmes qui changent. Le fond fond doucement ; l'encre bascule au milieu, pour rester toujours lisible. */
+@property --fond { syntax: "<color>"; inherits: true; initial-value: #f0f0f0; }
+@property --encre { syntax: "<color>"; inherits: true; initial-value: #0f0f0f; }
+@property --fil { syntax: "<color>"; inherits: true; initial-value: rgba(15, 15, 15, .1); }
+@property --gris { syntax: "<color>"; inherits: true; initial-value: rgba(15, 15, 15, .5); }
+:root { transition: --fond .5s linear, --fil .5s linear, --encre 0s linear .25s, --gris 0s linear .25s; }
+:root.nuit { --fond: #0f0f0f; --encre: #f0f0f0; --fil: rgba(240, 240, 240, .12); --gris: rgba(240, 240, 240, .5); }
+:root.sans-fondu { transition: none; } /* au bout du tunnel : net, pour que le rectangle ne disparaisse pas */
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--fond); color: var(--encre); scroll-behavior: smooth; }
+  body { font: 400 13px/1.45 "Helvetica Neue", "Inter Tight", Arial, sans-serif; overflow-x: clip; }
+  main { position: relative; z-index: 2; }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+  button, input { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; }
+  button { cursor: pointer; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+  [id] { scroll-margin-top: 52px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+}
+
+@layer components {
+  /* les huit travées */
+  .travees { display: grid; grid-template-columns: repeat(8, 1fr); }
+  .travees > * { padding: 0 8px; }
+  .grand { font-size: clamp(24px, 3.2vw, 46px); line-height: 1.08; font-weight: 400; letter-spacing: -.01em; }
+  .petit { font-size: 11px; font-weight: 500; }
+  .note { color: var(--gris); font-size: 12px; max-width: 34ch; }
+  /* les deux sortes de boutons et de liens */
+  .action { display: inline-flex; gap: 28px; align-items: center; border-bottom: 1px solid currentColor; padding: 10px 0; font-weight: 600; transition: gap .35s cubic-bezier(.22, 1, .36, 1); }
+  .action:hover { gap: 52px; }
+  button.action { font-size: 13px; line-height: 1.4; }
+  .lien { border-bottom: 1px solid currentColor; font-weight: 600; font-size: 11px; line-height: 1.6; padding: 2px 0; }
+  .lien[aria-pressed="false"] { border-bottom-color: transparent; color: var(--gris); }
+  .lien:disabled, .action:disabled { opacity: .4; cursor: default; }
+  /* apparitions */
+  .monte { display: inline-block; overflow: hidden; vertical-align: top; }
+  .monte > span { display: inline-block; transform: translateY(105%); transition: transform 1s cubic-bezier(.19, 1, .22, 1); transition-delay: calc(var(--i) * 55ms); }
+  .vu .monte > span { transform: none; }
+  .suit { opacity: 0; transform: translateY(34px); transition: opacity .8s, transform 1s cubic-bezier(.19, 1, .22, 1); }
+  .suit.vu { opacity: 1; transform: none; }
+}
+
+/* sonner apporte sa propre feuille, hors calques : celle-ci doit l'être aussi */
+.note-toast { background: var(--encre); color: var(--fond); padding: 12px 18px; font-size: 12px; width: 100%; }
