@@ -38,7 +38,8 @@ http.createServer((req, res) => {
   }
 
   let f = decodeURIComponent(u.pathname);
-  if (f === "/") f = "/index.html";
+  // Comme vercel.json : la racine ouvre l'accueil.
+  if (f === "/") return res.writeHead(307, { Location: "/profil.html" + u.search }).end();
   const p = path.join(PUBLIC, path.normalize(f));
   if (!p.startsWith(PUBLIC + path.sep)) return res.writeHead(403).end();
   fs.readFile(p, (e, b) => {

@@ -2,6 +2,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "cleanUrls": false,
+  "redirects": [{ "source": "/", "destination": "/profil.html", "permanent": false }],
   "functions": {
     "api/db.js": {
       "maxDuration": 10

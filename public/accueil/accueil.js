@@ -8,12 +8,13 @@ const echapper = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<"
 const monte = (texte) => texte.split(" ").map((m, i) => `<span class="monte" style="--i:${i}"><span>${echapper(m)}</span></span>`).join(" ");
 
 async function charger() {
-  let plans = [], contenu = async () => null, pseudo = "toi", plan = null, nom = "Plan d'exemple", id = null, exemple = true;
+  let plans = [], contenu = async () => null, pseudo = "toi", plan = null, nom = "Plan d'exemple", id = null, exemple = true, visiteur = true;
   try {
     const s = JSON.parse(localStorage.getItem("appart.session.v1"));
     const api = (body) => fetch("/api/plans", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${s.id}:${s.token}` }, body: JSON.stringify(body) }).then((r) => (r.ok ? r.json() : Promise.reject()));
     const moi = await api({ op: "moi" });
     pseudo = s.pseudo || pseudo;
+    visiteur = false;
     plans = [...moi.plans].sort((a, b) => (b.maj || 0) - (a.maj || 0));
     const dernier = plans[0];
     contenu = (planId) => api({ op: "contenu", planId }).then((r) => JSON.parse(r.contenu)).catch(() => null);
@@ -47,7 +48,7 @@ async function charger() {
   const pts = pieces.flatMap((r) => r.pts);
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
   const boite = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
-  return { plan, dims, plans: plans.slice(0, 8), contenu, pseudo, nom, exemple, lien: id ? `/index.html?plan=${encodeURIComponent(id)}` : "/index.html", pieces, meubles, murs, trous, boite };
+  return { plan, dims, plans: plans.slice(0, 8), contenu, pseudo, nom, exemple, visiteur, lien: id ? `/index.html?plan=${encodeURIComponent(id)}` : "/index.html", pieces, meubles, murs, trous, boite };
 }
 
 function toile(cv) {

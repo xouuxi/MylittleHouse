@@ -9,6 +9,7 @@ import { useSession } from "@/lib/session";
 import { dateCourte, pluriel } from "@/lib/utils";
 
 const autre = new URLSearchParams(location.search).get("u");
+const INSCRIPTION = "/connexion.html?mode=inscription";
 
 const QUESTIONS = [
   ["Faut-il savoir dessiner ?", "Non. Tu tires un rectangle, la pièce apparaît avec sa surface. Les portes et les fenêtres se posent d'un clic sur un mur."],
@@ -46,17 +47,17 @@ function Grande() {
 }
 
 /** Les modèles : cinq emprises à la même échelle, comme sur une planche de comparaison. */
-function Modeles({ creer }: { creer: ReturnType<typeof useCreer> }) {
+function Modeles({ creer }: { creer?: ReturnType<typeof useCreer> }) {
   const ref = useSuit<HTMLUListElement>();
   return (
     <ul ref={ref} className="emprises suit">
       {MODELES.map((m, i) => (
         <li key={m.id} style={{ "--l": m.l, "--p": m.p, "--i": i } as React.CSSProperties}>
-          <button type="button" disabled={creer.isPending || creer.isSuccess} onClick={() => creer.mutate(m.id)}>
+          <button type="button" disabled={creer?.isPending || creer?.isSuccess} onClick={() => (creer ? creer.mutate(m.id) : (location.href = INSCRIPTION))}>
             <span className="sol"><i /><small>{m.l} × {m.p} m</small></span>
             <b>{m.nom}</b>
             <span className="note">{m.texte}</span>
-            <span className="lien">{creer.isPending && creer.variables === m.id ? "Création…" : "Créer →"}</span>
+            <span className="lien">{creer?.isPending && creer.variables === m.id ? "Création…" : "Créer →"}</span>
           </button>
         </li>
       ))}
@@ -95,12 +96,12 @@ function Atelier({ xp, joueur }: { xp: number; joueur: string }) {
 }
 
 /** Les questions : on en touche une, la réponse s'écrit en grand. */
-function Questions() {
+function Questions({ n: chapitre = "10" }: { n?: string }) {
   const [i, setI] = useState(0);
   const [q, r] = QUESTIONS[i];
   return (
     <section className="questions" data-nuit aria-label="Questions de chantier">
-      <p className="petit">10 · Questions de chantier</p>
+      <p className="petit">{chapitre} · Questions de chantier</p>
       <div className="demandes">{QUESTIONS.map(([x], n) => <button key={x} type="button" aria-pressed={n === i} onClick={() => setI(n)}>{x}</button>)}</div>
       <p key={q} className="reponse" aria-live="polite">{r.split(" ").map((mot, n) => <span key={n} style={{ animationDelay: n * 28 + "ms" }}>{mot} </span>)}</p>
     </section>
@@ -129,6 +130,29 @@ function Carnet({ joueur }: { joueur: string }) {
         <li key={n.id}>{n.texte}<button type="button" className="lien" onClick={() => setNotes((l) => l.filter((x) => x.id !== n.id))}>Effacer</button></li>
       ))}</ul>
     </div>
+  );
+}
+
+/** L'accueil sans compte : la grande page, les modèles et les questions. */
+function Visiteur() {
+  return (
+    <main>
+      <Grande />
+
+      <Chapitre id="modeles" n="07" titre="Partir d'un modèle" note="Cinq surfaces de départ, dessinées à la même échelle. Crée ton compte pour en choisir une.">
+        <Modeles />
+      </Chapitre>
+
+      <Questions n="08" />
+
+      <Fin>
+        <p className="petit" style={{ gridColumn: "2/4" }}>Page blanche</p>
+        <div style={{ gridColumn: "5/9" }}>
+          <p className="grand">Ta maison,<br />ton trait.</p>
+          <a className="action" href={INSCRIPTION}>Commencer <span>→</span></a>
+        </div>
+      </Fin>
+    </main>
   );
 }
 
@@ -208,14 +232,17 @@ export function Profil() {
   const session = useSession((s) => s.session);
   const oublier = useSession((s) => s.oublier);
   const moi = !autre || autre.toLowerCase() === (session?.pseudo || "").toLowerCase();
-  const sortir = () => { oublier(); location.href = "/connexion.html"; };
+  const sortir = () => { oublier(); location.href = "/profil.html"; };
+  const visiteur = !session && !autre;
   return (
-    <Trame sortir={sortir} liens={[
+    <Trame sortir={session ? sortir : undefined} liens={visiteur ? [
+      [4, "#modeles", "Modèles"], [6, "/galerie.html", "Galerie"], [7, "/index.html", "Jouer"], [8, "/connexion.html", "Se connecter"],
+    ] : [
       [2, "#plans", autre ? "Ses plans" : "Mes plans"],
       ...(moi ? [[4, "#modeles", "Modèles"], [5, "#atelier", "Atelier"]] as [number, string, string][] : []),
       [6, "/galerie.html", "Galerie"], [7, "/index.html", "Jouer"],
     ]}>
-      {moi ? <MonProfil /> : <ProfilAutre pseudo={autre!} />}
+      {visiteur ? <Visiteur /> : moi ? <MonProfil /> : <ProfilAutre pseudo={autre!} />}
     </Trame>
   );
 }

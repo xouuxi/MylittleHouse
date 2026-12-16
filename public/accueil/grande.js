@@ -75,7 +75,9 @@ export function grande(D, o) {
     <div class="arrivee"><ol class="etapes">${PHASES.map(([nom], i) => `<li><b>0${i + 1}</b> ${nom}<i></i></li>`).join("")}</ol>
     <canvas role="img" aria-label="Le plan « ${echapper(D.nom)} » qui se dessine, s'élève, se meuble puis prend ses couleurs"></canvas>
     <div class="pied"><div><p class="grand">${echapper(D.nom)}</p><p class="petit etape"></p></div>
-    <div class="g"><a class="action" href="${D.lien}">Continuer <span>→</span></a><a class="action" href="#plans">Mes plans <span>→</span></a></div><p class="grand compte">0%</p></div></div></div></section>
+    <div class="g">${D.visiteur
+      ? `<a class="action" href="/connexion.html?mode=inscription">Commencer <span>→</span></a><a class="action" href="/connexion.html">Se connecter <span>→</span></a>`
+      : `<a class="action" href="${D.lien}">Continuer <span>→</span></a><a class="action" href="#plans">Mes plans <span>→</span></a>`}</div><p class="grand compte">0%</p></div></div></div></section>
 
   <section class="manifeste travees"><p class="petit" style="grid-column:1/3">Chapitre 01<br>Pourquoi dessiner</p>
     <p class="grand" style="grid-column:3/8">${manifeste.split(" ").map((w) => `<span>${w}</span>`).join(" ")}</p></section>
