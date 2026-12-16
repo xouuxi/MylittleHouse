@@ -1,96 +1,132 @@
-# 🏠 My little house
+# My little house
 
-Crée ton appartement en 3D, ajoute des pièces, décore-le avec plus de 1000 objets (dont tout un rayon Noël), joue avec la lumière orange… et partage-le avec les autres joueurs : **défis & niveaux**, **galerie**, **concours de déco** chaque semaine.
+Jeu de décoration d'appartement en 3D dans le navigateur : plus de 800 objets, défis, niveaux, galerie et concours de déco hebdomadaire.
 
-Hébergement : **Vercel** (gratuit) + base de données **Upstash Redis** (gratuite).
+Hébergement : Vercel et Upstash Redis (plans gratuits).
 
----
+## Fonctionnement
 
-## Comment ça marche pour les joueurs
+- Inscription avec un pseudo et un mot de passe.
+- Les plans sont sauvegardés automatiquement. Ils sont privés par défaut et peuvent être publiés dans la galerie.
+- `/profil.html` : plans, niveau, XP, cœurs et favoris.
+- `/galerie.html` : visiter, aimer, enregistrer et copier les plans publics.
+- `/profil.html?u=<pseudo>` : page publique d'un joueur.
 
-1. On arrive sur le site → page **connexion / inscription** (pseudo + mot de passe).
-2. **Première fois** : un premier plan est créé et le jeu propose de choisir un modèle.
-3. Chaque plan est **sauvegardé automatiquement** sur le compte. Il est **privé** par défaut ; le bouton 🔒 Privé / 🌍 Public dans la barre du jeu le montre (ou non) dans la galerie.
-4. **Mes plans** (`/profil.html`) : tous ses plans, son niveau, son XP, ses cœurs et ses favoris.
-5. **Galerie** (`/galerie.html`) : tous les plans publics. On peut les visiter en 3D, les aimer ❤, les sauver ⭐ et les copier chez soi 📋 pour les modifier.
-6. `/profil.html?u=<pseudo>` : la page publique d'un joueur.
+## Sous le capot
 
-## Ce qu'il y a dedans
+### Technologies
 
-Les **pages du site** sont écrites en **React + TypeScript** (Vite, Tailwind CSS, composants façon shadcn/ui sur Radix, animations Motion, icônes Lucide, notifications Sonner, état Zustand, données serveur TanStack Query).
-L'**éditeur 3D** (Three.js) et le **serveur** (Vercel + Upstash) n'ont pas changé.
+| Partie | Technologies |
+| --- | --- |
+| Éditeur 3D | Three.js (WebGL), Preact |
+| Pages du site | React, TypeScript, Vite, Tailwind CSS v4, Radix, Motion, Zustand, TanStack Query |
+| Serveur | Fonctions Vercel (Node.js) |
+| Données | Upstash Redis en ligne, fichiers dans `.data/` en local |
 
+### La modélisation 3D
+
+Le jeu n'importe aucun modèle 3D : pas de Blender, pas de fichier `.glb`. Chaque meuble est **construit par du code** au moment de l'afficher, en assemblant des formes simples aux dimensions réelles, en mètres.
+
+Une fiche du catalogue décrit l'objet (nom, rayon, largeur, profondeur, hauteur, places assises) et contient une fonction `build` qui le fabrique. Voici un extrait simplifié du canapé :
+
+```js
+// l'assise et le dossier : des boîtes aux bords arrondis
+t.box(largeur, 0.18, profondeur, { mat: "accent:fabric", r: 0.04 });
+
+// les accoudoirs : un seul côté décrit, l'autre est son miroir
+t.mirrorX(cote => cote.cushion(0.21, 0.41, profondeur, { puff: 4 }));
+
+// un coussin par place
+for (let i = 0; i < places; i++) t.cushion(0.6, 0.17, 0.64, { puff: 5 });
 ```
-web/                         ← sources des pages du site (React + TypeScript)
-├── connexion.html, profil.html, galerie.html, admin.html   ← points d'entrée Vite
-└── src/
-    ├── pages/               ← Connexion, Profil, Galerie, Admin
-    ├── components/          ← carte de plan, en-tête, décor, fenêtre de confirmation
-    │   └── ui/              ← boutons, onglets, fenêtres, champs (style shadcn/ui)
-    ├── lib/                 ← session (Zustand), API, requêtes (TanStack Query), niveaux, décor
-    └── styles.css           ← thème « Brume » en Tailwind
-public/                      ← ce qui est servi
-├── connexion.html … admin.html + ui/   ← GÉNÉRÉS par « npm run build » (ne pas modifier à la main)
-├── index.html + app.js      ← le jeu (éditeur 3D)
-├── site.js                  ← outils communs utilisés par le jeu (session, en-tête)
-├── jeu-serveur.js           ← relie le jeu au serveur (plan ouvert, sauvegardes, visites)
-├── theme-jeu.css, brume.css/js, fonds/   ← apparence du jeu et décors
-api/                         ← compte, plans, db, photo, admin (inchangés)
-lib/store.js, lib/securite.js
-```
 
-La session (`appart.session.v1`) et le choix du décor (`brume-fond`) sont partagés entre les pages React et le jeu.
+La boîte à outils comprend des boîtes, des cylindres, des tores (le repose-pieds d'un tabouret), des formes tournées comme sur un tour de potier (`lathe`) et des coussins gonflés (`puff`). Les matières sont désignées par un nom (`wood:walnut`, `metal:brass`, `rubber:black`), ce qui permet de changer les couleurs sans toucher à la forme.
 
-## Sécurité
+Avantage : des centaines d'objets sans aucun modèle à télécharger.
 
-- **Mots de passe** hachés avec scrypt (jamais stockés en clair). Sessions signées par le serveur (`APP_SECRET`), valables 60 jours.
-- Un plan privé n'est lisible que par son propriétaire ; personne ne peut modifier, publier ou supprimer le plan d'un autre.
-- **Limites anti-abus** : essais de connexion (10 par compte / 15 min), inscriptions, sauvegardes, publications, likes, copies ; 30 plans maximum par joueur.
-- **Filtre de gros mots** sur les pseudos et les noms des plans publics. **Modération** sur `/admin.html`.
-- Pas d'e-mail : un mot de passe oublié ne peut pas être récupéré (pense à le noter).
+### Le rendu
 
----
+- Lumières et ombres portées en temps réel.
+- Occlusion ambiante (GTAO), qui assombrit les coins et le dessous des meubles.
+- Halo lumineux (bloom) autour des sources de lumière.
 
-## 1. Tester sur ton ordi
+### Le plan 2D
 
-Il te faut [Node.js](https://nodejs.org) (version 18 ou plus).
+La vue 2D est dessinée comme un plan d'architecte : murs noirs, mobilier au trait, cotes, nord, échelle et cartouche (`public/plan-architecte.js`).
+
+### Une particularité
+
+L'éditeur (`public/app.js`) n'existe que sous forme compilée et minifiée, sans ses sources. Les retouches passent par les scripts de `outils/`, qui remplacent des passages précis du fichier.
+
+## Installation
+
+Node.js 22 est requis.
 
 ```bash
 npm install
-npm run dev        # construit les pages puis lance le serveur local
+npm run dev
 ```
 
-Pour travailler sur les pages avec rechargement à chaud : lance `npm run serveur` dans un terminal et `npm run dev:ui` dans un autre, puis ouvre http://localhost:5173/connexion.html. Vérifier les types : `npm run typecheck`.
+Le site est disponible sur http://localhost:3000.
 
-Ouvre **http://localhost:3000** (ou le port affiché).
+| Commande | Rôle |
+| --- | --- |
+| `npm run dev` | Construit les pages et lance le serveur local |
+| `npm run serveur` | Lance le serveur seul |
+| `npm run dev:ui` | Rechargement à chaud des pages (http://localhost:5173), avec `npm run serveur` en parallèle |
+| `npm run typecheck` | Vérifie les types |
 
-En local, les données sont rangées dans `.data/` (supprime ce dossier pour tout remettre à zéro). La page de modération s'ouvre sur `/admin.html` avec la clé `admin-local`. Tu arrives d'abord sur la page de connexion : crée-toi un compte.
+En local, les données sont enregistrées dans `.data/` (à supprimer pour repartir de zéro). La clé de modération est `admin-local`.
 
----
+## Structure
 
-## 2. Mettre en ligne sur Vercel
+```
+web/       sources des pages (React, TypeScript, Vite, Tailwind)
+public/    fichiers servis
+  index.html, app.js   éditeur 3D (Preact, Three.js)
+  accueil/             styles de l'accueil, de la connexion et de la galerie
+api/       fonctions serveur
+lib/       stockage et sécurité
+outils/    scripts de retouche de app.js
+```
 
-1. **Envoyer le projet** : `vercel login`, puis `vercel` dans ce dossier.
-2. **Brancher la base** : sur vercel.com → ton projet → onglet **Storage** → **Create Database** → **Upstash for Redis** (plan gratuit) → connecte-la au projet. Vercel ajoute tout seul `KV_REST_API_URL` et `KV_REST_API_TOKEN`.
-3. **Ajouter les secrets** (Settings → Environment Variables, ou `vercel env add`) :
-   - `APP_SECRET` : 64 caractères au hasard. **Ne le change plus jamais**, sinon tous les joueurs perdent leur compte.
-   - `ADMIN_KEY` : ta clé pour la page de modération (au moins 12 caractères).
-4. **Mettre en production** : `vercel --prod`. Vercel lance tout seul `npm run build` (réglé dans `vercel.json`).
+`connexion.html`, `profil.html`, `galerie.html`, `admin.html` et `ui/` dans `public/` sont générés par `npm run build` : ne pas les modifier.
 
-## Modérer
+## Déploiement
 
-Ouvre `https://ton-site.vercel.app/admin.html` et entre ta `ADMIN_KEY`. Tu peux :
-- **Retirer** un appart de la galerie ;
-- **Bloquer** un joueur : son appart et son pseudo sont retirés, et il ne peut plus rien publier.
+Chaque push sur `main` est mis en production par Vercel.
 
-## Changer des choses
+Pour un nouveau projet Vercel :
 
-- **Ton appart de départ** : remplace `public/mon-appart.json` par un plan téléchargé depuis le jeu (menu **Plan → Télécharger le plan**), en gardant le même nom de fichier.
-- **Thèmes du concours** : dans `public/app.js`, cherche `THEMES=`.
-- **Défis** : cherche `DEFIS=` dans `public/app.js`.
-- **Mots interdits** : listes `PARTOUT` et `SEULS` dans `lib/securite.js`.
+1. Importer le dépôt.
+2. Ajouter une base Upstash for Redis depuis l'onglet Storage.
+3. Définir les variables d'environnement :
+   - `APP_SECRET` : 64 caractères aléatoires. Ne jamais le changer, sinon les comptes sont perdus.
+   - `ADMIN_KEY` : clé de modération, 12 caractères minimum.
 
-## Limites du plan gratuit
+## Sécurité
 
-- **Upstash** : 256 Mo de données et 500 000 commandes par mois. Une ouverture du jeu coûte environ 10 commandes, ce qui fait environ 40 000 visites par mois.
-- **Vercel Hobby** : réservé à un usage non commercial, largement suffisant pour ce jeu.
+- Mots de passe hachés avec scrypt, sessions signées valables 60 jours.
+- Un plan privé n'est accessible qu'à son propriétaire.
+- Limites anti-abus sur les connexions et les actions, 30 plans par joueur.
+- Filtre de gros mots sur les pseudos et les noms des plans publics.
+- Aucun e-mail enregistré : un mot de passe oublié ne peut pas être récupéré.
+
+## Modération
+
+Sur `/admin.html`, avec `ADMIN_KEY` : retirer un plan de la galerie ou bloquer un joueur.
+
+## Personnalisation
+
+| À modifier | Emplacement |
+| --- | --- |
+| Appartement de départ | `public/mon-appart.json` (plan téléchargé depuis le jeu) |
+| Thèmes du concours | `THEMES=` dans `public/app.js` |
+| Défis | `DEFIS=` dans `public/app.js` |
+| Noms des missions et niveaux | `outils/noms-architecte.js` |
+| Mots interdits | `PARTOUT` et `SEULS` dans `lib/securite.js` |
+
+## Limites des plans gratuits
+
+- Upstash : 256 Mo et 500 000 commandes par mois, soit environ 40 000 ouvertures du jeu.
+- Vercel Hobby : usage non commercial uniquement.
