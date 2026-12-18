@@ -26,9 +26,9 @@ export function part(el: Element) {
   return { p: clamp(-r.top / Math.max(1, r.height - innerHeight)), vu: r.bottom > 0 && r.top < innerHeight };
 }
 
-/** Rattrape la position visée par petites fractions, pour un défilement doux. */
+/** Rattrape la position visée par petites fractions, légèrement : le gros du lissage est fait par la molette (lib/defilement.ts). */
 export function doucement(avant: { current: number | null }, p: number) {
   let v = avant.current ?? p;
-  v = calme || Math.abs(p - v) < 0.0005 ? p : v + (p - v) * 0.12;
+  v = calme || Math.abs(p - v) < 0.0005 ? p : v + (p - v) * 0.3;
   return (avant.current = v);
 }

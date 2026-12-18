@@ -93,6 +93,14 @@ Pour ajouter un objet sans ralentir l'éditeur :
 
 Si l'éditeur rame : passer les **Détails** sur **Rapide** dans le menu, fermer les autres onglets et vérifier que l'accélération matérielle du navigateur est activée.
 
+L'éditeur s'allège de lui-même (`outils/fluidite.js`) : l'occlusion ambiante est coupée pendant les mouvements de caméra, et la résolution passe à 1 pixel d'écran si les images tombent sous environ 40 par seconde.
+
+### Poser avec précision
+
+- Le zoom va jusqu'à 0,7 m et se centre sur l'objet sous le curseur ; la caméra se relève avec le dessus d'une table.
+- Un objet de surface (tasse, bougies, plateau) se pose sur la surface visée, à la bonne hauteur.
+- Le pas d'aimantation se resserre quand on zoome : 5 cm de loin, 2 cm sous 9 m, 1 cm sous 4 m. Ctrl supprime l'aimantation, Alt déplace d'un centimètre, G change la grille.
+
 ### Une particularité
 
 L'éditeur (`public/app.js`) n'existe que sous forme compilée et minifiée, sans ses sources. Les retouches passent par les scripts de `outils/`, qui remplacent des passages précis du fichier.
@@ -126,7 +134,7 @@ public/    fichiers servis
   accueil/             styles de l'accueil, de la connexion et de la galerie
 api/       fonctions serveur
 lib/       stockage et sécurité
-outils/    scripts de retouche de app.js
+outils/    scripts de retouche de app.js (noms, plan, ton, catalogue, éclairage, fluidité, précision)
 ```
 
 `connexion.html`, `profil.html`, `galerie.html`, `admin.html` et `ui/` dans `public/` sont générés par `npm run build` : ne pas les modifier.

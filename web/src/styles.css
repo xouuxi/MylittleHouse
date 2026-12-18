@@ -80,11 +80,8 @@
   backdrop-filter: blur(30px) saturate(1.1);
 }
 /* Note manuscrite (Caveat), légèrement penchée */
-@utility manuscrit { font-family: var(--font-main); font-weight: 500; letter-spacing: 0.01em; line-height: 1.1; }
 
 /* Texte secondaire et titres */
-@utility doux { color: rgba(255, 255, 255, 0.82); }
-@utility titre-page { font-family: var(--font-titre); font-style: italic; font-weight: 300; font-size: 30px; line-height: 1.1; }
 @utility etiquette {
   font-size: 10.5px;
   font-weight: 600;
@@ -98,78 +95,3 @@
 .decor-image { animation: respire 60s ease-in-out infinite alternate; }
 .decor-voile { animation: lueur 14s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) { .decor-image, .decor-voile { animation: none; } }
-
-/* Trois palettes : « jeu » (celle de l'éditeur), « bois » (la maison chaude), « foret » (le jardin). Choix dans le menu de l'avatar. */
-html[data-theme="jeu"] { --ink: #2c2630; --ink-rgb: 44, 38, 48; --fond: #f7f3f1; --surf-rgb: 255, 255, 255; --sel: #2c2630; --survol: #e4dfe3; --beige: #cfae8f;
-  --lueur-1: rgba(255, 208, 214, 0.38); --lueur-2: rgba(255, 227, 194, 0.32); }
-html[data-theme="jeu"][data-style="bois"] { --ink: #3a2a22; --ink-rgb: 58, 42, 34; --fond: #f1e6d8; --surf-rgb: 255, 250, 242; --sel: #b4653f; --survol: #e8d8c4; --beige: #c9a27a;
-  --lueur-1: rgba(232, 170, 120, 0.38); --lueur-2: rgba(255, 225, 190, 0.4); }
-html[data-theme="jeu"][data-style="foret"] { --ink: #22302a; --ink-rgb: 34, 48, 42; --fond: #e9eee3; --surf-rgb: 252, 255, 249; --sel: #4f7a55; --survol: #d7e2d0; --beige: #c9b78a;
-  --lueur-1: rgba(190, 215, 170, 0.5); --lueur-2: rgba(255, 236, 200, 0.4); }
-/* =====================================================================
-   Thème « jeu » (accueil, galerie) : le style de l'éditeur 3D.
-   Fond blanc chaud #f7f3f1 avec une lueur rose et pêche, surfaces en verre blanc,
-   texte encre #2C2630, élément choisi et bouton principal en encre, survol gris doux.
-   Astuce : on échange le blanc et l'encre des jetons Tailwind, donc tous les
-   « text-white », « bg-white/10 », « border-white/30 »… deviennent des teintes d'encre.
-   ===================================================================== */
-html[data-theme="jeu"] {
-  --color-white: var(--ink);
-  --color-encre: #ffffff;
-  color-scheme: light;
-  background: var(--fond);
-}
-html[data-theme="jeu"] body {
-  background:
-    radial-gradient(55% 45% at 88% 0%, var(--lueur-1), transparent 70%),
-    radial-gradient(45% 40% at 0% 100%, var(--lueur-2), transparent 70%),
-    var(--fond);
-  background-attachment: fixed;
-  color: var(--ink);
-  text-shadow: none;
-}
-html[data-theme="jeu"] ::selection { background: rgba(255, 179, 188, 0.45); }
-html[data-theme="jeu"] input::placeholder { color: rgba(var(--ink-rgb), 0.46); }
-html[data-theme="jeu"] :focus-visible { box-shadow: 0 0 0 3px rgba(255, 179, 188, 0.55) !important; outline: none; }
-
-/* Traits fins, comme dans le jeu */
-html[data-theme="jeu"] [class*="border-white"], html[data-theme="jeu"] [class*="divide-white"] > * { border-color: rgba(var(--ink-rgb), 0.1); }
-html[data-theme="jeu"] .bg-white\/92 { border-color: transparent; background-color: var(--sel); }
-
-/* Surfaces : verre blanc presque opaque */
-html[data-theme="jeu"] .verre, html[data-theme="jeu"] .cadre {
-  background-color: rgba(var(--surf-rgb), 0.78);
-  border-color: rgba(var(--ink-rgb), 0.1);
-  box-shadow: 0 18px 44px -28px rgba(60, 36, 50, 0.38);
-  -webkit-backdrop-filter: blur(24px) saturate(1.1);
-  backdrop-filter: blur(24px) saturate(1.1);
-}
-html[data-theme="jeu"] .cadre { background-color: rgba(var(--surf-rgb), 0.55); }
-html[data-theme="jeu"] .verre-fonce {
-  background: rgba(var(--surf-rgb), 0.97);
-  border-color: rgba(var(--ink-rgb), 0.1);
-  color: var(--ink);
-  box-shadow: 0 40px 90px -40px rgba(60, 36, 50, 0.45);
-}
-html[data-theme="jeu"] .bouton-verre, html[data-theme="jeu"] .champ-verre {
-  background-color: rgba(var(--surf-rgb), 0.7);
-  border-color: rgba(var(--ink-rgb), 0.14);
-  box-shadow: none;
-}
-html[data-theme="jeu"] .bouton-verre:hover { background-color: var(--survol); }
-html[data-theme="jeu"] .bouton-danger { background-color: rgba(210, 105, 122, 0.14); }
-html[data-theme="jeu"] .champ-verre:focus { background-color: #fff; }
-html[data-theme="jeu"] .doux { color: rgba(var(--ink-rgb), 0.66); }
-/* Survol de n'importe quel bouton : gris doux */
-html[data-theme="jeu"] .hover\:bg-white\/14:hover, html[data-theme="jeu"] .hover\:bg-white\/12:hover,
-html[data-theme="jeu"] .hover\:bg-white\/18:hover, html[data-theme="jeu"] .hover\:bg-white\/25:hover { background-color: var(--survol); }
-
-/* Barre d'XP : touche beige, comme la fenêtre « Défis & niveau » */
-html[data-theme="jeu"] [role="progressbar"] { background: rgba(var(--ink-rgb), 0.1); }
-html[data-theme="jeu"] [role="progressbar"] > div { background: var(--beige); }
-/* Dessins en SVG (anneau de niveau, fleur du logo) */
-html[data-theme="jeu"] svg[stroke="#fff"], html[data-theme="jeu"] circle[stroke="#fff"] { stroke: var(--ink); }
-html[data-theme="jeu"] circle[stroke="rgba(255,255,255,.28)"] { stroke: rgba(var(--ink-rgb), 0.16); }
-html[data-theme="jeu"] circle[fill="rgba(255,255,255,.1)"] { fill: rgba(var(--surf-rgb), 0.6); }
-/* Notifications : pilule encre à texte blanc */
-html[data-theme="jeu"] [data-sonner-toast] { background: var(--ink) !important; color: #fff !important; border-color: transparent !important; }

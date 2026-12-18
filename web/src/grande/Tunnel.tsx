@@ -12,7 +12,7 @@ const PHASES = [
 ] as const;
 
 // un mot par rectangle : les gestes d'une journée chez soi ; le dernier reste nu, il devient le plan
-const GESTES = ["Entrer", "Poser ses clés", "Ouvrir la fenêtre", "Faire un café", "Chercher la lumière", "Cuisiner", "Se mettre à table", "S'asseoir", "Lire un peu", "Dormir", "Chez toi"];
+const GESTES = ["Entrer", "Poser ses clés", "Ouvrir la fenêtre", "Faire un café", "Chercher la lumière", "Cuisiner", "Se mettre à table", "S'asseoir", "Lire un peu", "Dormir", "Ta maison"];
 const PORTES = 12, PAS = 520;
 
 export function Tunnel({ d }: { d: Donnees }) {
@@ -60,7 +60,7 @@ export function Tunnel({ d }: { d: Donnees }) {
   const phase = PHASES.filter((f) => p >= f[1]).length - 1;
 
   return (
-    <section ref={tunnel} data-tunnel data-nuit={arrive ? undefined : ""} className="relative h-[1100vh]" onPointerMove={(e) => (souris.current = calme ? 0 : e.clientX / innerWidth - 0.5)}>
+    <section ref={tunnel} data-tunnel data-nuit={arrive ? undefined : ""} className="relative h-[1300vh]" onPointerMove={(e) => (souris.current = calme ? 0 : e.clientX / innerWidth - 0.5)}>
       <div className="sticky top-0 h-screen overflow-hidden perspective-[620px]">
         <div ref={monde} className="absolute left-1/2 top-1/2 transform-3d">
           {Array.from({ length: PORTES }, (_, i) => (

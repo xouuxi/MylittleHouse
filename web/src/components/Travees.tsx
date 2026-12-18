@@ -4,6 +4,7 @@ import { StrictMode, useEffect, useRef, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { toast, Toaster } from "sonner";
+import { defilementRegulier } from "@/lib/defilement";
 import { ajuster, dessiner, type preparer } from "@/lib/maison";
 import { useAimer, useCopier, useDessin, useFavori, useSupprimer, useVisibilite, type EtatJoueur } from "@/lib/requetes";
 import type { Plan } from "@/lib/types";
@@ -14,6 +15,7 @@ export const numero = (i: number) => String(i + 1).padStart(2, "0");
 
 /** Affiche une page dans #racine, avec les données serveur et les notifications. */
 export function afficher(page: ReactNode) {
+  defilementRegulier();
   const client = new QueryClient({
     defaultOptions: { queries: { staleTime: 30_000, retry: (n, e: any) => n < 2 && !(e?.status >= 400 && e?.status < 500) } },
   });
