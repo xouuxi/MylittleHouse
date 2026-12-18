@@ -107,7 +107,7 @@ function MonProfil() {
   const creer = useCreer();
   const [onglet, setOnglet] = useState<"plans" | "favoris">("plans");
   if (error) return <Attente message={error.message} />;
-  if (!d) return <Attente />;
+  if (!d) return <main><Grande /></main>; // le tunnel s'affiche sans attendre le reste
 
   const etat: EtatJoueur = { moi: d.id, aime: new Set(d.aime), favoris: new Set(d.favorisIds) };
   const mesPlans = onglet === "plans";

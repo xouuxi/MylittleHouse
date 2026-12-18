@@ -23,15 +23,13 @@ function useAmbiance() {
 export function Grande() {
   const { data: d, isPending } = useGrande();
   useAmbiance();
+  useEffect(() => { if (!location.hash) { history.scrollRestoration = "manual"; scrollTo(0, 0); } }, []);
   useEffect(() => {
     if (!isPending && location.hash) document.querySelector(location.hash)?.scrollIntoView({ behavior: "instant" });
   }, [isPending]);
   return (
     <MotionConfig reducedMotion="user">
-      <div aria-hidden className={`charge fixed inset-0 z-50 bg-fond transition-[clip-path] duration-900 ease-[cubic-bezier(.76,0,.24,1)] *:absolute ${isPending ? "[clip-path:inset(0_0_0_0)]" : "pointer-events-none [clip-path:inset(0_0_100%_0)]"}`}>
-        <p className="inset-x-0 top-5 text-center">Chargement</p>
-        <p className="left-[2%] right-[2%] top-1/2 flex justify-between border-t border-fil text-[length:clamp(14px,2vw,26px)] *:-translate-y-1/2 *:bg-fond *:pr-2"><span>Une maison se comprend</span><span>calque</span><span>par</span><span>calque</span></p>
-        <p className="inset-x-0 bottom-6 text-center">Ton atelier d'architecture intérieure, à ton échelle.</p>
+      <div aria-hidden className={`charge fixed inset-0 z-50 bg-fond *:absolute ${isPending ? "[clip-path:inset(0_0_0_0)]" : "pointer-events-none [clip-path:inset(0_0_100%_0)]"}`}>
       </div>
       {d && (
         <div>

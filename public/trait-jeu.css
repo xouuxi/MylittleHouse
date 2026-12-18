@@ -43,7 +43,7 @@ html.brume.brume :is(.tools > button.on, .hud .seg.big button.on, .seg button.on
 }
 /* le repère : deux carrés rouges aux angles opposés */
 html.brume.brume :is(.tools > button.on, .hud .seg.big button.on, .btn.primary)::after {
-  content: ""; position: absolute; inset: -2px; pointer-events: none; transform: none !important; opacity: 1 !important; width: auto !important; height: auto !important;
+  content: ""; position: absolute; inset: 0; pointer-events: none; transform: none !important; opacity: 1 !important; width: auto !important; height: auto !important;
   background: linear-gradient(var(--repere), var(--repere)) left top / 5px 5px no-repeat, linear-gradient(var(--repere), var(--repere)) right bottom / 5px 5px no-repeat !important;
 }
 
@@ -116,7 +116,7 @@ html.brume.brume .defis li.ok em { border-color: var(--repere); color: var(--rep
    travées apparentes, repères sous la navigation, titres grands et légers.
    ===================================================================== */
 html.brume.brume {
-  --police: "Helvetica Neue", "Inter Tight", Arial, sans-serif !important; --graisse: 400 !important;
+  --police: "Inter Tight", "Helvetica Neue", Arial, sans-serif !important; --graisse: 400 !important;
   --papier: #f0f0f0; --encre: #0f0f0f; --repere: #0f0f0f; --calque: #e4e4e4; --mine: #6b6b6b; --trait: rgba(15, 15, 15, .12);
   --j-encre: #0f0f0f; --j-trait: rgba(15, 15, 15, .12); --j-surface: #f0f0f0; --j-surface-pleine: #f0f0f0; --j-focus: 0 0 0 1px #0f0f0f;
   --bg: #f0f0f0 !important; --panel: #f0f0f0 !important; --panel-2: #e9e9e9 !important; --line: #d8d8d8 !important; --line-2: #bbbbbb !important;
@@ -124,7 +124,6 @@ html.brume.brume {
   --stage: #f0f0f0 !important; --plan-grid: rgba(15,15,15,.05) !important; --plan-grid2: rgba(15,15,15,.14) !important; --plan-glass: #0f0f0f !important; --plan-ink: #0f0f0f !important; --plan-wall: #0f0f0f !important;
 }
 /* la navigation posée sur la trame, chaque entrée tenue par un petit repère */
-html.brume.brume .top { background-image: repeating-linear-gradient(90deg, var(--trait) 0 1px, transparent 1px 12.5%) !important; }
 html.brume.brume .top :is(.btn, .menu > summary):not(#_) { border: 0 !important; border-left: 1px solid var(--encre) !important; background: transparent !important; font-weight: 600; letter-spacing: 0; text-transform: none; font-size: 12px !important; }
 html.brume.brume .top :is(.btn, .menu > summary):not(#_):hover { text-decoration: underline; text-underline-offset: 4px; }
 html.brume.brume .top input { font-size: 24px !important; letter-spacing: -.02em; }
@@ -162,19 +161,15 @@ html.brume.brume .top input { font-size: 19px !important; }
    ===================================================================== */
 /* le catalogue devient un index : une ligne par famille */
 html.brume.brume .cat-tiles:not(#_) { grid-template-columns: 1fr !important; gap: 0 !important; counter-reset: famille; border-top: 1px solid var(--encre); }
-html.brume.brume .cat-tile:not(#_) { counter-increment: famille; display: grid !important; grid-template-columns: 30px 1fr 80px; grid-template-rows: auto auto; align-content: center; align-items: center; column-gap: 10px; min-height: 68px; padding: 6px 2px !important; border: 0 !important; border-bottom: 1px solid var(--trait) !important; background: transparent !important; text-align: left; transform: none !important; }
+html.brume.brume .cat-tile:not(#_) { counter-increment: famille; display: grid !important; grid-template-columns: 22px 1fr 64px; grid-template-rows: auto auto; align-content: center; align-items: center; column-gap: 10px; min-height: 68px; padding: 6px 2px !important; border: 0 !important; border-bottom: 1px solid var(--trait) !important; background: transparent !important; text-align: left; transform: none !important; }
 html.brume.brume .cat-tile:not(#_)::before { content: counter(famille, decimal-leading-zero); grid-column: 1; grid-row: 1 / 3; align-self: start; padding-top: 8px; font-size: 9px; letter-spacing: .12em; color: var(--mine); }
 html.brume.brume .cat-tile:not(#_) > * { grid-column: 2; text-align: left; margin: 0 !important; }
-html.brume.brume .cat-tile:not(#_) > .thumb { grid-column: 3; grid-row: 1 / 3; width: 80px !important; height: 60px !important; min-height: 0 !important; aspect-ratio: auto !important; background: transparent !important; filter: grayscale(1) contrast(1.05); transition: filter .35s; }
+html.brume.brume .cat-tile:not(#_) > .thumb { grid-column: 3; grid-row: 1 / 3; width: 64px !important; height: 52px !important; min-height: 0 !important; aspect-ratio: auto !important; background: transparent !important; }
 html.brume.brume .cat-tile:not(#_) > .thumb img { width: 100%; height: 100%; object-fit: contain; }
-html.brume.brume .cat-tile:not(#_):hover > .thumb { filter: none; }
 html.brume.brume .cat-tile:not(#_) > :not(.thumb) { transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
 html.brume.brume .cat-tile:not(#_):hover > :not(.thumb) { transform: translateX(8px); }
 html.brume.brume .cat-tile:not(#_) > :nth-child(2) { font-size: 17px; font-weight: 300; letter-spacing: -.01em; line-height: 1.15; align-self: end; }
 html.brume.brume .cat-tile:not(#_) > :nth-child(3) { align-self: start; font-size: 10px; color: var(--mine); }
-/* les objets : au trait, en couleur au survol */
-html.brume.brume .card:not(#_) .thumb img { filter: grayscale(1); transition: filter .35s; }
-html.brume.brume .card:not(#_):hover .thumb img { filter: none; }
 html.brume.brume .search .in:not(#_) { border-bottom: 1px solid var(--encre) !important; }
 
 /* les outils : une règle verticale au bord de la feuille */
@@ -247,4 +242,259 @@ html.plein.brume.brume .hud-view { left: 14px; }
 html.plein button.plein-ecran { top: 16px; background: #f0f0f0; padding: 6px 10px; border: 1px solid #0f0f0f; }
 
 /* Outil professionnel : pas de bouton de missions ni de niveau. */
-#jeu-btn { display: none !important; }
+
+/* les familles du catalogue : un intertitre, puis ses rayons */
+html.brume.brume .cat-famille:not(#_) { grid-column: 1 / -1; margin: 0 !important; padding: 26px 2px 8px; border-bottom: 1px solid var(--encre); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--encre); }
+html.brume.brume .cat-famille:not(#_):first-of-type { padding-top: 8px; }
+
+/* =====================================================================
+   Fenêtre d'accueil : un volet à droite, le plan reste visible.
+   ===================================================================== */
+html.brume.brume .scrim:has(> #welcome) { display: flex; justify-content: flex-end; align-items: stretch; padding: 0; overflow: hidden; background: transparent !important; }
+html.brume.brume #welcome:not(#_) { width: min(340px, 100%); max-height: none; height: 100%; border: 0 !important; border-left: 1px solid var(--encre) !important; animation: volet .5s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes volet { from { transform: translateX(100%); } }
+html.brume.brume #welcome .modal-h { padding: 22px 24px 18px; border: 0 !important; }
+html.brume.brume #welcome .modal-h h2 { font-size: 34px !important; font-weight: 300 !important; line-height: 1.1; }
+html.brume.brume #welcome .modal-b { padding: 0 24px 24px; gap: 0; }
+html.brume.brume #welcome :is(.lead, .three, .modal-b > h4) { display: none; }
+html.brume.brume #welcome .templates { grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--encre); }
+html.brume.brume #welcome .tpl:not(#_) { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border: 0 !important; border-bottom: 1px solid var(--trait) !important; background: transparent !important; color: var(--encre) !important; transform: none; }
+html.brume.brume #welcome .tpl b { font: 300 19px/1.25 var(--police) !important; letter-spacing: -.01em; }
+html.brume.brume #welcome .tpl.main b { font-weight: 600 !important; }
+html.brume.brume #welcome .tpl span { display: none; }
+html.brume.brume #welcome .tpl::after { content: "→"; font-size: 17px; opacity: 0; transform: translateX(-8px); transition: opacity .25s, transform .35s cubic-bezier(.22, 1, .36, 1); }
+html.brume.brume #welcome .tpl:is(.main, :hover, :focus-visible)::after { opacity: 1; transform: none; }
+html.brume.brume #welcome .tpl:hover b { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+html.brume.brume #welcome .hint { margin-top: 18px; font-size: 12px; }
+@media (prefers-reduced-motion: reduce) { html.brume.brume #welcome:not(#_) { animation: none; } }
+
+/* =====================================================================
+   Toute la place au dessin : plus de barres, seulement de petits blocs posés sur la feuille.
+   ===================================================================== */
+html.brume.brume :is(.status, .guide):not(#_) { display: none !important; }
+html.brume.brume .app { position: relative; grid-template-rows: 0 minmax(0, 1fr) 0; }
+html.brume.brume .main { grid-row: 2; }
+html.brume.brume .top:not(#_) { position: absolute; z-index: 20; top: 8px; left: 8px; right: 8px; width: auto; min-height: 0; height: 38px; padding: 0 !important; border: 0 !important; background: none !important; pointer-events: none; flex-wrap: nowrap; }
+html.brume.brume .top > * { pointer-events: auto; }
+html.brume.brume .top > :not(.top-r):not(nav) { background: var(--papier); height: 38px; display: flex; align-items: center; }
+html.brume.brume .top > .brand { padding: 0 !important; justify-content: center; }
+html.brume.brume .top input { font-size: 15px !important; border: 0 !important; width: 180px; }
+html.brume.brume .top .ctx { display: none; }
+html.brume.brume .top-r { margin-left: auto; background: var(--papier); height: 38px; border: 1px solid var(--encre); padding: 0 6px; }
+html.brume.brume .tools:not(#_) { top: 8px !important; }
+html.brume.brume .tools:not(#_) > button { min-height: 36px; }
+/* la lettre à taper, sur chaque outil */
+html.brume.brume .tools > button::before { order: 3; font-size: 9px; font-weight: 400; opacity: .5; }
+html.brume.brume #tool-select::before { content: "V"; }
+html.brume.brume #tool-room::before { content: "P"; }
+html.brume.brume #tool-opening::before { content: "O"; }
+html.brume.brume #tool-zone::before { content: "Z"; }
+html.brume.brume #tool-measure::before { content: "M"; }
+html.brume.brume .tool-opt > span { display: none; }
+html.brume.brume .tools .tool-opt:not(:has(select, button)) { display: none; }
+html.brume.brume :is(.side, .inspector):not(#_) { top: 54px !important; }
+html.brume.brume .side:not(#_) { border-top: 1px solid var(--encre) !important; }
+@media (min-width: 701px) { html.brume.brume .panel-closed .side-grip span::after { content: "Catalogue · C"; } }
+button.plein-ecran { display: none; }
+html.plein button.plein-ecran { display: block; }
+
+.repere, .cotes, .bouton-touches { position: fixed; z-index: 15; background: #f0f0f0; color: #0f0f0f; border: 1px solid #0f0f0f; font: 400 12px/1 "Helvetica Neue", "Inter Tight", Arial, sans-serif; font-variant-numeric: tabular-nums; }
+.repere { left: 50%; bottom: 8px; transform: translateX(-50%); display: flex; align-items: center; height: 34px; white-space: pre; }
+.repere-xy { min-width: 190px; padding: 0 12px; text-align: center; }
+.repere button { height: 100%; padding: 0 12px; background: none; border: 0; border-left: 1px solid #0f0f0f; font: inherit; color: inherit; cursor: pointer; }
+.cotes { left: 50%; bottom: 50px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 0 0 0 12px; height: 38px; }
+.cotes[hidden], .aide-touches[hidden] { display: none; }
+.cotes input { width: 62px; border: 0; border-bottom: 1px solid #0f0f0f; border-radius: 0; background: none; font: 400 15px "Helvetica Neue", "Inter Tight", Arial, sans-serif; color: inherit; }
+.cotes button { height: 100%; padding: 0 14px; border: 0; background: #0f0f0f; color: #f0f0f0; font: 600 12px "Helvetica Neue", "Inter Tight", Arial, sans-serif; cursor: pointer; }
+.bouton-touches { right: 8px; bottom: 50px; padding: 0 10px; height: 30px; cursor: pointer; }
+.bouton-touches kbd, .aide-touches kbd { font: 600 11px "Helvetica Neue", "Inter Tight", Arial, sans-serif; border: 1px solid rgba(15,15,15,.3); padding: 2px 6px; }
+.aide-touches { position: fixed; inset: 0; z-index: 90; background: rgba(15,15,15,.25); display: grid; place-items: center; padding: 16px; font-family: "Helvetica Neue", "Inter Tight", Arial, sans-serif; color: #0f0f0f; }
+.aide-feuille { background: #f0f0f0; border: 1px solid #0f0f0f; width: min(1040px, 100%); max-height: 100%; overflow: auto; padding: 24px; }
+.aide-feuille header { display: flex; justify-content: space-between; align-items: baseline; }
+.aide-feuille h2 { margin: 0 0 18px; font-size: 40px; font-weight: 300; letter-spacing: -.02em; }
+.aide-feuille header button { background: none; border: 0; border-bottom: 1px solid #0f0f0f; font: 600 11px/1.6 inherit; cursor: pointer; }
+.aide-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+.aide-cols h3 { margin: 0; padding-bottom: 8px; border-bottom: 1px solid #0f0f0f; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.aide-cols dl { margin: 0; }
+.aide-cols dl div { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(15,15,15,.12); font-size: 13px; }
+.aide-cols dd { margin: 0; white-space: nowrap; }
+html.brume.brume .champs-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+html.brume.brume .champs-3 input { width: 100%; min-width: 0; }
+html.plein :is(.bouton-touches) { display: none; }
+@media (max-width: 700px) {
+  .repere, .cotes, .bouton-touches { display: none; }
+  html.brume.brume .top input { display: none; }
+  html.brume.brume .tools:not(#_) { top: 54px !important; }
+  html.brume.brume :is(.side, .inspector):not(#_) { top: auto !important; }
+}
+
+/* Les blocs d'outils sur deux lignes nettes : même hauteur, mêmes marges, rien ne se chevauche. */
+@media (min-width: 701px) {
+  html.brume.brume :is(.hud-view, .hud-nav):not(#_) { position: fixed; bottom: 8px !important; top: auto !important; margin: 0 !important; padding: 0 !important; height: 36px; display: flex; align-items: stretch; gap: 8px; }
+  html.brume.brume .hud-view:not(#_) { left: 8px !important; right: auto !important; }
+  html.brume.brume .panel-open .hud-view:not(#_) { left: 272px !important; }
+  html.brume.brume .hud-nav:not(#_) { right: 8px !important; left: auto !important; gap: 0; }
+  html.brume.brume :is(.hud-view, .hud-nav) :is(button, summary, .seg, details):not(.light-pop *):not(.menu-pop *) { height: 36px !important; min-height: 0 !important; margin: 0 !important; box-sizing: border-box; }
+  html.brume.brume .hud-view .seg button:not(#_) { height: 34px !important; }
+  html.brume.brume .hud-nav button:not(#_) { height: 34px !important; }
+  .repere { height: 36px; }
+  .repere.serre .repere-pas { display: none; }
+  .repere.serre .repere-xy { min-width: 150px; }
+  .repere.cache { visibility: hidden; }
+  .bouton-touches { bottom: 8px; height: 36px; }
+  .cotes { bottom: 52px; }
+  html.brume.brume .top > :not(.top-r):not(nav), html.brume.brume .top-r, html.brume.brume .tools:not(#_) { height: 38px !important; box-sizing: border-box; }
+  html.brume.brume .tools:not(#_) > button { height: 36px; min-height: 0; }
+  html.brume.brume .panel-open .tools:not(#_) { left: 50% !important; }
+}
+/* le nom du plan garde sa place, sans s'étirer sous les outils */
+@media (min-width: 701px) {
+  html.brume.brume .top > :not(.top-r):not(nav):not(.brand) { flex: 0 0 auto !important; min-width: 0; }
+  html.brume.brume .top input { width: 170px !important; flex: 0 0 auto !important; }
+}
+/* fenêtre moyenne (ordinateur en petit) : on garde le tiroir à gauche, pas la disposition téléphone */
+@media (min-width: 701px) and (max-width: 860px) {
+  html.brume.brume .main { flex-direction: row; }
+  html.brume.brume .side:not(#_) { height: auto !important; width: 264px; }
+  html.brume.brume .panel-closed .side:not(#_) { width: 0; }
+  html.brume.brume .side-grip:not(#_) { left: 100% !important; top: 50% !important; bottom: auto !important; transform: translateY(-50%) !important; flex-direction: column; padding: 10px 3px !important; }
+  html.brume.brume .side-grip:not(#_) .ic { transform: none; }
+  html.brume.brume .side-grip:not(#_) span { writing-mode: vertical-rl; }
+  html.brume.brume .top input { width: 120px !important; }
+  html.brume.brume .inspector:not(#_) { left: auto !important; right: 8px !important; width: 260px !important; bottom: auto !important; max-height: calc(100% - 120px); }
+}
+@media (min-width: 701px) { html.brume.brume :is(.hud-view, .hud-nav):not(#_) { width: max-content !important; max-width: none !important; flex-wrap: nowrap !important; } html.brume.brume :is(.hud-view, .hud-nav) > * { flex: none; } }
+@media (min-width: 701px) { .repere { transform: none; } } /* sa place est calculée par precision.js */
+
+/* Traits nets : rien ne dépasse, le noir remplit tout le bouton, les repères restent dans le cadre. */
+html.brume.brume :is(.tools, .hud .seg.big, .hud-nav):not(#_) { padding: 0 !important; gap: 0 !important; align-items: stretch !important; }
+html.brume.brume .tools:not(#_) > button { height: 100% !important; box-sizing: border-box; margin: 0 !important; border-radius: 0 !important; }
+html.brume.brume .hud .seg.big:not(#_) button { height: 100% !important; margin: 0 !important; border-radius: 0 !important; }
+html.brume.brume .tools:not(#_) > button.on { border-color: var(--encre) !important; }
+/* le nom du plan et « Enregistré » : sans fond */
+html.brume.brume .top > :not(.top-r):not(nav):not(#_) { background: transparent !important; }
+/* groupe de droite : pas de trait avant la flèche de retour, même espace de chaque côté */
+html.brume.brume .top-r:not(#_) { padding: 0 !important; gap: 0; align-items: stretch; }
+html.brume.brume .top-r > :first-child:not(#_) { border-left: 0 !important; }
+html.brume.brume .top-r > :is(.btn, details):not(#_) { height: 100% !important; min-width: 40px; display: flex; align-items: center; justify-content: center; }
+html.brume.brume .top-r > details > summary:not(#_) { height: 100%; display: flex; align-items: center; justify-content: center; padding: 0 12px !important; }
+
+/* =====================================================================
+   Même langage que l'accueil : Inter Tight, textes en minuscules, un trait fin entre chaque ligne,
+   liens soulignés, flèche « → » au survol, numéros discrets. Aucune animation.
+   ===================================================================== */
+html.brume.brume body *:not(canvas):not(#_), html.brume.brume body *:not(canvas):not(#_)::before, html.brume.brume body *:not(canvas):not(#_)::after { transition: none !important; animation: none !important; }
+html.brume.brume :is(.tools > button, .hud .seg.big button, .hudbtn, .btn, .menu > summary):not(#_) { text-transform: none !important; letter-spacing: 0 !important; font-size: 12px !important; font-weight: 600; }
+html.brume.brume .tools > button::before { font-weight: 400; }
+
+/* les menus : une liste au trait, comme les chapitres de l'accueil */
+html.brume.brume :is(.menu-pop, .light-pop):not(#_) { padding: 0 !important; border: 1px solid var(--encre) !important; background: var(--papier) !important; min-width: 300px; counter-reset: ligne; }
+html.brume.brume .menu-pop hr { display: none; }
+html.brume.brume .menu-pop .menu-item:not(#_) { counter-increment: ligne; display: grid; grid-template-columns: 30px 1fr 18px; align-items: baseline; width: 100%; padding: 12px 14px !important; border: 0 !important; border-bottom: 1px solid var(--trait) !important; background: transparent !important; text-align: left; color: var(--encre) !important; font-size: 13px !important; font-weight: 600; }
+html.brume.brume .menu-pop .menu-item::before { content: counter(ligne, decimal-leading-zero); font-size: 10px; font-weight: 400; color: var(--mine); }
+html.brume.brume .menu-pop .menu-item > svg { display: none; }
+html.brume.brume .menu-pop .menu-item > span { grid-column: 2; }
+html.brume.brume .menu-pop .menu-item small { display: block; margin-top: 2px; font-size: 11px; font-weight: 400; line-height: 1.4; color: var(--mine) !important; }
+html.brume.brume .menu-pop .menu-item::after { content: "→"; grid-column: 3; opacity: 0; justify-self: end; }
+html.brume.brume .menu-pop .menu-item:hover { background: transparent !important; }
+html.brume.brume .menu-pop .menu-item:hover > span { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+html.brume.brume .menu-pop .menu-item:hover::after { opacity: 1; }
+
+/* lignes de réglage : le nom à gauche en petit gris, le choix à droite en liens soulignés */
+html.brume.brume .menu-pop .menu-row:not(#_) { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 14px !important; border: 0 !important; border-bottom: 1px solid var(--trait) !important; font-size: 11px !important; font-weight: 500; text-transform: none !important; letter-spacing: 0 !important; color: var(--mine); }
+html.brume.brume .menu-pop .menu-row b { font: inherit !important; text-transform: none !important; letter-spacing: 0 !important; color: var(--encre) !important; }
+html.brume.brume .menu-pop .seg:not(#_) { display: flex; gap: 14px; padding: 0 !important; border: 0 !important; background: none !important; }
+html.brume.brume .menu-pop .seg button:not(#_) { padding: 2px 0 !important; min-height: 0; height: auto !important; border: 0 !important; border-bottom: 1px solid transparent !important; background: none !important; color: var(--mine) !important; font-size: 11px !important; font-weight: 600; }
+html.brume.brume .menu-pop .seg button.on:not(#_) { border-bottom-color: var(--encre) !important; color: var(--encre) !important; }
+html.brume.brume .menu-pop .seg button.on::after { display: none !important; }
+
+/* cases à cocher : un carré au trait, plein quand c'est coché */
+html.brume.brume .menu-check:not(#_) { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-bottom: 1px solid var(--trait); font-size: 12px; font-weight: 500; cursor: pointer; }
+html.brume.brume .menu-check input, html.brume.brume .menu-pop input[type="checkbox"] { appearance: none; -webkit-appearance: none; flex: none; width: 11px; height: 11px; margin: 0; border: 1px solid var(--encre); background: transparent; accent-color: var(--encre); }
+html.brume.brume .menu-pop input[type="checkbox"]:checked { background: var(--encre); }
+
+/* ambiances de lumière : une liste, l'actuelle est soulignée et marquée d'un carré */
+html.brume.brume .light-grid:not(#_) { display: grid; grid-template-columns: 1fr; gap: 0; padding: 0; }
+html.brume.brume .light-opt:not(#_) { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 11px 14px; border: 0 !important; border-bottom: 1px solid var(--trait) !important; background: transparent !important; color: var(--mine) !important; font-size: 12px !important; font-weight: 600; text-align: left; }
+html.brume.brume .light-opt::before, html.brume.brume .light-opt > i { display: none !important; }
+html.brume.brume .light-opt:hover:not(#_) { color: var(--encre) !important; text-decoration: underline; text-underline-offset: 4px; }
+html.brume.brume .light-opt.on:not(#_) { color: var(--encre) !important; }
+html.brume.brume .light-opt.on::after { content: ""; display: block; width: 7px; height: 7px; background: var(--encre); }
+html.brume.brume .warm-row:not(#_) { display: block; padding: 12px 14px 4px; font-size: 11px; font-weight: 500; color: var(--mine); }
+html.brume.brume .warm-row b { color: var(--encre); }
+html.brume.brume .warm-range { width: 100%; margin: 10px 0; accent-color: var(--encre); }
+html.brume.brume .menu-pop .hint:not(#_) { margin: 0; padding: 4px 14px 14px; border: 0 !important; background: none !important; font-size: 11px; line-height: 1.5; color: var(--mine) !important; }
+
+/* inspecteur et fenêtres : traits fins, champs soulignés, boutons en liens */
+html.brume.brume :is(.inspector, .modal):not(#_) { border: 1px solid var(--encre) !important; background: var(--papier) !important; }
+html.brume.brume .modal h2 { font-weight: 300 !important; letter-spacing: -.02em; }
+html.brume.brume .in:not(#_) { border: 0 !important; border-bottom: 1px solid var(--encre) !important; background: transparent !important; padding: 6px 0 !important; }
+html.brume.brume :is(.inspector, .modal, .side) .seg:not(#_) { display: flex; gap: 14px; padding: 0 !important; border: 0 !important; background: none !important; }
+html.brume.brume :is(.inspector, .modal, .side) .seg button:not(#_) { padding: 2px 0 !important; border: 0 !important; border-bottom: 1px solid transparent !important; background: none !important; color: var(--mine) !important; font-size: 11px !important; font-weight: 600; }
+html.brume.brume :is(.inspector, .modal, .side) .seg button.on:not(#_) { border-bottom-color: var(--encre) !important; color: var(--encre) !important; }
+html.brume.brume :is(.inspector, .modal) .btn:not(.primary):not(.accent):not(.on):not(.ghost):not(#_) { padding: 8px 0 !important; border: 0 !important; border-bottom: 1px solid currentColor !important; background: transparent !important; }
+html.brume.brume :is(.inspector, .modal) .btn:not(.primary):not(.accent):not(.on):not(.ghost):not(#_):hover { text-decoration: underline; text-underline-offset: 4px; }
+html.brume.brume :is(.inspector .btn.primary, .modal .btn.primary):not(#_) { padding: 10px 18px !important; }
+html.brume.brume .top .in:not(#_) { border-bottom: 0 !important; padding: 0 !important; }
+html.brume.brume .light-pop .warm-row > span:not(#_) { font: 500 11px var(--police) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--mine) !important; }
+html.brume.brume .light-pop .menu-row:not(#_) { padding-left: 14px !important; }
+
+/* ---- choix des outils : liste au trait ---- */
+html.brume.brume .tool-opt select { display: none !important; }
+html.brume.brume .tools:not(#_) > .tool-opt:not(:has(.liste-options)) { padding: 10px 14px !important; }
+html.brume.brume .tools:not(#_) > .tool-opt { background: var(--papier); border: 1px solid var(--encre) !important; padding: 0 !important; width: 280px !important; max-width: 280px; max-height: 60vh; overflow: auto; }
+html.brume.brume .tool-opt > span { display: block !important; padding: 10px 14px; border-bottom: 1px solid var(--trait); font-size: 11px; font-weight: 500; line-height: 1.45; color: var(--mine); }
+html.brume.brume .tool-opt:not(:has(.liste-options)) > span { padding: 0; border: 0; }
+html.brume.brume .liste-options { display: grid; grid-template-columns: 1fr 1fr; }
+html.brume.brume .liste-options > button:not(#_) { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; border: 0 !important; border-bottom: 1px solid var(--trait) !important; background: transparent !important; text-align: left; font-size: 12px !important; font-weight: 600; color: var(--mine) !important; }
+html.brume.brume .liste-options > button:nth-child(odd):not(#_) { border-right: 1px solid var(--trait) !important; }
+html.brume.brume .liste-options > button:hover:not(#_) { color: var(--encre) !important; text-decoration: underline; text-underline-offset: 4px; }
+html.brume.brume .liste-options > button.on:not(#_) { color: var(--encre) !important; }
+html.brume.brume .liste-options > button.on::after { content: ""; flex: none; width: 6px; height: 6px; background: var(--encre); }
+
+/* ---- bouton « Raccourcis » et touches ---- */
+.bouton-touches:not(#_) { display: flex; align-items: center; gap: 12px; padding: 0 12px; font: 600 12px/1 var(--police, "Inter Tight", Arial, sans-serif); }
+.bouton-touches:not(#_):hover { text-decoration: underline; text-underline-offset: 4px; }
+.bouton-touches kbd:not(#_), .aide-touches kbd:not(#_) { padding: 0 0 0 12px; border: 0; border-left: 1px solid rgba(15,15,15,.25); font: 500 12px/1 var(--police, "Inter Tight", Arial, sans-serif); color: var(--mine, #6b6b6b); }
+.aide-touches kbd:not(#_) { padding: 0; border: 0; border-bottom: 1px solid #0f0f0f; color: #0f0f0f; font-weight: 600; }
+.aide-feuille, .aide-touches { font-family: var(--police, "Inter Tight", Arial, sans-serif); }
+.aide-cols h3 { letter-spacing: 0; text-transform: none; font-size: 12px; font-weight: 600; }
+
+/* ---- niveau et carnet : de retour, sobres, à côté du menu Plan ---- */
+html.brume.brume #jeu-btn:not(#_) { display: flex !important; align-items: center; gap: 8px; height: 100%; padding: 0 14px !important; border: 0 !important; border-left: 1px solid var(--encre) !important; background: transparent !important; font-size: 12px !important; }
+html.brume.brume #jeu-btn > span:first-child { display: none; }
+html.brume.brume #jeu-btn .hide-sm { color: var(--mine); font-weight: 400; }
+html.brume.brume #jeu-btn:hover { text-decoration: underline; text-underline-offset: 4px; }
+html.brume.brume .tools:not(#_) > .tool-opt { display: block !important; }
+html.brume.brume #jeu-btn .hide-sm { display: none; }
+html.brume.brume .liste-options > button { white-space: nowrap; }
+html.brume.brume .tools:not(#_) > .tool-opt { overflow-x: hidden; }
+@media (min-width: 701px) and (max-width: 1450px) {
+  html.brume.brume .tools:not(#_), html.brume.brume .panel-open .tools:not(#_), html.plein.brume.brume .tools:not(#_) { left: 270px !important; transform: none !important; }
+}
+
+/* ---- fenêtre d'accueil de l'éditeur : un volet en chapitres, comme la page d'accueil ---- */
+html.brume.brume #welcome:not(#_) { width: min(440px, 100%); overflow-y: auto; }
+html.brume.brume #welcome .modal-h { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; background: var(--papier); border-bottom: 1px solid var(--encre) !important; }
+html.brume.brume #welcome .modal-h h2 { font-size: 30px !important; }
+html.brume.brume #welcome .modal-b:not(#_) { padding: 0 24px 28px; counter-reset: etape modele; }
+html.brume.brume #welcome .lead:not(#_) { display: block; margin: 18px 0 22px; max-width: 36ch; font-size: 12px; line-height: 1.55; color: var(--mine); }
+html.brume.brume #welcome .three:not(#_) { display: block; border-top: 1px solid var(--encre); }
+html.brume.brume #welcome .three > div { counter-increment: etape; display: grid; grid-template-columns: 30px 1fr; padding: 13px 0; border-bottom: 1px solid var(--trait); background: none !important; }
+html.brume.brume #welcome .three > div::before { content: counter(etape, decimal-leading-zero); grid-row: 1 / 3; font-size: 10px; color: var(--mine); padding-top: 2px; }
+html.brume.brume #welcome .three svg { display: none; }
+html.brume.brume #welcome .three b { grid-column: 2; font-size: 13px; font-weight: 600; }
+html.brume.brume #welcome .three span { grid-column: 2; margin-top: 2px; font-size: 11px; line-height: 1.5; color: var(--mine); }
+html.brume.brume #welcome .modal-b > h4:not(#_) { display: block; margin: 30px 0 10px; font-size: 11px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--mine); }
+html.brume.brume #welcome .templates:not(#_) { border-top: 1px solid var(--encre); }
+html.brume.brume #welcome .tpl:not(#_) { counter-increment: modele; display: grid; grid-template-columns: 30px 1fr 18px; align-items: baseline; padding: 13px 0; }
+html.brume.brume #welcome .tpl::before { content: counter(modele, decimal-leading-zero); grid-row: 1 / 3; font-size: 10px; color: var(--mine); }
+html.brume.brume #welcome .tpl b:not(#_) { grid-column: 2; font-size: 14px !important; font-weight: 600 !important; letter-spacing: 0; }
+html.brume.brume #welcome .tpl span:not(#_) { display: block; grid-column: 2; margin-top: 2px; font-size: 11px; line-height: 1.5; font-weight: 400; text-align: left; color: var(--mine); }
+html.brume.brume #welcome .tpl::after { grid-column: 3; grid-row: 1; justify-self: end; transform: none; }
+html.brume.brume #welcome .tpl.main:not(#_) b { font-weight: 600 !important; }
+html.brume.brume #welcome .hint:not(#_) { margin-top: 22px; font-size: 11px; line-height: 1.5; color: var(--mine) !important; background: none !important; border: 0 !important; padding: 0 !important; }
+html.brume.brume #welcome .modal-b > h4:not(#_) { font-size: 11px !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--mine) !important; }
+html.brume.brume #welcome .tpl:not(#_) { align-content: start; row-gap: 0; text-align: left; }
+html.brume.brume #welcome .tpl::before { grid-row: 1; }
+html.brume.brume #welcome .tpl span:not(#_) { grid-row: 2; }

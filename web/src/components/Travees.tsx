@@ -208,7 +208,7 @@ export function Fin({ children }: { children: ReactNode }) {
 
 export const Attente = ({ message }: { message?: string }) => (
   <main className="grid min-h-screen place-content-center gap-5 text-center">
-    {message ? <><p>{message}</p><p><a className="action" href="/profil.html">Retour à mes plans <span>→</span></a></p></> : <p className="petit" aria-busy="true">Chargement…</p>}
+    {message ? <><p>{message}</p><p><a className="action" href="/profil.html">Retour à mes plans <span>→</span></a></p></> : <span aria-busy="true" aria-label="Chargement" />}
   </main>
 );
 
